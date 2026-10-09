@@ -1,0 +1,81 @@
+[0.228s] Invoking command in '/home/hhuangbt/ros2_ws/build/robot_vision_camera': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/hhuangbt/ros2_ws/rubikpi_ros2/robot_vision -DCMAKE_INSTALL_PREFIX=/home/hhuangbt/ros2_ws/install/robot_vision_camera
+[0.348s] -- The C compiler identification is GNU 13.3.0
+[1.122s] -- The CXX compiler identification is GNU 13.3.0
+[1.473s] -- Detecting C compiler ABI info
+[1.752s] -- Detecting C compiler ABI info - done
+[1.757s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.757s] -- Detecting C compile features
+[1.757s] -- Detecting C compile features - done
+[1.878s] -- Detecting CXX compiler ABI info
+[2.117s] -- Detecting CXX compiler ABI info - done
+[2.121s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.121s] -- Detecting CXX compile features
+[2.122s] -- Detecting CXX compile features - done
+[2.124s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[2.202s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[2.264s] -- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+[2.381s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[2.387s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[2.395s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[2.404s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[2.445s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[2.447s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[2.481s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[2.688s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[2.780s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[2.901s] -- Found sensor_msgs: 5.3.8 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[2.951s] -- Found OpenCV: /usr (found version "4.6.0") 
+[2.951s] -- OpenCV version: 4.6.0
+[2.953s] -- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+[2.954s] -- Checking for module 'gstreamer-1.0>=1.4'
+[2.960s] --   Found gstreamer-1.0, version 1.24.2
+[2.977s] -- Checking for module 'gstreamer-app-1.0>=1.4'
+[2.983s] --   Found gstreamer-app-1.0, version 1.24.2
+[3.000s] -- GStreamer found: 1.24.2
+[3.003s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[3.066s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[3.067s] -- Configured cppcheck include dirs: /home/hhuangbt/ros2_ws/rubikpi_ros2/robot_vision/include
+[3.067s] -- Configured cppcheck exclude dirs and/or files: 
+[3.067s] -- Added test 'flake8' to check Python code syntax and style conventions
+[3.067s] -- Configured 'flake8' exclude dirs and/or files: 
+[3.068s] -- Added test 'lint_cmake' to check CMake code style
+[3.068s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[3.069s] -- Added test 'uncrustify' to check C / C++ code style
+[3.069s] -- Configured uncrustify additional arguments: 
+[3.070s] -- Added test 'xmllint' to check XML markup files
+[3.071s] -- Configuring done (2.8s)
+[3.080s] -- Generating done (0.0s)
+[3.083s] -- Build files have been written to: /home/hhuangbt/ros2_ws/build/robot_vision_camera
+[3.090s] Invoked command in '/home/hhuangbt/ros2_ws/build/robot_vision_camera' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/hhuangbt/ros2_ws/rubikpi_ros2/robot_vision -DCMAKE_INSTALL_PREFIX=/home/hhuangbt/ros2_ws/install/robot_vision_camera
+[3.090s] Invoking command in '/home/hhuangbt/ros2_ws/build/robot_vision_camera': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/hhuangbt/ros2_ws/build/robot_vision_camera -- -j32 -l32
+[3.112s] [ 50%] [32mBuilding CXX object CMakeFiles/robot_vision_camera_node.dir/src/robot_vision_camera.cpp.o[0m
+[7.372s] [100%] [32m[1mLinking CXX executable robot_vision_camera_node[0m
+[7.834s] [100%] Built target robot_vision_camera_node
+[7.839s] Invoked command in '/home/hhuangbt/ros2_ws/build/robot_vision_camera' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/hhuangbt/ros2_ws/build/robot_vision_camera -- -j32 -l32
+[7.843s] Invoking command in '/home/hhuangbt/ros2_ws/build/robot_vision_camera': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/hhuangbt/ros2_ws/build/robot_vision_camera
+[7.846s] -- Install configuration: ""
+[7.847s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/lib/robot_vision_camera/robot_vision_camera_node
+[7.848s] -- Set non-toolchain portion of runtime path of "/home/hhuangbt/ros2_ws/install/robot_vision_camera/lib/robot_vision_camera/robot_vision_camera_node" to ""
+[7.848s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/include/
+[7.848s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/include//robot_vision_camera
+[7.849s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/include//robot_vision_camera/robot_vision_camera.h
+[7.849s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/launch/
+[7.849s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/launch//robot_vision_camera.launch.py
+[7.849s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/config/
+[7.850s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/config//camera_parameter.yaml
+[7.851s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/ament_index/resource_index/package_run_dependencies/robot_vision_camera
+[7.851s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/ament_index/resource_index/parent_prefix_path/robot_vision_camera
+[7.851s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/environment/ament_prefix_path.sh
+[7.852s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/environment/ament_prefix_path.dsv
+[7.852s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/environment/path.sh
+[7.852s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/environment/path.dsv
+[7.852s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/local_setup.bash
+[7.852s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/local_setup.sh
+[7.853s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/local_setup.zsh
+[7.853s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/local_setup.dsv
+[7.853s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/package.dsv
+[7.853s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/ament_index/resource_index/packages/robot_vision_camera
+[7.853s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/cmake/robot_vision_cameraConfig.cmake
+[7.853s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/cmake/robot_vision_cameraConfig-version.cmake
+[7.853s] -- Installing: /home/hhuangbt/ros2_ws/install/robot_vision_camera/share/robot_vision_camera/package.xml
+[7.854s] Invoked command in '/home/hhuangbt/ros2_ws/build/robot_vision_camera' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/hhuangbt/ros2_ws/build/robot_vision_camera

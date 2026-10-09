@@ -1,0 +1,45 @@
+running egg_info
+creating ../../build/robot_control/robot_control.egg-info
+writing ../../build/robot_control/robot_control.egg-info/PKG-INFO
+writing dependency_links to ../../build/robot_control/robot_control.egg-info/dependency_links.txt
+writing entry points to ../../build/robot_control/robot_control.egg-info/entry_points.txt
+writing requirements to ../../build/robot_control/robot_control.egg-info/requires.txt
+writing top-level names to ../../build/robot_control/robot_control.egg-info/top_level.txt
+writing manifest file '../../build/robot_control/robot_control.egg-info/SOURCES.txt'
+reading manifest file '../../build/robot_control/robot_control.egg-info/SOURCES.txt'
+writing manifest file '../../build/robot_control/robot_control.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/hhuangbt/ros2_ws/build/robot_control/build
+creating /home/hhuangbt/ros2_ws/build/robot_control/build/lib
+creating /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control
+copying robot_control/__init__.py -> /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control
+copying robot_control/keyboard_control.py -> /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control
+copying robot_control/motor_control.py -> /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control
+copying robot_control/teleop_example.py -> /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control
+running install
+running install_lib
+creating /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control
+copying /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control/__init__.py -> /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control
+copying /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control/keyboard_control.py -> /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control
+copying /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control/motor_control.py -> /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control
+copying /home/hhuangbt/ros2_ws/build/robot_control/build/lib/robot_control/teleop_example.py -> /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control
+byte-compiling /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control/keyboard_control.py to keyboard_control.cpython-312.pyc
+byte-compiling /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control/motor_control.py to motor_control.cpython-312.pyc
+byte-compiling /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control/teleop_example.py to teleop_example.cpython-312.pyc
+running install_data
+creating /home/hhuangbt/ros2_ws/install/robot_control/share/ament_index
+creating /home/hhuangbt/ros2_ws/install/robot_control/share/ament_index/resource_index
+creating /home/hhuangbt/ros2_ws/install/robot_control/share/ament_index/resource_index/packages
+copying resource/robot_control -> /home/hhuangbt/ros2_ws/install/robot_control/share/ament_index/resource_index/packages
+copying package.xml -> /home/hhuangbt/ros2_ws/install/robot_control/share/robot_control
+creating /home/hhuangbt/ros2_ws/install/robot_control/share/robot_control/launch
+copying launch/robot_teleop_launch.py -> /home/hhuangbt/ros2_ws/install/robot_control/share/robot_control/launch
+running install_egg_info
+Copying ../../build/robot_control/robot_control.egg-info to /home/hhuangbt/ros2_ws/install/robot_control/lib/python3.12/site-packages/robot_control-0.0.0-py3.12.egg-info
+running install_scripts
+Installing keyboard_control script to /home/hhuangbt/ros2_ws/install/robot_control/lib/robot_control
+Installing motor_control script to /home/hhuangbt/ros2_ws/install/robot_control/lib/robot_control
+Installing velocity_control script to /home/hhuangbt/ros2_ws/install/robot_control/lib/robot_control
+writing list of installed files to '/home/hhuangbt/ros2_ws/build/robot_control/install.log'
