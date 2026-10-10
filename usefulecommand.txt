@@ -1,2 +1,3 @@
 # install rosdependencies for src
-rosdep install --from-paths src --ignore-src -r -y
+rosdep install --from-paths rubikpi_ros2 --ignore-src -r -y
+colcon build
