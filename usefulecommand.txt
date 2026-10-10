@@ -1,3 +1,14 @@
 # install rosdependencies for src
 rosdep install --from-paths rubikpi_ros2 --ignore-src -r -y
 colcon build
+
+# build specific package
+colcon build --packages-select <my_package>
+
+# make a ros2 package
+cd ~/rubikpi_ros2_H-N
+ros2 pkg create --build-type ament_python <package_name>
+
+# sourcing
+source ~/ros2_ws/install/setup.bash
+source /opt/ros/jazzy/setup.bash
