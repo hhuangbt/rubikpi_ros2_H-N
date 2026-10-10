@@ -9,6 +9,18 @@ colcon build --packages-select <my_package>
 cd ~/rubikpi_ros2_H-N
 ros2 pkg create --build-type ament_python <package_name>
 
-# sourcing
-source ~/ros2_ws/install/setup.bash
+# sourcing (do in new terminal window after colcon build)
+source ~/rubikpi_ros2_H-N/install/setup.bash
 source /opt/ros/jazzy/setup.bash
+
+#setup.py add node
+'node_name = <ros2_ws_name>.<name_of_node_file>:main',
+
+#run node
+ros2 run ros2_ws_name node_name
+
+#inspect node
+ros2 topic list
+ros2 topic echo /topic_name
+ros2 topic info /topic_name
+ros2 topic hz /topic_name
