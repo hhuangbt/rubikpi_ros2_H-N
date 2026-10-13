@@ -24,3 +24,8 @@ ros2 topic list
 ros2 topic echo /topic_name
 ros2 topic info /topic_name
 ros2 topic hz /topic_name
+
+#Connect to the wifi
+
+sudo nmcli dev wifi connect "MySpectrumWiFi78-5G" password "classysled835"
+sudo nmcli dev wifi connect "iPhone" password "777888999"
