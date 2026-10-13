@@ -9,6 +9,14 @@ from rclpy.node import Node
 from sensor_msgs.msg import Imu
 from std_msgs.msg import Float32MultiArray
 
+import os
+from collections.abc import Callable
+
+Trajectory = Callable[[float, float, float], None]
+
+
+def clip(value, low, high):
+    return max(low, min(high, value))
 
 def wrap_to_pi(angle):
     """
@@ -83,9 +91,8 @@ class PID:
 
         return output
 
-
 class IMUWaypointFollower(Node):
-    def __init__(self):
+    def __init__(self, waypoints: list[tuple[float, float, float]] | None=None):
         super().__init__('imu_waypoint_follower')
 
         # ----------------------------
@@ -93,15 +100,18 @@ class IMUWaypointFollower(Node):
         # theta is relative to the robot's initial heading.
         # Unit: meters and radians.
         # ----------------------------
-        self.waypoints = [
-            (0.0, 0.0, 0.0),
-            (1.0, 0.0, 0.0),
-            (1.0, 1.0, 1.57),
-            (2.0, 1.0, 0.0),
-            (2.0, 2.0, -1.57),
-            (1.0, 1.0, -0.78),
-            (0.0, 0.0, 0.0),
-        ]
+        if waypoints is None:
+            self.waypoints = [
+                (0.0, 0.0, 0.0),
+                (1.0, 0.0, 0.0),
+                (1.0, 1.0, 1.57),
+                (2.0, 1.0, 0.0),
+                (2.0, 2.0, -1.57),
+                (1.0, 1.0, -0.78),
+                (0.0, 0.0, 0.0),
+            ]
+        else:
+            self.waypoints = waypoints
 
         # ----------------------------
         # Motor command calibration
@@ -124,6 +134,8 @@ class IMUWaypointFollower(Node):
         
         # IMPORTANT:
         # Replace this with measured speed.
+        # max speed should be 1.25 m/s, depends on floor material and battery voltage.
+        # maybe can read battery voltage and adjust speed accordingly?
         self.forward_speed_mps = 0.20
 
         # Maximum motor command.
@@ -219,12 +231,9 @@ class IMUWaypointFollower(Node):
         self.yaw = wrap_to_pi(raw - self.initial_yaw)
         self.have_imu = True
 
-    def clip(self, value, low, high):
-        return max(low, min(high, value))
-
     def publish_motor(self, left_cmd, right_cmd):
-        left_cmd = self.clip(left_cmd, -self.motor_cmd_max, self.motor_cmd_max)
-        right_cmd = self.clip(right_cmd, -self.motor_cmd_max, self.motor_cmd_max)
+        left_cmd = clip(left_cmd, -self.motor_cmd_max, self.motor_cmd_max)
+        right_cmd = clip(right_cmd, -self.motor_cmd_max, self.motor_cmd_max)
 
         msg = Float32MultiArray()
         msg.data = [float(left_cmd), float(right_cmd)]
@@ -376,7 +385,23 @@ class IMUWaypointFollower(Node):
 
         self.stop_robot(self.pause_time)
 
-    def run_waypoints(self):
+    def turn_straight_final_turn(self, segment_heading, segment_distance, final_heading):
+            # 1. Turn to the direction of the segment.
+            self.turn_to_heading(segment_heading)
+
+            # 2. Drive straight while holding segment heading.
+            self.drive_straight_with_heading_hold(
+                segment_distance,
+                segment_heading
+            )
+
+            # 3. At the waypoint, turn to the desired final waypoint heading.
+            # in case that final state desired is not facing next waypoint.
+            self.turn_to_heading(final_heading)
+
+    def run_waypoints(self, trajectory: Trajectory | None = None):
+        if trajectory is None:
+            trajectory = self.turn_straight_final_turn
         self.wait_for_imu()
         self.stop_robot(0.5)
 
@@ -408,27 +433,26 @@ class IMUWaypointFollower(Node):
                 f'final heading={theta1:.3f} rad'
             )
 
-            # 1. Turn to the direction of the segment.
-            self.turn_to_heading(segment_heading)
-
-            # 2. Drive straight while holding segment heading.
-            self.drive_straight_with_heading_hold(
-                segment_distance,
-                segment_heading
-            )
-
-            # 3. At the waypoint, turn to the desired final waypoint heading.
-            # in case that final state desired is not facing next waypoint.
-            self.turn_to_heading(theta1)
+            trajectory(segment_heading, segment_distance, theta1)
 
         self.stop_robot(1.0)
         self.get_logger().info('All waypoints completed.')
 
 
+def read_waypoints_from_file(file_name: str):
+    with open(os.path.join(os.path.dirname(__file__), file_name), 'r') as f:
+        waypoints = []
+        for line in f:
+            if line.strip() and not line.startswith('#'):
+                x, y, theta = map(float, line.split(","))
+                waypoints.append((x, y, theta))
+        return waypoints
+    return None
+
 def main(args=None):
     rclpy.init(args=args)
 
-    node = IMUWaypointFollower()
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoints.txt'))
 
     try:
         node.run_waypoints()
