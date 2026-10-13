@@ -386,18 +386,18 @@ class IMUWaypointFollower(Node):
         self.stop_robot(self.pause_time)
 
     def turn_straight_final_turn(self, segment_heading, segment_distance, final_heading):
-            # 1. Turn to the direction of the segment.
-            self.turn_to_heading(segment_heading)
+        # 1. Turn to the direction of the segment.
+        self.turn_to_heading(segment_heading)
 
-            # 2. Drive straight while holding segment heading.
-            self.drive_straight_with_heading_hold(
-                segment_distance,
-                segment_heading
-            )
+        # 2. Drive straight while holding segment heading.
+        self.drive_straight_with_heading_hold(
+            segment_distance,
+            segment_heading
+        )
 
-            # 3. At the waypoint, turn to the desired final waypoint heading.
-            # in case that final state desired is not facing next waypoint.
-            self.turn_to_heading(final_heading)
+        # 3. At the waypoint, turn to the desired final waypoint heading.
+        # in case that final state desired is not facing next waypoint.
+        self.turn_to_heading(final_heading)
 
     def run_waypoints(self, trajectory: Trajectory | None = None):
         if trajectory is None:
