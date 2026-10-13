@@ -33,3 +33,6 @@ sudo nmcli dev wifi connect "iPhone" password "777888999"
 #Run the packages
 ros2 run robot_control motor_control
 ros2 run robot_control keyboard_control
+
+#Run the waypoint_follower.py
+python3 ~/rubikpi_ros2_H-N/waypoint_follower.py
