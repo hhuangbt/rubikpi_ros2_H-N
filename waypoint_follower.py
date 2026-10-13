@@ -121,14 +121,9 @@ class IMUWaypointFollower(Node):
         self.base_forward_cmd = 0.25
 
         # Estimated real forward speed when using the above base command
-        # and the left:right scale.
-        #
+        
         # IMPORTANT:
-        # Replace this with your measured speed.
-        #
-        # Example:
-        # If the robot travels 1 meter in 5 seconds,
-        # then forward_speed_mps = 0.20.
+        # Replace this with measured speed.
         self.forward_speed_mps = 0.20
 
         # Maximum motor command.
