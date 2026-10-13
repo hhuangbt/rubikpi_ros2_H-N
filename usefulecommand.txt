@@ -29,3 +29,7 @@ ros2 topic hz /topic_name
 
 sudo nmcli dev wifi connect "MySpectrumWiFi78-5G" password "classysled835"
 sudo nmcli dev wifi connect "iPhone" password "777888999"
+
+#Run the packages
+ros2 run robot_control motor_control
+ros2 run robot_control keyboard_control
