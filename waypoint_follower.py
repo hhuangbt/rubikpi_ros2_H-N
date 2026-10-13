@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 
 import math
+import time
+
 import rclpy
 from rclpy.node import Node
 
-from nav_msgs.msg import Odometry
+from sensor_msgs.msg import Imu
 from std_msgs.msg import Float32MultiArray
 
 
@@ -21,22 +23,76 @@ def wrap_to_pi(angle):
 
 def yaw_from_quaternion(q):
     """
-    Convert quaternion to yaw angle.
+    Convert quaternion to yaw in radians.
     """
     siny_cosp = 2.0 * (q.w * q.z + q.x * q.y)
     cosy_cosp = 1.0 - 2.0 * (q.y * q.y + q.z * q.z)
     return math.atan2(siny_cosp, cosy_cosp)
 
 
-class WaypointFollower(Node):
+class PID:
+    """
+    Simple PID controller.
+    """
+
+    def __init__(self, kp, ki, kd, output_limit=None, integral_limit=None):
+        self.kp = kp
+        self.ki = ki
+        self.kd = kd
+
+        self.output_limit = output_limit
+        self.integral_limit = integral_limit
+
+        self.previous_error = 0.0
+        self.integral = 0.0
+        self.first_run = True
+
+    def reset(self):
+        self.previous_error = 0.0
+        self.integral = 0.0
+        self.first_run = True
+
+    def update(self, error, dt):
+        if dt <= 0.0:
+            return 0.0
+
+        self.integral += error * dt
+
+        if self.integral_limit is not None:
+            self.integral = max(
+                -self.integral_limit,
+                min(self.integral_limit, self.integral)
+            )
+
+        if self.first_run:
+            derivative = 0.0
+            self.first_run = False
+        else:
+            derivative = (error - self.previous_error) / dt
+
+        output = (
+            self.kp * error +
+            self.ki * self.integral +
+            self.kd * derivative
+        )
+
+        if self.output_limit is not None:
+            output = max(-self.output_limit, min(self.output_limit, output))
+
+        self.previous_error = error
+
+        return output
+
+
+class IMUWaypointFollower(Node):
     def __init__(self):
-        super().__init__('waypoint_follower')
+        super().__init__('imu_waypoint_follower')
 
         # ----------------------------
-        # Parameters
-        # ----------------------------
-
         # Waypoints: x, y, theta
+        # theta is relative to the robot's initial heading.
+        # Unit: meters and radians.
+        # ----------------------------
         self.waypoints = [
             (0.0, 0.0, 0.0),
             (1.0, 0.0, 0.0),
@@ -47,75 +103,131 @@ class WaypointFollower(Node):
             (0.0, 0.0, 0.0),
         ]
 
-        # Controller gains
-        self.k_rho = 0.6
-        self.k_alpha = 1.5
-        self.k_beta = 1.2
+        # ----------------------------
+        # Motor command calibration
+        # ----------------------------
 
-        # Maximum metric velocities
-        self.v_max = 0.25          # m/s
-        self.omega_max = 1.0       # rad/s
-
-        # Tolerances
-        self.distance_tolerance = 0.05     # m
-        self.angle_tolerance = 0.06        # rad
-
-        # If heading error is large, rotate in place first
-        self.rotate_in_place_threshold = 0.5   # rad
-
-        # Robot geometry
-        self.wheel_base = 0.16     # m, replace with calibrated value
-
-        # Conversion from wheel linear velocity m/s to motor command.
-        # You said we can assume metric calibration is done.
-        # Example:
-        #   motor_command = wheel_velocity_mps * self.mps_to_cmd
+        # You observed that straight motion requires:
+        #     left : right = 1 : 0.5
         #
-        # You must replace this with your calibrated number.
-        self.mps_to_cmd = 2.0
+        # So the forward command will be:
+        #     left_forward_cmd  = base_cmd * 1.0
+        #     right_forward_cmd = base_cmd * 0.5
+        self.left_forward_scale = 1.0
+        self.right_forward_scale = 0.5
 
-        # Motor command limit used by your motor_control node
+        # Base command for driving forward.
+        # Because motor_control.py clips to [-0.5, 0.5], keep this modest.
+        self.base_forward_cmd = 0.25
+
+        # Estimated real forward speed when using the above base command
+        # and the left:right scale.
+        #
+        # IMPORTANT:
+        # Replace this with your measured speed.
+        #
+        # Example:
+        # If the robot travels 1 meter in 5 seconds,
+        # then forward_speed_mps = 0.20.
+        self.forward_speed_mps = 0.20
+
+        # Maximum motor command.
         self.motor_cmd_max = 0.5
 
-        # Current state
-        self.x = 0.0
-        self.y = 0.0
-        self.theta = 0.0
-        self.have_odom = False
+        # ----------------------------
+        # Turning calibration
+        # ----------------------------
 
-        # Waypoint state
-        self.current_wp_index = 0
-        self.mode = 'go_to_position'
+        # Pure turning base limit.
+        # PID output will be clipped to this.
+        self.max_turn_cmd = 0.22
 
+        # During straight driving, heading correction is usually smaller.
+        self.max_heading_correction = 0.12
+
+        # ----------------------------
+        # PID controllers
+        # ----------------------------
+
+        # PID for turning in place.
+        self.turn_pid = PID(
+            kp=0.45,
+            ki=0.0,
+            kd=0.06,
+            output_limit=self.max_turn_cmd,
+            integral_limit=1.0
+        )
+
+        # PID for keeping heading while driving straight.
+        self.drive_heading_pid = PID(
+            kp=0.35,
+            ki=0.0,
+            kd=0.04,
+            output_limit=self.max_heading_correction,
+            integral_limit=1.0
+        )
+
+        # ----------------------------
+        # Tolerances
+        # ----------------------------
+        self.yaw_tolerance = 0.05       # rad, about 2.9 degrees
+        self.settle_time = 0.25         # seconds
+
+        # Extra pause between actions.
+        self.pause_time = 0.2
+
+        # ----------------------------
+        # IMU yaw state
+        # ----------------------------
+        self.raw_yaw = 0.0
+        self.yaw = 0.0
+        self.initial_yaw = None
+        self.have_imu = False
+
+        # ----------------------------
         # ROS interfaces
-        self.odom_sub = self.create_subscription(
-            Odometry,
-            '/odom',
-            self.odom_callback,
+        # ----------------------------
+        self.imu_sub = self.create_subscription(
+            Imu,
+            'imu_data',
+            self.imu_callback,
             10
         )
 
         self.motor_pub = self.create_publisher(
             Float32MultiArray,
-            '/motor_commands',
+            'motor_commands',
             10
         )
 
-        self.timer = self.create_timer(0.05, self.control_loop)
+        self.get_logger().info('IMU waypoint follower started.')
+        self.get_logger().info('Subscribing to: imu_data')
+        self.get_logger().info('Publishing to: motor_commands')
+        self.get_logger().info(
+            f'Forward calibration: left_scale={self.left_forward_scale}, '
+            f'right_scale={self.right_forward_scale}, '
+            f'base_forward_cmd={self.base_forward_cmd}'
+        )
 
-        self.get_logger().info('Waypoint follower started.')
-        self.get_logger().info(f'Loaded {len(self.waypoints)} waypoints.')
+    def imu_callback(self, msg):
+        raw = yaw_from_quaternion(msg.orientation)
 
-    def odom_callback(self, msg):
-        self.x = msg.pose.pose.position.x
-        self.y = msg.pose.pose.position.y
-        self.theta = yaw_from_quaternion(msg.pose.pose.orientation)
-        self.have_odom = True
+        self.raw_yaw = raw
+
+        if self.initial_yaw is None:
+            self.initial_yaw = raw
+            self.get_logger().info(
+                f'Initial yaw set to {self.initial_yaw:.3f} rad. '
+                f'This is treated as 0.'
+            )
+
+        self.yaw = wrap_to_pi(raw - self.initial_yaw)
+        self.have_imu = True
 
     def clip(self, value, low, high):
         return max(low, min(high, value))
 
-    def publish_motor_command(self, left_cmd, right_cmd):
+    def publish_motor(self, left_cmd, right_cmd):
         left_cmd = self.clip(left_cmd, -self.motor_cmd_max, self.motor_cmd_max)
         right_cmd = self.clip(right_cmd, -self.motor_cmd_max, self.motor_cmd_max)
 
@@ -123,125 +235,215 @@ class WaypointFollower(Node):
         msg.data = [float(left_cmd), float(right_cmd)]
         self.motor_pub.publish(msg)
 
-    def stop_robot(self):
-        self.publish_motor_command(0.0, 0.0)
-
-    def velocity_to_motor_command(self, v, omega):
+    def stop_robot(self, duration=0.3):
         """
-        Convert unicycle command v, omega to left/right motor commands.
-        v: linear velocity in m/s
-        omega: angular velocity in rad/s
+        Publish stop commands repeatedly for duration seconds.
+        This avoids the motor controller timeout and ensures stop command is sent.
         """
+        start = time.time()
 
-        v_left = v - 0.5 * self.wheel_base * omega
-        v_right = v + 0.5 * self.wheel_base * omega
+        while rclpy.ok() and time.time() - start < duration:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            self.publish_motor(0.0, 0.0)
+            time.sleep(0.02)
 
-        left_cmd = v_left * self.mps_to_cmd
-        right_cmd = v_right * self.mps_to_cmd
+    def wait_for_imu(self):
+        self.get_logger().info('Waiting for IMU data...')
 
-        left_cmd = self.clip(left_cmd, -self.motor_cmd_max, self.motor_cmd_max)
-        right_cmd = self.clip(right_cmd, -self.motor_cmd_max, self.motor_cmd_max)
+        while rclpy.ok() and not self.have_imu:
+            rclpy.spin_once(self, timeout_sec=0.05)
+            self.publish_motor(0.0, 0.0)
+            time.sleep(0.02)
 
-        return left_cmd, right_cmd
+        self.get_logger().info('IMU data received.')
 
-    def control_loop(self):
-        if not self.have_odom:
-            self.stop_robot()
-            self.get_logger().info('Waiting for odometry...')
-            return
+    def turn_to_heading(self, target_heading):
+        """
+        Turn in place to target_heading using IMU yaw PID.
+        target_heading is relative to initial robot heading.
+        Unit: radians.
+        """
+        target_heading = wrap_to_pi(target_heading)
 
-        if self.current_wp_index >= len(self.waypoints):
-            self.stop_robot()
-            self.get_logger().info('All waypoints completed.')
-            return
+        self.turn_pid.reset()
 
-        x_g, y_g, theta_g = self.waypoints[self.current_wp_index]
+        self.get_logger().info(
+            f'Turning to heading {target_heading:.3f} rad'
+        )
 
-        dx = x_g - self.x
-        dy = y_g - self.y
+        stable_start = None
+        last_time = time.time()
 
-        rho = math.sqrt(dx * dx + dy * dy)
-        theta_to_goal = math.atan2(dy, dx)
-        alpha = wrap_to_pi(theta_to_goal - self.theta)
+        while rclpy.ok():
+            rclpy.spin_once(self, timeout_sec=0.01)
 
-        # ----------------------------
-        # Mode 1: go to waypoint position
-        # ----------------------------
-        if self.mode == 'go_to_position':
-            if rho < self.distance_tolerance:
-                self.stop_robot()
-                self.mode = 'align_heading'
-                self.get_logger().info(
-                    f'Waypoint {self.current_wp_index} position reached. '
-                    f'Now aligning heading.'
-                )
-                return
+            now = time.time()
+            dt = now - last_time
+            last_time = now
 
-            # If heading error is large, rotate in place first
-            if abs(alpha) > self.rotate_in_place_threshold:
-                v = 0.0
-                omega = self.k_alpha * alpha
+            current_yaw = self.yaw
+            error = wrap_to_pi(target_heading - current_yaw)
+
+            turn_cmd = self.turn_pid.update(error, dt)
+
+            # Positive error means we need positive yaw change.
+            # For differential drive:
+            #   left negative, right positive -> turn left
+            left_cmd = -turn_cmd
+            right_cmd = turn_cmd
+
+            self.publish_motor(left_cmd, right_cmd)
+
+            self.get_logger().info(
+                f'TURN target={target_heading:.3f}, '
+                f'yaw={current_yaw:.3f}, '
+                f'error={error:.3f}, '
+                f'cmd={turn_cmd:.3f}, '
+                f'L={left_cmd:.3f}, R={right_cmd:.3f}'
+            )
+
+            if abs(error) < self.yaw_tolerance:
+                if stable_start is None:
+                    stable_start = now
+                elif now - stable_start >= self.settle_time:
+                    break
             else:
-                v = self.k_rho * rho
-                omega = self.k_alpha * alpha
+                stable_start = None
 
-            v = self.clip(v, 0.0, self.v_max)
-            omega = self.clip(omega, -self.omega_max, self.omega_max)
+            time.sleep(0.02)
 
-            left_cmd, right_cmd = self.velocity_to_motor_command(v, omega)
-            self.publish_motor_command(left_cmd, right_cmd)
+        self.stop_robot(self.pause_time)
+
+    def drive_straight_with_heading_hold(self, distance, target_heading):
+        """
+        Drive a given distance using time-based distance estimate.
+        Heading is controlled by IMU PID.
+
+        distance:
+            meters
+
+        target_heading:
+            radians, relative to initial yaw
+        """
+        if distance <= 0.001:
+            return
+
+        target_heading = wrap_to_pi(target_heading)
+
+        drive_time = distance / self.forward_speed_mps
+
+        self.drive_heading_pid.reset()
+
+        self.get_logger().info(
+            f'Driving distance={distance:.3f} m, '
+            f'estimated time={drive_time:.2f} s, '
+            f'holding heading={target_heading:.3f} rad'
+        )
+
+        start_time = time.time()
+        last_time = start_time
+
+        while rclpy.ok() and time.time() - start_time < drive_time:
+            rclpy.spin_once(self, timeout_sec=0.01)
+
+            now = time.time()
+            dt = now - last_time
+            last_time = now
+
+            current_yaw = self.yaw
+            error = wrap_to_pi(target_heading - current_yaw)
+
+            correction = self.drive_heading_pid.update(error, dt)
+
+            # Forward command uses your measured asymmetry:
+            # left:right = 1:0.5
+            left_forward = self.base_forward_cmd * self.left_forward_scale
+            right_forward = self.base_forward_cmd * self.right_forward_scale
+
+            # Positive correction should turn robot left:
+            #   left decreases, right increases.
+            left_cmd = left_forward - correction
+            right_cmd = right_forward + correction
+
+            self.publish_motor(left_cmd, right_cmd)
+
+            remaining = drive_time - (now - start_time)
 
             self.get_logger().info(
-                f'WP {self.current_wp_index}: '
-                f'rho={rho:.3f}, alpha={alpha:.3f}, '
-                f'v={v:.3f}, omega={omega:.3f}, '
-                f'L={left_cmd:.3f}, R={right_cmd:.3f}'
+                f'DRIVE yaw={current_yaw:.3f}, '
+                f'error={error:.3f}, '
+                f'corr={correction:.3f}, '
+                f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
+                f't_remaining={remaining:.2f}'
             )
 
-        # ----------------------------
-        # Mode 2: align to desired final heading
-        # ----------------------------
-        elif self.mode == 'align_heading':
-            beta = wrap_to_pi(theta_g - self.theta)
+            time.sleep(0.02)
 
-            if abs(beta) < self.angle_tolerance:
-                self.stop_robot()
-                self.get_logger().info(
-                    f'Waypoint {self.current_wp_index} completed: '
-                    f'x={x_g:.2f}, y={y_g:.2f}, theta={theta_g:.2f}'
-                )
+        self.stop_robot(self.pause_time)
 
-                self.current_wp_index += 1
-                self.mode = 'go_to_position'
-                return
+    def run_waypoints(self):
+        self.wait_for_imu()
+        self.stop_robot(0.5)
 
-            v = 0.0
-            omega = self.k_beta * beta
-            omega = self.clip(omega, -self.omega_max, self.omega_max)
+        self.get_logger().info('Starting waypoint traversal.')
 
-            left_cmd, right_cmd = self.velocity_to_motor_command(v, omega)
-            self.publish_motor_command(left_cmd, right_cmd)
+        # Start at waypoint 0, move toward waypoint 1, then waypoint 2, etc.
+        for i in range(1, len(self.waypoints)):
+            x0, y0, theta0 = self.waypoints[i - 1]
+            x1, y1, theta1 = self.waypoints[i]
+
+            dx = x1 - x0
+            dy = y1 - y0
+
+            segment_distance = math.sqrt(dx * dx + dy * dy)
+            segment_heading = math.atan2(dy, dx)
 
             self.get_logger().info(
-                f'WP {self.current_wp_index} heading align: '
-                f'beta={beta:.3f}, omega={omega:.3f}, '
-                f'L={left_cmd:.3f}, R={right_cmd:.3f}'
+                f'========== Segment {i} =========='
             )
+            self.get_logger().info(
+                f'From WP {i - 1}: '
+                f'({x0:.2f}, {y0:.2f}, {theta0:.2f}) '
+                f'to WP {i}: '
+                f'({x1:.2f}, {y1:.2f}, {theta1:.2f})'
+            )
+            self.get_logger().info(
+                f'Segment distance={segment_distance:.3f} m, '
+                f'segment heading={segment_heading:.3f} rad, '
+                f'final heading={theta1:.3f} rad'
+            )
+
+            # 1. Turn to the direction of the segment.
+            self.turn_to_heading(segment_heading)
+
+            # 2. Drive straight while holding segment heading.
+            self.drive_straight_with_heading_hold(
+                segment_distance,
+                segment_heading
+            )
+
+            # 3. At the waypoint, turn to the desired final waypoint heading.
+            self.turn_to_heading(theta1)
+
+        self.stop_robot(1.0)
+        self.get_logger().info('All waypoints completed.')
 
 
 def main(args=None):
     rclpy.init(args=args)
 
-    node = WaypointFollower()
+    node = IMUWaypointFollower()
 
     try:
-        rclpy.spin(node)
+        node.run_waypoints()
     except KeyboardInterrupt:
         pass
     finally:
-        node.stop_robot()
+        node.stop_robot(0.5)
         node.destroy_node()
-        rclpy.shutdown()
+
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':
