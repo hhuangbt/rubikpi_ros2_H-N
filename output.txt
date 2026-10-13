@@ -1,0 +1,89 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-10-09-18-30-17-082339-ubuntu-5704
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [motor_control-1]: process started with pid [5707]
+[INFO] [keyboard_control-2]: process started with pid [5708]
+[keyboard_control-2] Traceback (most recent call last):
+[keyboard_control-2]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/keyboard_control", line 33, in <module>
+[keyboard_control-2]     sys.exit(load_entry_point('robot-control==0.0.0', 'console_scripts', 'keyboard_control')())
+[keyboard_control-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[keyboard_control-2]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/keyboard_control", line 25, in importlib_load_entry_point
+[keyboard_control-2]     return next(matches).load()
+[keyboard_control-2]            ^^^^^^^^^^^^^^^^^^^^
+[keyboard_control-2]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+[keyboard_control-2]     module = import_module(match.group('module'))
+[keyboard_control-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[keyboard_control-2]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+[keyboard_control-2]     return _bootstrap._gcd_import(name[level:], package, level)
+[keyboard_control-2]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+[keyboard_control-2]   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[keyboard_control-2]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/python3.12/site-packages/robot_control/keyboard_control.py", line 4, in <module>
+[keyboard_control-2]     from pynput.keyboard import Key, Listener
+[keyboard_control-2]   File "/home/ubuntu/.local/lib/python3.12/site-packages/pynput/__init__.py", line 42, in <module>
+[keyboard_control-2]     from . import keyboard
+[keyboard_control-2]   File "/home/ubuntu/.local/lib/python3.12/site-packages/pynput/keyboard/__init__.py", line 31, in <module>
+[keyboard_control-2]     backend = backend(__name__)
+[keyboard_control-2]               ^^^^^^^^^^^^^^^^^
+[keyboard_control-2]   File "/home/ubuntu/.local/lib/python3.12/site-packages/pynput/_util/__init__.py", line 80, in backend
+[keyboard_control-2]     raise ImportError(
+[keyboard_control-2] ImportError: this platform is not supported: ('failed to acquire X connection: Bad display name ""', DisplayNameError(''))
+[keyboard_control-2] 
+[keyboard_control-2] Try one of the following resolutions:
+[keyboard_control-2] 
+[keyboard_control-2]  * Please make sure that you have an X server running, and that the DISPLAY environment variable is set correctly
+[ERROR] [keyboard_control-2]: process has died [pid 5708, exit code 1, cmd '/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/keyboard_control --ros-args -r __node:=keyboard_controller_node'].
+[INFO] [launch]: process[keyboard_control-2] was required: shutting down launched system
+[INFO] [motor_control-1]: sending signal 'SIGINT' to process[motor_control-1]
+[motor_control-1] Traceback (most recent call last):
+[motor_control-1]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/motor_control", line 33, in <module>
+[motor_control-1]     sys.exit(load_entry_point('robot-control==0.0.0', 'console_scripts', 'motor_control')())
+[motor_control-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/motor_control", line 25, in importlib_load_entry_point
+[motor_control-1]     return next(matches).load()
+[motor_control-1]            ^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+[motor_control-1]     module = import_module(match.group('module'))
+[motor_control-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+[motor_control-1]     return _bootstrap._gcd_import(name[level:], package, level)
+[motor_control-1]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+[motor_control-1]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+[motor_control-1]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+[motor_control-1]   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+[motor_control-1]   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+[motor_control-1]   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[motor_control-1]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/python3.12/site-packages/robot_control/motor_control.py", line 6, in <module>
+[motor_control-1]     import serial
+[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/__init__.py", line 10, in <module>
+[motor_control-1]     from . import utilities, abc, model, marshal, errors, properties, meta, hooks, test, request
+[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/model.py", line 38, in <module>
+[motor_control-1]     from . import properties, meta, errors, hooks, abc
+[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/properties.py", line 9, in <module>
+[motor_control-1]     backport()  # noqa
+[motor_control-1]     ^^^^^^^^^^
+[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/utilities/compatibility.py", line 21, in backport
+[motor_control-1]     frame_info = inspect.stack()[1]  # type: inspect.FrameInfo
+[motor_control-1]                  ^^^^^^^^^^^^^^^
+[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 1770, in stack
+[motor_control-1]     return getouterframes(sys._getframe(1), context)
+[motor_control-1]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 1745, in getouterframes
+[motor_control-1]     traceback_info = getframeinfo(frame, context)
+[motor_control-1]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 1703, in getframeinfo
+[motor_control-1]     filename = getsourcefile(frame) or getfile(frame)
+[motor_control-1]                ^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 963, in getsourcefile
+[motor_control-1]     module = getmodule(object, filename)
+[motor_control-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 999, in getmodule
+[motor_control-1]     for modname, module in sys.modules.copy().items():
+[motor_control-1]                            ^^^^^^^^^^^^^^^^^^
+[motor_control-1] KeyboardInterrupt
+[ERROR] [motor_control-1]: process has died [pid 5707, exit code -2, cmd '/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/motor_control --ros-args -r __node:=motor_controller_node'].
+[INFO] [launch]: process[motor_control-1] was required: shutting down launched system
