@@ -399,6 +399,9 @@ class IMUWaypointFollower(Node):
         # in case that final state desired is not facing next waypoint.
         self.turn_to_heading(final_heading)
 
+    def quintic(self, segment_heading, segment_distance, final_heading):
+        pass
+
     def run_waypoints(self, trajectory: Trajectory | None = None):
         if trajectory is None:
             trajectory = self.turn_straight_final_turn
