@@ -107,7 +107,7 @@ class IMUWaypointFollower(Node):
         # Motor command calibration
         # ----------------------------
 
-        # You observed that straight motion requires:
+        # We observed that straight motion requires:
         #     left : right = 1 : 0.5
         #
         # So the forward command will be:
