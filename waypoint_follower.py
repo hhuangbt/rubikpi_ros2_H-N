@@ -418,6 +418,7 @@ class IMUWaypointFollower(Node):
             )
 
             # 3. At the waypoint, turn to the desired final waypoint heading.
+            # in case that final state desired is not facing next waypoint.
             self.turn_to_heading(theta1)
 
         self.stop_robot(1.0)
