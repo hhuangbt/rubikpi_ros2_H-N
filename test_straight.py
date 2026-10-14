@@ -6,10 +6,10 @@ BAUD = 115200
 
 s = serial.Serial(PORT, BAUD, timeout=1)
 
-V = 0.50
+V = 0.3
 
 LEFT_GAIN = 1.00
-RIGHT_GAIN = 0.50
+RIGHT_GAIN = 0.45
 
 
 def stop():

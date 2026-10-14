@@ -124,11 +124,11 @@ class IMUWaypointFollower(Node):
         #     left_forward_cmd  = base_cmd * 1.0
         #     right_forward_cmd = base_cmd * 0.5
         self.left_forward_scale = 1.0
-        self.right_forward_scale = 0.5
+        self.right_forward_scale = 0.45
 
         # Base command for driving forward.
         # Because motor_control.py clips to [-0.5, 0.5], keep this modest.
-        self.base_forward_cmd = 0.25
+        self.base_forward_cmd = 0.3
 
         # Estimated real forward speed when using the above base command
         
@@ -136,7 +136,7 @@ class IMUWaypointFollower(Node):
         # Replace this with measured speed.
         # max speed should be 1.25 m/s, depends on floor material and battery voltage.
         # maybe can read battery voltage and adjust speed accordingly?
-        self.forward_speed_mps = 0.20
+        self.forward_speed_mps = 0.224
 
         # Maximum motor command.
         self.motor_cmd_max = 0.5
@@ -152,24 +152,26 @@ class IMUWaypointFollower(Node):
         # During straight driving, heading correction is usually smaller.
         self.max_heading_correction = 0.12
 
+        self.min_turn_cmd = 0.08   # MEASURE: lowest in-place command that reliably moves both wheels
+
         # ----------------------------
         # PID controllers
         # ----------------------------
 
         # PID for turning in place.
         self.turn_pid = PID(
-            kp=0.45,
-            ki=0.0,
-            kd=0.06,
+            kp=0.3,
+            ki=0.02,
+            kd=0.0,
             output_limit=self.max_turn_cmd,
             integral_limit=1.0
         )
 
         # PID for keeping heading while driving straight.
         self.drive_heading_pid = PID(
-            kp=0.35,
+            kp=0.0,
             ki=0.0,
-            kd=0.04,
+            kd=0.0,
             output_limit=self.max_heading_correction,
             integral_limit=1.0
         )
@@ -215,6 +217,10 @@ class IMUWaypointFollower(Node):
             f'right_scale={self.right_forward_scale}, '
             f'base_forward_cmd={self.base_forward_cmd}'
         )
+
+    def publish_wheels(self, left, right):
+        """left/right are equal-effective wheel speeds; scales convert to motor commands."""
+        self.publish_motor(left * self.left_forward_scale, right * self.right_forward_scale)
 
     def imu_callback(self, msg):
         raw = yaw_from_quaternion(msg.orientation)
@@ -288,21 +294,23 @@ class IMUWaypointFollower(Node):
             current_yaw = self.yaw
             error = wrap_to_pi(target_heading - current_yaw)
 
-            turn_cmd = self.turn_pid.update(error, dt)
+            # turn_to_heading, inside the loop
+            turn_correction = self.turn_pid.update(error, dt)
 
-            # Positive error means we need positive yaw change.
-            # For differential drive:
-            #   left negative, right positive -> turn left
-            left_cmd = -turn_cmd
-            right_cmd = turn_cmd
+            if abs(error) > self.yaw_tolerance:
+                turn_correction = math.copysign(
+                    max(abs(turn_correction), self.min_turn_cmd), turn_correction
+                )
 
-            self.publish_motor(left_cmd, right_cmd)
+            # positive error -> turn left: left wheel back, right wheel forward
+            left_cmd, right_cmd = -turn_correction, turn_correction
+            self.publish_wheels(left_cmd, right_cmd)
 
             self.get_logger().info(
                 f'TURN target={target_heading:.3f}, '
                 f'yaw={current_yaw:.3f}, '
                 f'error={error:.3f}, '
-                f'cmd={turn_cmd:.3f}, '
+                f'cmd={turn_correction:.3f}, '
                 f'L={left_cmd:.3f}, R={right_cmd:.3f}'
             )
 
@@ -361,15 +369,15 @@ class IMUWaypointFollower(Node):
 
             # Forward command uses your measured asymmetry:
             # left:right = 1:0.5
-            left_forward = self.base_forward_cmd * self.left_forward_scale
-            right_forward = self.base_forward_cmd * self.right_forward_scale
+            # left_forward = self.base_forward_cmd * self.left_forward_scale
+            # right_forward = self.base_forward_cmd * self.right_forward_scale
 
             # Positive correction should turn robot left:
             #   left decreases, right increases.
-            left_cmd = left_forward - correction
-            right_cmd = right_forward + correction
+            left_cmd = self.base_forward_cmd - correction
+            right_cmd = self.base_forward_cmd + correction
 
-            self.publish_motor(left_cmd, right_cmd)
+            self.publish_wheels(left_cmd, right_cmd)
 
             remaining = drive_time - (now - start_time)
 
@@ -455,7 +463,7 @@ def read_waypoints_from_file(file_name: str):
 def main(args=None):
     rclpy.init(args=args)
 
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoints.txt'))
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('test_waypoints.txt'))
 
     try:
         node.run_waypoints()
