@@ -51,7 +51,7 @@ class MotorCommandTester(Node):
         # time.sleep(2.0)
 
         self.get_logger().info('Test 4: rotate direction B')
-        self.hold(-0.35, 0.35, 2.0)
+        self.hold(-0.5, 0.35, 2.0)
         time.sleep(1.0)
 
         self.get_logger().info('Test complete')
