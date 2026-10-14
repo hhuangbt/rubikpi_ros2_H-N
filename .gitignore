@@ -3,3 +3,4 @@ install/
 log/
 
 imu_tester.py
+gamma_tester.py

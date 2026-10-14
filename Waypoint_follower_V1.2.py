@@ -84,17 +84,17 @@ class IMUWaypointFollower(Node):
 
         # Forward calibration
         self.left_forward_scale = 1.0
-        self.right_forward_scale = 0.47
+        self.right_forward_scale = 0.645
         self.base_forward_cmd = 0.3
-        self.forward_speed_mps = 0.250
+        self.forward_speed_mps = 0.279
         self.motor_cmd_max = 0.5
 
         # Turn calibration
         self.turn_fast_left_abs = 0.50
         self.turn_fast_right_abs = 0.50
 
-        self.turn_slow_left_abs = 0.28
-        self.turn_slow_right_abs = 0.28
+        self.turn_slow_left_abs = 0.35
+        self.turn_slow_right_abs = 0.35
 
 
         self.slow_turn_error = 0.35
@@ -324,6 +324,7 @@ class IMUWaypointFollower(Node):
             left_cmd = self.base_forward_cmd - correction
             right_cmd = self.base_forward_cmd + correction
 
+
             actual_left, actual_right = self.publish_wheels(left_cmd, right_cmd)
 
             if now - self.last_drive_log_time > self.log_interval:
@@ -402,7 +403,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     node = IMUWaypointFollower(
-        waypoints=read_waypoints_from_file('/home/ubuntu/rubikpi_ros2_H-N/waypoint_tests/square_test.txt')
+        waypoints=read_waypoints_from_file('waypoint_tests/turn_test.txt')
     )
 
     try:

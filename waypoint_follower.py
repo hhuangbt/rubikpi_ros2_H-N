@@ -124,7 +124,7 @@ class IMUWaypointFollower(Node):
         #     left_forward_cmd  = base_cmd * 1.0
         #     right_forward_cmd = base_cmd * 0.5
         self.left_forward_scale = 1.0
-        self.right_forward_scale = 0.45
+        self.right_forward_scale = 0.645
 
         # Base command for driving forward.
         # Because motor_control.py clips to [-0.5, 0.5], keep this modest.
@@ -134,7 +134,7 @@ class IMUWaypointFollower(Node):
         
         # max speed should be 1.25 m/s, depends on floor material and battery voltage.
         # maybe can read battery voltage and adjust speed accordingly?
-        self.forward_speed_mps = 0.224
+        self.forward_speed_mps = 0.2795
 
         # Maximum motor command.
         self.motor_cmd_max = 0.5
@@ -166,9 +166,9 @@ class IMUWaypointFollower(Node):
 
         # PID for keeping heading while driving straight.
         self.drive_heading_pid = PID(
-            kp=0.20,
+            kp=0.27,
             ki=0.0,
-            kd=0.01,
+            kd=0.015,
             output_limit=self.max_heading_correction,
             integral_limit=1.0
         )
@@ -176,6 +176,7 @@ class IMUWaypointFollower(Node):
         # ----------------------------
         # Tolerances
         # ----------------------------
+        self.stopped_rate = 0.15
         self.yaw_tolerance = 0.18      # rad
         self.settle_time = 0.25         # seconds
 
@@ -190,6 +191,14 @@ class IMUWaypointFollower(Node):
         self.gyro_bias = -0.36      # assumed constant bias, from tests
         self.last_imu_t = None
         self.have_imu = False
+        self.coast_time = 0.25    # sec
+
+        # ----------------------------
+        # Dims
+        # ----------------------------
+
+        self.track_width = 12.5 # cm
+        self.usable_track_width = 18 # cm (larger due to wheel slippage)
 
         # ----------------------------
         # ROS interfaces
@@ -294,11 +303,11 @@ class IMUWaypointFollower(Node):
         )
 
         stable_start = None
-        last_time = time.time()
+        braking = False
+        # last_time = time.time()
 
         while rclpy.ok():
             rclpy.spin_once(self, timeout_sec=0.01)
-
             now = time.time()
 
             # pid not particularly necessary needed since turning band is so tiny
@@ -306,32 +315,43 @@ class IMUWaypointFollower(Node):
             # last_time = now
 
             current_yaw = self.yaw
-            error = wrap_to_pi(target_heading - current_yaw)
+            current_rate = self.yaw_rate
+            moving = abs(current_rate) > self.stopped_rate
 
-            if abs(error) > self.yaw_tolerance:
-                turn_cmd = math.copysign(self.turn_cmd, error)   # left if error > 0, right if < 0
-            else:
+            abs_error = wrap_to_pi(target_heading - current_yaw)
+
+            if braking:
+                # committed to stopping: hold zero until the robot has actually stopped
                 turn_cmd = 0.0
+                if not moving:
+                    braking = False
+            else:
+                predicted_yaw = wrap_to_pi(current_yaw + current_rate * self.coast_time)
+                pred_error = wrap_to_pi(target_heading - predicted_yaw)
+                if abs(pred_error) > self.yaw_tolerance:
+                    turn_cmd = math.copysign(self.turn_cmd, pred_error)  # left if error > 0, right if < 0
+                else:
+                    turn_cmd = 0.0
+                    braking = True
 
             self.publish_motor(-turn_cmd, turn_cmd)
 
             self.get_logger().info(
                 f'TURN target={target_heading:.3f}, '
                 f'yaw={current_yaw:.3f}, '
-                f'error={error:.3f}, '
+                f'error={abs_error:.3f}, '
                 f'cmd={turn_cmd:.3f}, '
                 f'L={-turn_cmd:.3f}, R={turn_cmd:.3f}'
             )
 
-            if abs(error) < self.yaw_tolerance:
+            # settle if tolerance within range, and not moving
+            if not moving and abs(abs_error) < self.yaw_tolerance:
                 if stable_start is None:
                     stable_start = now
                 elif now - stable_start >= self.settle_time:
                     break
             else:
                 stable_start = None
-
-        time.sleep(0.02)
 
         self.stop_robot(self.pause_time)
 
@@ -372,9 +392,9 @@ class IMUWaypointFollower(Node):
             last_time = now
 
             current_yaw = self.yaw
-            error = wrap_to_pi(target_heading - current_yaw)
+            abs_error = wrap_to_pi(target_heading - current_yaw)
 
-            correction = self.drive_heading_pid.update(error, dt)
+            correction = self.drive_heading_pid.update(abs_error, dt)
 
             # Forward command uses your measured asymmetry:
             # left:right = 1:0.5
@@ -392,13 +412,11 @@ class IMUWaypointFollower(Node):
 
             self.get_logger().info(
                 f'DRIVE yaw={current_yaw:.3f}, '
-                f'error={error:.3f}, '
+                f'error={abs_error:.3f}, '
                 f'corr={correction:.3f}, '
                 f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
                 f't_remaining={remaining:.2f}'
             )
-
-        time.sleep(0.02)
 
         self.stop_robot(self.pause_time)
 
@@ -472,7 +490,8 @@ def read_waypoints_from_file(file_name: str):
 def main(args=None):
     rclpy.init(args=args)
 
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoint_tests/turn_test.txt'))
+    # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoint_tests/turn_test.txt'))
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoint_tests/Drive_test.txt'))
 
     try:
         node.run_waypoints()
