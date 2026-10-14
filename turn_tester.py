@@ -25,9 +25,13 @@ class MotorCommandTester(Node):
         self.pub = self.create_publisher(Float32MultiArray, 'motor_commands', 10)
         self.create_subscription(Imu, 'imu_data', self.imu_cb, 10)
         self.yaw = None
+        self.gz = 0.0
+        self.n_msgs = 0
+        self.n_distinct = 0
+        self.last_yaw = None
 
-    def imu_cb(self, msg):
-        self.yaw = yaw_from_quaternion(msg.orientation)
+    # def imu_cb(self, msg):
+    #     self.yaw = yaw_from_quaternion(msg.orientation)
 
     def send(self, left, right):
         """left/right are equal-effective wheel speeds; scales applied here."""
@@ -77,34 +81,51 @@ class MotorCommandTester(Node):
                 self.get_logger().warn('No /imu_data yet. Is motor_controller_node running?')
                 t = time.time()
 
-    def turn_90_test(self, cmd=None, target_deg=90.0, timeout=10.0):
+    def imu_cb(self, msg):
+        self.yaw = yaw_from_quaternion(msg.orientation)
+        self.gz = msg.angular_velocity.z
+        self.n_msgs += 1
+        if self.yaw != self.last_yaw:
+            self.n_distinct += 1
+            self.last_yaw = self.yaw
+
+    def turn_90_test(self, cmd=None, target_deg=90.0, timeout=4.0):
         cmd = MIN_TURN_V if cmd is None else cmd
         self.wait_for_imu()
         start = self.yaw
         target = math.radians(target_deg)
-        self.get_logger().info(
-            f'Turning left {target_deg:.0f} deg at cmd={cmd:.2f} '
-            f'(motor L={-cmd * LEFT_SCALE:.3f}, R={cmd * RIGHT_SCALE:.3f})'
-        )
+        self.n_msgs = self.n_distinct = 0
+        triggered = False
+        self.get_logger().info(f'Turning left {target_deg:.0f} deg at cmd={cmd:.2f}')
 
-        t0 = time.time()
+        t0 = last_log = time.time()
         while rclpy.ok() and time.time() - t0 < timeout:
-            if wrap_to_pi(self.yaw - start) >= target: # type: ignore
+            rel = wrap_to_pi(self.yaw - start) # type: ignore
+            if rel >= target:
+                triggered = True
                 break
+            if time.time() - last_log >= 0.25:
+                last_log = time.time()
+                self.get_logger().info(
+                    f't={last_log - t0:.2f}s yaw={math.degrees(rel):7.1f} deg gz={self.gz:.3f}')
             self.spin_for(-cmd, cmd, 0.05)
 
+        elapsed = time.time() - t0
+        msgs, distinct = self.n_msgs, self.n_distinct
         at_trigger = math.degrees(wrap_to_pi(self.yaw - start)) # type: ignore
         self.stop(1.5)
         final = math.degrees(wrap_to_pi(self.yaw - start)) # type: ignore
 
-        if at_trigger < 5.0:
-            self.get_logger().warn(
-                f'Robot barely moved ({at_trigger:.1f} deg). MIN_TURN_V={cmd:.2f} is below the deadband; raise it.'
-            )
         self.get_logger().info(
-            f'at_trigger={at_trigger:.1f} deg  final={final:.1f} deg  '
-            f'overshoot={final - target_deg:+.1f} deg'
-        )
+            f'IMU: {msgs / elapsed:.0f} msgs/s, {distinct / elapsed:.0f} distinct yaw/s')
+        if triggered:
+            self.get_logger().info(
+                f'at_trigger={at_trigger:.1f} deg  final={final:.1f} deg  '
+                f'overshoot={final - target_deg:+.1f} deg')
+        else:
+            self.get_logger().warn(
+                f'Never reached {target_deg:.0f} deg in {timeout:.0f}s. '
+                f'Last yaw={at_trigger:.1f} deg, final={final:.1f} deg')
 
     def run_test(self):
         time.sleep(1.0)
