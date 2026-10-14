@@ -194,9 +194,10 @@ class IMUWaypointFollower(Node):
         self.coast_time = 0.25    # sec
 
         # ----------------------------
-        # Dims
+        # Kinematic Model Dims
         # ----------------------------
 
+        self.wheel_diam = 7.5 # cm
         self.track_width = 12.5 # cm
         self.usable_track_width = 18 # cm (larger due to wheel slippage)
 
