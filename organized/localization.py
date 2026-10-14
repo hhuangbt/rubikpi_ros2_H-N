@@ -31,7 +31,9 @@ class Pose:
         self.yaw_rate = math.radians(raw_deg - self.gyro_bias)
         self.yaw = utils.wrap_to_pi(self.yaw + self.yaw_rate * dt)
 
+    # don't really have any true position measurement
+    # so just using dead reckoning based on heading and velocity
     def update_position(self, v, dt):
-            self.x += v * math.cos(self.yaw) * dt
-            self.y += v * math.sin(self.yaw) * dt
+        self.x += v * math.cos(self.yaw) * dt
+        self.y += v * math.sin(self.yaw) * dt
 
