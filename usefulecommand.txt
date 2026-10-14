@@ -29,6 +29,10 @@ ros2 topic hz /topic_name
 
 sudo nmcli dev wifi connect "MySpectrumWiFi78-5G" password "classysled835"
 sudo nmcli dev wifi connect "iPhone" password "777888999"
+sudo nmcli dev wifi connect "iphone_nishanth" password "paul0829"
+sudo nmcli dev wifi connect "UCSD_GUEST"
+sudo nmcli dev wifi connect "SpectrumSetup-3A" password "checkleader069
+
 
 #Run the packages
 ros2 run robot_control motor_control
@@ -36,3 +40,8 @@ ros2 run robot_control keyboard_control
 
 #Run the waypoint_follower.py
 python3 ~/rubikpi_ros2_H-N/waypoint_follower.py
+
+# connect robot (wired) (mac)
+ls /dev/cu.*
+
+screen /dev/cu.usbmodem58C60621861 115200
