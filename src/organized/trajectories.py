@@ -11,19 +11,20 @@ class Trajectories:
     def __init__(self, node):
         self.node = node
 
-        # Tuning for the in-place turn.
+        # turn tuning
         self.stopped_rate = 0.15 # rad/s
         self.yaw_tolerance = 0.18 # rad
         self.settle_time = 0.25 # s
         self.coast_time = 0.25 # s
         self.pause_time = 0.2 # s, pause between actions
 
-        # Tuning for holding heading while driving straight.
-        self.max_heading_correction = 0.12
+        # how much pid can maximally correct for
+        self.max_heading_correction = 0.12 * node.kinematics.omega_per_cmd
+        # multiplying by omega_per_cmd puts corrections in rad/s
         self.drive_heading_pid = PID(
-            kp=0.27,
-            ki=0.0,
-            kd=0.015,
+            kp=0.27 * node.kinematics.omega_per_cmd,
+            ki=0.0 * node.kinematics.omega_per_cmd,
+            kd=0.015 * node.kinematics.omega_per_cmd,
             output_limit=self.max_heading_correction,
             integral_limit=1.0,
         )
@@ -39,10 +40,13 @@ class Trajectories:
 
         stable_start = None
         braking = False
+        last_time = time.time()
 
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.01)
             now = time.time()
+            dt = now - last_time
+            last_time = now
 
             current_yaw = node.pose.yaw
             current_rate = node.pose.yaw_rate
@@ -64,7 +68,9 @@ class Trajectories:
                     turn_cmd = 0.0
                     braking = True
 
-            node.publish_motor(-turn_cmd, turn_cmd)
+            l, r = node.publish_motor(-turn_cmd, turn_cmd)
+            v_actual, _ = node.kinematics.from_wheels(l, r)
+            node.pose.update_position(v_actual, dt)
 
             node.get_logger().info(
                 f'TURN target={target_heading:.3f}, '
@@ -96,7 +102,6 @@ class Trajectories:
         target_heading = wrap_to_pi(target_heading)
 
         speed = node.kinematics.forward_speed_mps
-        base = node.kinematics.base_forward_cmd
         drive_time = distance / speed
 
         self.drive_heading_pid.reset()
@@ -120,21 +125,20 @@ class Trajectories:
             current_yaw = node.pose.yaw
             abs_error = wrap_to_pi(target_heading - current_yaw)
 
-            correction = self.drive_heading_pid.update(abs_error, dt)
+            omega_corr = self.drive_heading_pid.update(abs_error, dt)
+            # Pos correction turns left: left slows, right speeds up.
+            left_cmd, right_cmd = node.kinematics.to_wheels(speed, omega_corr)
 
-            # Positive correction turns left: left slows, right speeds up.
-            left_cmd = base - correction
-            right_cmd = base + correction
-
-            node.publish_wheels(left_cmd, right_cmd)
-            node.pose.update_position(speed, dt)
+            l, r = node.publish_motor(left_cmd, right_cmd)
+            v_actual, _ = node.kinematics.from_wheels(l, r) # should be equal to forward_mps (unless clipped)
+            node.pose.update_position(v_actual, dt)
 
             remaining = drive_time - (now - start_time)
 
             node.get_logger().info(
                 f'DRIVE yaw={current_yaw:.3f}, '
                 f'error={abs_error:.3f}, '
-                f'corr={correction:.3f}, '
+                f'omega_corr={omega_corr:.3f}, '
                 f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
                 f't_remaining={remaining:.2f}'
             )

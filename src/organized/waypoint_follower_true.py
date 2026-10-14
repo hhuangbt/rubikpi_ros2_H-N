@@ -86,10 +86,6 @@ class IMUWaypointFollower(Node):
         self.motor_pub.publish(msg)
         return left_cmd, right_cmd
 
-    def publish_wheels(self, left, right):
-        self.publish_motor(left * self.kinematics.left_forward_scale,
-                           right * self.kinematics.right_forward_scale)
-
     def stop_robot(self, duration=0.3):
         """
         Publish stop commands repeatedly for duration seconds.

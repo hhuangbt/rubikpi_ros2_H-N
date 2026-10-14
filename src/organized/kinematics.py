@@ -15,6 +15,9 @@ class Kinematics:
         self.track_width = 0.125 # m
         self.usable_track_width = 0.37 # m
 
+        # ratio of angular velocity to command values (-0.5 to 0.5)
+        self.omega_per_cmd = 2 * self.forward_speed_mps / (self.base_forward_cmd * self.usable_track_width)
+
     # information to send to the motors controlling wheels
     # IK
     def to_wheels(self, v, omega):
