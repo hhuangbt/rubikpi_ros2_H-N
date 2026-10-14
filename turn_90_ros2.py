@@ -38,9 +38,9 @@ class MotorCommandTester(Node):
         self.get_logger().info('Waiting for publisher connection...')
         time.sleep(1.0)
 
-        self.get_logger().info('Test 1: forward')
-        self.hold(0.35, 0.35, 2.0)
-        time.sleep(1.0)
+        # self.get_logger().info('Test 1: forward')
+        # self.hold(0.35, 0.35, 2.0)
+        # time.sleep(1.0)
 
         # self.get_logger().info('Test 2: backward')
         # self.hold(-0.35, -0.35, 2.0)
@@ -50,9 +50,9 @@ class MotorCommandTester(Node):
         # self.hold(0.35, -0.35, 2.0)
         # time.sleep(2.0)
 
-        # self.get_logger().info('Test 4: rotate direction B')
-        # self.hold(-0.35, 0.35, 2.0)
-        # time.sleep(1.0)
+        self.get_logger().info('Test 4: rotate direction B')
+        self.hold(-0.35, 0.35, 2.0)
+        time.sleep(1.0)
 
         self.get_logger().info('Test complete')
         self.stop()
