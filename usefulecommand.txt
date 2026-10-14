@@ -31,7 +31,7 @@ sudo nmcli dev wifi connect "MySpectrumWiFi78-5G" password "classysled835"
 sudo nmcli dev wifi connect "iPhone" password "777888999"
 sudo nmcli dev wifi connect "iphone_nishanth" password "paul0829"
 sudo nmcli dev wifi connect "UCSD_GUEST"
-sudo nmcli dev wifi connect "SpectrumSetup-3A" password "checkleader069
+sudo nmcli dev wifi connect "SpectrumSetup-3A" password "checkleader069"
 
 
 #Run the packages
@@ -45,3 +45,6 @@ python3 ~/rubikpi_ros2_H-N/waypoint_follower.py
 ls /dev/cu.*
 
 screen /dev/cu.usbmodem58C60621861 115200
+
+# nishanth ssh
+ssh ubuntu@192.168.1.56
