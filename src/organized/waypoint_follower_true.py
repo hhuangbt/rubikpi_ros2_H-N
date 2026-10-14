@@ -17,8 +17,7 @@ from trajectories import Trajectories
 
 Trajectory = Callable[[float, float, float], None]
 
-
-class IMUWaypointFollower(Node, Trajectories):
+class IMUWaypointFollower(Node):
     def __init__(self, waypoints: list[tuple[float, float, float]] | None=None):
         super().__init__('imu_waypoint_follower')
 
@@ -40,7 +39,7 @@ class IMUWaypointFollower(Node, Trajectories):
         else:
             self.waypoints = waypoints
         
-        self.kin = kinematics.Kinematics()
+        self.kinematics = kinematics.Kinematics()
         self.pose = localization.Pose()
         self.traj = Trajectories(self)
 
@@ -64,9 +63,9 @@ class IMUWaypointFollower(Node, Trajectories):
         self.get_logger().info('Subscribing to: imu_data')
         self.get_logger().info('Publishing to: motor_commands')
         self.get_logger().info(
-            f'Forward calibration: left_scale={self.kin.left_forward_scale}, '
-            f'right_scale={self.kin.right_forward_scale}, '
-            f'base_forward_cmd={self.kin.base_forward_cmd}'
+            f'Forward calibration: left_scale={self.kinematics.left_forward_scale}, '
+            f'right_scale={self.kinematics.right_forward_scale}, '
+            f'base_forward_cmd={self.kinematics.base_forward_cmd}'
         )
 
     def imu_callback(self, msg):
@@ -79,12 +78,17 @@ class IMUWaypointFollower(Node, Trajectories):
 
 
     def publish_motor(self, left_cmd, right_cmd):
-        left_cmd = utils.clip(left_cmd, -self.kin.motor_cmd_max, self.kin.motor_cmd_max)
-        right_cmd = utils.clip(right_cmd, -self.kin.motor_cmd_max, self.kin.motor_cmd_max)
+        left_cmd = utils.clip(left_cmd, -self.kinematics.motor_cmd_max, self.kinematics.motor_cmd_max)
+        right_cmd = utils.clip(right_cmd, -self.kinematics.motor_cmd_max, self.kinematics.motor_cmd_max)
 
         msg = Float32MultiArray()
         msg.data = [float(left_cmd), float(right_cmd)]
         self.motor_pub.publish(msg)
+        return left_cmd, right_cmd
+
+    def publish_wheels(self, left, right):
+        self.publish_motor(left * self.kinematics.left_forward_scale,
+                           right * self.kinematics.right_forward_scale)
 
     def stop_robot(self, duration=0.3):
         """
