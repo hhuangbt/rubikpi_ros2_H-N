@@ -101,7 +101,7 @@ class MotorCommandTester(Node):
         t0 = last_log = time.time()
         while rclpy.ok() and time.time() - t0 < timeout:
             rel = wrap_to_pi(self.yaw - start) # type: ignore
-            if rel >= target:
+            if rel <= -target:
                 triggered = True
                 break
             if time.time() - last_log >= 0.25:
