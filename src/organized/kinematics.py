@@ -4,7 +4,7 @@ class Kinematics:
         self.forward_speed_mps = 0.2795
         self.base_forward_cmd = 0.3
         self.left_forward_scale = 1.0
-        self.right_forward_scale = 0.68
+        self.right_forward_scale = 0.77
 
         self.left_ratio = self.forward_speed_mps / (self.base_forward_cmd * self.left_forward_scale)
         self.right_ratio = self.forward_speed_mps / (self.base_forward_cmd * self.right_forward_scale)
@@ -16,7 +16,7 @@ class Kinematics:
         # since the robot has 4 wheels, turning means the wheels skid/slip when turning which is slower
         # than the two wheeled model would predict
         # so we add this slip factor to adjust for the actual time it takes
-        self.tw_multiplier = 3
+        self.tw_multiplier = 4.8
         self.effective_width = self.track_width * self.tw_multiplier
 
         # ratio of angular velocity to command values (-0.5 to 0.5)

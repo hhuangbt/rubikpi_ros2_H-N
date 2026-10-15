@@ -1,89 +1,185 @@
-[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-10-09-18-30-17-082339-ubuntu-5704
-[INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [motor_control-1]: process started with pid [5707]
-[INFO] [keyboard_control-2]: process started with pid [5708]
-[keyboard_control-2] Traceback (most recent call last):
-[keyboard_control-2]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/keyboard_control", line 33, in <module>
-[keyboard_control-2]     sys.exit(load_entry_point('robot-control==0.0.0', 'console_scripts', 'keyboard_control')())
-[keyboard_control-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[keyboard_control-2]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/keyboard_control", line 25, in importlib_load_entry_point
-[keyboard_control-2]     return next(matches).load()
-[keyboard_control-2]            ^^^^^^^^^^^^^^^^^^^^
-[keyboard_control-2]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
-[keyboard_control-2]     module = import_module(match.group('module'))
-[keyboard_control-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[keyboard_control-2]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
-[keyboard_control-2]     return _bootstrap._gcd_import(name[level:], package, level)
-[keyboard_control-2]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-[keyboard_control-2]   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
-[keyboard_control-2]   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-[keyboard_control-2]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/python3.12/site-packages/robot_control/keyboard_control.py", line 4, in <module>
-[keyboard_control-2]     from pynput.keyboard import Key, Listener
-[keyboard_control-2]   File "/home/ubuntu/.local/lib/python3.12/site-packages/pynput/__init__.py", line 42, in <module>
-[keyboard_control-2]     from . import keyboard
-[keyboard_control-2]   File "/home/ubuntu/.local/lib/python3.12/site-packages/pynput/keyboard/__init__.py", line 31, in <module>
-[keyboard_control-2]     backend = backend(__name__)
-[keyboard_control-2]               ^^^^^^^^^^^^^^^^^
-[keyboard_control-2]   File "/home/ubuntu/.local/lib/python3.12/site-packages/pynput/_util/__init__.py", line 80, in backend
-[keyboard_control-2]     raise ImportError(
-[keyboard_control-2] ImportError: this platform is not supported: ('failed to acquire X connection: Bad display name ""', DisplayNameError(''))
-[keyboard_control-2] 
-[keyboard_control-2] Try one of the following resolutions:
-[keyboard_control-2] 
-[keyboard_control-2]  * Please make sure that you have an X server running, and that the DISPLAY environment variable is set correctly
-[ERROR] [keyboard_control-2]: process has died [pid 5708, exit code 1, cmd '/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/keyboard_control --ros-args -r __node:=keyboard_controller_node'].
-[INFO] [launch]: process[keyboard_control-2] was required: shutting down launched system
-[INFO] [motor_control-1]: sending signal 'SIGINT' to process[motor_control-1]
-[motor_control-1] Traceback (most recent call last):
-[motor_control-1]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/motor_control", line 33, in <module>
-[motor_control-1]     sys.exit(load_entry_point('robot-control==0.0.0', 'console_scripts', 'motor_control')())
-[motor_control-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/motor_control", line 25, in importlib_load_entry_point
-[motor_control-1]     return next(matches).load()
-[motor_control-1]            ^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
-[motor_control-1]     module = import_module(match.group('module'))
-[motor_control-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
-[motor_control-1]     return _bootstrap._gcd_import(name[level:], package, level)
-[motor_control-1]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-[motor_control-1]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-[motor_control-1]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-[motor_control-1]   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-[motor_control-1]   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
-[motor_control-1]   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-[motor_control-1]   File "/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/python3.12/site-packages/robot_control/motor_control.py", line 6, in <module>
-[motor_control-1]     import serial
-[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/__init__.py", line 10, in <module>
-[motor_control-1]     from . import utilities, abc, model, marshal, errors, properties, meta, hooks, test, request
-[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/model.py", line 38, in <module>
-[motor_control-1]     from . import properties, meta, errors, hooks, abc
-[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/properties.py", line 9, in <module>
-[motor_control-1]     backport()  # noqa
-[motor_control-1]     ^^^^^^^^^^
-[motor_control-1]   File "/home/ubuntu/.local/lib/python3.12/site-packages/serial/utilities/compatibility.py", line 21, in backport
-[motor_control-1]     frame_info = inspect.stack()[1]  # type: inspect.FrameInfo
-[motor_control-1]                  ^^^^^^^^^^^^^^^
-[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 1770, in stack
-[motor_control-1]     return getouterframes(sys._getframe(1), context)
-[motor_control-1]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 1745, in getouterframes
-[motor_control-1]     traceback_info = getframeinfo(frame, context)
-[motor_control-1]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 1703, in getframeinfo
-[motor_control-1]     filename = getsourcefile(frame) or getfile(frame)
-[motor_control-1]                ^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 963, in getsourcefile
-[motor_control-1]     module = getmodule(object, filename)
-[motor_control-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[motor_control-1]   File "/usr/lib/python3.12/inspect.py", line 999, in getmodule
-[motor_control-1]     for modname, module in sys.modules.copy().items():
-[motor_control-1]                            ^^^^^^^^^^^^^^^^^^
-[motor_control-1] KeyboardInterrupt
-[ERROR] [motor_control-1]: process has died [pid 5707, exit code -2, cmd '/home/ubuntu/rubikpi_ros2_H-N/install/robot_control/lib/robot_control/motor_control --ros-args -r __node:=motor_controller_node'].
-[INFO] [launch]: process[motor_control-1] was required: shutting down launched system
+[INFO] [1792036667.167804208] [imu_waypoint_follower]: IMU waypoint follower started.
+[INFO] [1792036667.168505798] [imu_waypoint_follower]: Subscribing to: imu_data
+[INFO] [1792036667.169211659] [imu_waypoint_follower]: Publishing to: motor_commands
+[INFO] [1792036667.169959445] [imu_waypoint_follower]: left_scale=1.0, right_scale=0.77, base_forward_cmd=0.3 Slip factor: 4.80 (effective width 0.600 m)
+[INFO] [1792036667.170570101] [imu_waypoint_follower]: Waiting for IMU data...
+[INFO] [1792036667.266520269] [imu_waypoint_follower]: IMU data received.
+[INFO] [1792036667.793261387] [imu_waypoint_follower]: Starting waypoint traversal.
+[INFO] [1792036667.797817893] [imu_waypoint_follower]: ========== Segment 1 ==========
+[INFO] [1792036667.803425769] [imu_waypoint_follower]: From WP 0: (0.00, 0.00, 0.00) to WP 1: (1.00, 0.00, 0.00)
+[INFO] [1792036667.810420107] [imu_waypoint_follower]: Segment distance=1.000 m, segment heading=0.000 rad, final heading=0.000 rad
+[INFO] [1792036667.818594976] [imu_waypoint_follower]: Driving to pose (1.00, 0.00, 0.00)
+[INFO] [1792036667.827320554] [imu_waypoint_follower]: POSE x=0.00, y=0.00, rho=1.000, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.834516343] [imu_waypoint_follower]: POSE x=0.01, y=0.00, rho=0.996, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.840779196] [imu_waypoint_follower]: POSE x=0.01, y=0.00, rho=0.994, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.846216505] [imu_waypoint_follower]: POSE x=0.01, y=0.00, rho=0.991, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.851023002] [imu_waypoint_follower]: POSE x=0.01, y=0.00, rho=0.989, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.855285821] [imu_waypoint_follower]: POSE x=0.01, y=0.00, rho=0.987, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.859574160] [imu_waypoint_follower]: POSE x=0.02, y=0.00, rho=0.986, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.863888696] [imu_waypoint_follower]: POSE x=0.02, y=0.00, rho=0.984, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.878458756] [imu_waypoint_follower]: POSE x=0.02, y=0.00, rho=0.983, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.894041959] [imu_waypoint_follower]: POSE x=0.03, y=0.00, rho=0.978, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.909733230] [imu_waypoint_follower]: POSE x=0.03, y=0.00, rho=0.973, alpha=-0.001, beta=0.000, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036667.921314750] [imu_waypoint_follower]: POSE x=0.04, y=0.00, rho=0.967, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036667.927504532] [imu_waypoint_follower]: POSE x=0.04, y=0.00, rho=0.963, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036667.933940087] [imu_waypoint_follower]: POSE x=0.04, y=0.00, rho=0.961, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036667.939803527] [imu_waypoint_follower]: POSE x=0.04, y=0.00, rho=0.959, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036667.954588111] [imu_waypoint_follower]: POSE x=0.05, y=0.00, rho=0.956, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036667.970400472] [imu_waypoint_follower]: POSE x=0.05, y=0.00, rho=0.951, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036667.986119555] [imu_waypoint_follower]: POSE x=0.06, y=0.00, rho=0.946, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036668.001648384] [imu_waypoint_follower]: POSE x=0.07, y=0.00, rho=0.940, alpha=-0.002, beta=0.000, v=0.350, w=-0.003, L=0.377, R=0.289
+[INFO] [1792036668.008955940] [imu_waypoint_follower]: POSE x=0.07, y=0.00, rho=0.935, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.014478402] [imu_waypoint_follower]: POSE x=0.07, y=0.00, rho=0.932, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.019557859] [imu_waypoint_follower]: POSE x=0.07, y=0.00, rho=0.930, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.025400414] [imu_waypoint_follower]: POSE x=0.07, y=0.00, rho=0.928, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.030689863] [imu_waypoint_follower]: POSE x=0.08, y=0.00, rho=0.926, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.044906030] [imu_waypoint_follower]: POSE x=0.08, y=0.00, rho=0.925, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.059184695] [imu_waypoint_follower]: POSE x=0.09, y=0.00, rho=0.919, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.074306038] [imu_waypoint_follower]: POSE x=0.09, y=0.00, rho=0.914, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.088801675] [imu_waypoint_follower]: POSE x=0.10, y=0.00, rho=0.909, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.099622492] [imu_waypoint_follower]: POSE x=0.10, y=0.00, rho=0.904, alpha=-0.005, beta=0.000, v=0.350, w=-0.007, L=0.378, R=0.287
+[INFO] [1792036668.105160475] [imu_waypoint_follower]: POSE x=0.10, y=0.00, rho=0.900, alpha=-0.005, beta=0.000, v=0.350, w=-0.007, L=0.378, R=0.287
+[INFO] [1792036668.110089624] [imu_waypoint_follower]: POSE x=0.10, y=0.00, rho=0.899, alpha=-0.005, beta=0.000, v=0.350, w=-0.007, L=0.378, R=0.287
+[INFO] [1792036668.114947266] [imu_waypoint_follower]: POSE x=0.11, y=0.00, rho=0.897, alpha=-0.005, beta=0.000, v=0.350, w=-0.007, L=0.378, R=0.287
+[INFO] [1792036668.130130274] [imu_waypoint_follower]: POSE x=0.11, y=0.00, rho=0.895, alpha=-0.005, beta=0.000, v=0.350, w=-0.007, L=0.378, R=0.287
+[INFO] [1792036668.144939597] [imu_waypoint_follower]: POSE x=0.12, y=0.00, rho=0.890, alpha=-0.005, beta=0.000, v=0.350, w=-0.007, L=0.378, R=0.287
+[INFO] [1792036668.159953028] [imu_waypoint_follower]: POSE x=0.12, y=0.00, rho=0.885, alpha=-0.005, beta=0.000, v=0.350, w=-0.007, L=0.378, R=0.287
+[INFO] [1792036668.175464409] [imu_waypoint_follower]: POSE x=0.13, y=0.00, rho=0.879, alpha=-0.005, beta=0.000, v=0.350, w=-0.008, L=0.378, R=0.287
+[INFO] [1792036668.191021206] [imu_waypoint_follower]: POSE x=0.13, y=0.00, rho=0.874, alpha=-0.005, beta=0.000, v=0.350, w=-0.008, L=0.378, R=0.287
+[INFO] [1792036668.197908464] [imu_waypoint_follower]: POSE x=0.13, y=0.00, rho=0.869, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.204351519] [imu_waypoint_follower]: POSE x=0.14, y=0.00, rho=0.866, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.209204890] [imu_waypoint_follower]: POSE x=0.14, y=0.00, rho=0.864, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.214181121] [imu_waypoint_follower]: POSE x=0.14, y=0.00, rho=0.862, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.228541450] [imu_waypoint_follower]: POSE x=0.14, y=0.00, rho=0.860, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.242962558] [imu_waypoint_follower]: POSE x=0.15, y=0.00, rho=0.855, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.258592737] [imu_waypoint_follower]: POSE x=0.15, y=0.00, rho=0.850, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.274026205] [imu_waypoint_follower]: POSE x=0.16, y=0.00, rho=0.845, alpha=-0.003, beta=0.000, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.289642375] [imu_waypoint_follower]: POSE x=0.17, y=0.00, rho=0.840, alpha=-0.003, beta=0.001, v=0.350, w=-0.005, L=0.377, R=0.288
+[INFO] [1792036668.296675826] [imu_waypoint_follower]: POSE x=0.17, y=0.00, rho=0.834, alpha=-0.000, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.303481316] [imu_waypoint_follower]: POSE x=0.17, y=0.00, rho=0.832, alpha=-0.000, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.309438450] [imu_waypoint_follower]: POSE x=0.17, y=0.00, rho=0.829, alpha=-0.000, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.314549989] [imu_waypoint_follower]: POSE x=0.17, y=0.00, rho=0.827, alpha=-0.001, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.319285187] [imu_waypoint_follower]: POSE x=0.18, y=0.00, rho=0.825, alpha=-0.001, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.334049720] [imu_waypoint_follower]: POSE x=0.18, y=0.00, rho=0.823, alpha=-0.001, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.348651290] [imu_waypoint_follower]: POSE x=0.19, y=0.00, rho=0.818, alpha=-0.001, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.363248538] [imu_waypoint_follower]: POSE x=0.19, y=0.00, rho=0.813, alpha=-0.001, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.378187804] [imu_waypoint_follower]: POSE x=0.20, y=0.00, rho=0.808, alpha=-0.001, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.384109367] [imu_waypoint_follower]: POSE x=0.20, y=0.00, rho=0.803, alpha=-0.001, beta=0.001, v=0.350, w=-0.001, L=0.376, R=0.289
+[INFO] [1792036668.390189257] [imu_waypoint_follower]: POSE x=0.20, y=0.00, rho=0.801, alpha=-0.001, beta=0.001, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036668.395687137] [imu_waypoint_follower]: POSE x=0.20, y=0.00, rho=0.799, alpha=-0.001, beta=0.001, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036668.401410530] [imu_waypoint_follower]: POSE x=0.21, y=0.00, rho=0.797, alpha=-0.001, beta=0.001, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036668.415651175] [imu_waypoint_follower]: POSE x=0.21, y=0.00, rho=0.795, alpha=-0.001, beta=0.001, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036668.429765002] [imu_waypoint_follower]: POSE x=0.22, y=0.00, rho=0.790, alpha=-0.001, beta=0.001, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036668.444186786] [imu_waypoint_follower]: POSE x=0.22, y=0.00, rho=0.785, alpha=-0.001, beta=0.001, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036668.460078467] [imu_waypoint_follower]: POSE x=0.23, y=0.00, rho=0.780, alpha=-0.001, beta=0.001, v=0.350, w=-0.002, L=0.376, R=0.289
+[INFO] [1792036668.476899126] [imu_waypoint_follower]: POSE x=0.23, y=0.00, rho=0.775, alpha=-0.013, beta=0.001, v=0.350, w=-0.021, L=0.382, R=0.284
+[INFO] [1792036668.483119220] [imu_waypoint_follower]: POSE x=0.23, y=0.00, rho=0.769, alpha=-0.014, beta=0.001, v=0.350, w=-0.021, L=0.382, R=0.284
+[INFO] [1792036668.489397020] [imu_waypoint_follower]: POSE x=0.24, y=0.00, rho=0.766, alpha=-0.014, beta=0.001, v=0.350, w=-0.021, L=0.382, R=0.284
+[INFO] [1792036668.494818392] [imu_waypoint_follower]: POSE x=0.24, y=0.00, rho=0.764, alpha=-0.014, beta=0.001, v=0.350, w=-0.021, L=0.383, R=0.284
+[INFO] [1792036668.510400761] [imu_waypoint_follower]: POSE x=0.24, y=0.00, rho=0.762, alpha=-0.014, beta=0.001, v=0.350, w=-0.021, L=0.383, R=0.284
+[INFO] [1792036668.525511063] [imu_waypoint_follower]: POSE x=0.25, y=0.00, rho=0.757, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.541035726] [imu_waypoint_follower]: POSE x=0.25, y=0.00, rho=0.751, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.556768194] [imu_waypoint_follower]: POSE x=0.26, y=0.00, rho=0.746, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.565003321] [imu_waypoint_follower]: POSE x=0.26, y=0.00, rho=0.741, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.571784072] [imu_waypoint_follower]: POSE x=0.26, y=0.00, rho=0.738, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.578554303] [imu_waypoint_follower]: POSE x=0.27, y=0.00, rho=0.735, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.584599611] [imu_waypoint_follower]: POSE x=0.27, y=0.00, rho=0.733, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.590252121] [imu_waypoint_follower]: POSE x=0.27, y=0.00, rho=0.731, alpha=-0.014, beta=0.001, v=0.350, w=-0.022, L=0.383, R=0.284
+[INFO] [1792036668.605084724] [imu_waypoint_follower]: POSE x=0.28, y=0.00, rho=0.729, alpha=-0.014, beta=0.001, v=0.350, w=-0.023, L=0.383, R=0.284
+[INFO] [1792036668.620187735] [imu_waypoint_follower]: POSE x=0.28, y=0.00, rho=0.723, alpha=-0.015, beta=0.002, v=0.350, w=-0.023, L=0.383, R=0.284
+[INFO] [1792036668.634783003] [imu_waypoint_follower]: POSE x=0.29, y=0.00, rho=0.718, alpha=-0.015, beta=0.002, v=0.350, w=-0.023, L=0.383, R=0.284
+[INFO] [1792036668.649963720] [imu_waypoint_follower]: POSE x=0.29, y=0.00, rho=0.713, alpha=-0.015, beta=0.002, v=0.350, w=-0.023, L=0.383, R=0.284
+[INFO] [1792036668.655466912] [imu_waypoint_follower]: POSE x=0.29, y=0.00, rho=0.708, alpha=-0.013, beta=0.002, v=0.350, w=-0.020, L=0.382, R=0.284
+[INFO] [1792036668.661053851] [imu_waypoint_follower]: POSE x=0.30, y=0.00, rho=0.706, alpha=-0.013, beta=0.002, v=0.350, w=-0.020, L=0.382, R=0.284
+[INFO] [1792036668.666512305] [imu_waypoint_follower]: POSE x=0.30, y=0.00, rho=0.704, alpha=-0.013, beta=0.002, v=0.350, w=-0.020, L=0.382, R=0.284
+[INFO] [1792036668.671714413] [imu_waypoint_follower]: POSE x=0.30, y=0.00, rho=0.702, alpha=-0.013, beta=0.002, v=0.350, w=-0.020, L=0.382, R=0.284
+[INFO] [1792036668.686312286] [imu_waypoint_follower]: POSE x=0.31, y=0.00, rho=0.700, alpha=-0.013, beta=0.002, v=0.350, w=-0.020, L=0.382, R=0.284
+[INFO] [1792036668.701321289] [imu_waypoint_follower]: POSE x=0.31, y=0.00, rho=0.695, alpha=-0.013, beta=0.002, v=0.347, w=-0.020, L=0.380, R=0.282
+[INFO] [1792036668.716119623] [imu_waypoint_follower]: POSE x=0.32, y=0.00, rho=0.690, alpha=-0.013, beta=0.002, v=0.345, w=-0.021, L=0.377, R=0.280
+[INFO] [1792036668.728205865] [imu_waypoint_follower]: POSE x=0.32, y=0.00, rho=0.685, alpha=-0.013, beta=0.002, v=0.342, w=-0.021, L=0.374, R=0.278
+[INFO] [1792036668.739948942] [imu_waypoint_follower]: POSE x=0.32, y=0.00, rho=0.680, alpha=-0.013, beta=0.002, v=0.340, w=-0.021, L=0.372, R=0.276
+[INFO] [1792036668.749464493] [imu_waypoint_follower]: POSE x=0.33, y=0.00, rho=0.676, alpha=-0.006, beta=0.002, v=0.338, w=-0.011, L=0.366, R=0.277
+[INFO] [1792036668.755313558] [imu_waypoint_follower]: POSE x=0.33, y=0.00, rho=0.674, alpha=-0.006, beta=0.002, v=0.337, w=-0.011, L=0.365, R=0.276
+[INFO] [1792036668.760918621] [imu_waypoint_follower]: POSE x=0.33, y=0.00, rho=0.671, alpha=-0.006, beta=0.003, v=0.336, w=-0.011, L=0.364, R=0.275
+[INFO] [1792036668.766995856] [imu_waypoint_follower]: POSE x=0.33, y=0.00, rho=0.670, alpha=-0.006, beta=0.003, v=0.335, w=-0.011, L=0.363, R=0.274
+[INFO] [1792036668.782184228] [imu_waypoint_follower]: POSE x=0.34, y=0.00, rho=0.668, alpha=-0.006, beta=0.003, v=0.334, w=-0.011, L=0.362, R=0.273
+[INFO] [1792036668.797581135] [imu_waypoint_follower]: POSE x=0.34, y=0.00, rho=0.663, alpha=-0.006, beta=0.003, v=0.331, w=-0.011, L=0.359, R=0.271
+[INFO] [1792036668.813007676] [imu_waypoint_follower]: POSE x=0.35, y=0.00, rho=0.658, alpha=-0.006, beta=0.003, v=0.329, w=-0.011, L=0.357, R=0.269
+[INFO] [1792036668.828775976] [imu_waypoint_follower]: POSE x=0.35, y=0.00, rho=0.652, alpha=-0.006, beta=0.003, v=0.326, w=-0.011, L=0.354, R=0.267
+[INFO] [1792036668.839161288] [imu_waypoint_follower]: POSE x=0.36, y=0.00, rho=0.647, alpha=0.003, beta=0.003, v=0.324, w=0.002, L=0.347, R=0.268
+[INFO] [1792036668.846161771] [imu_waypoint_follower]: POSE x=0.36, y=0.00, rho=0.644, alpha=0.003, beta=0.003, v=0.322, w=0.003, L=0.345, R=0.267
+[INFO] [1792036668.852315096] [imu_waypoint_follower]: POSE x=0.36, y=0.00, rho=0.642, alpha=0.003, beta=0.003, v=0.321, w=0.003, L=0.344, R=0.266
+[INFO] [1792036668.858296448] [imu_waypoint_follower]: POSE x=0.36, y=0.00, rho=0.640, alpha=0.003, beta=0.003, v=0.320, w=0.003, L=0.342, R=0.265
+[INFO] [1792036668.863786047] [imu_waypoint_follower]: POSE x=0.36, y=0.00, rho=0.638, alpha=0.003, beta=0.003, v=0.319, w=0.003, L=0.341, R=0.264
+[INFO] [1792036668.878924005] [imu_waypoint_follower]: POSE x=0.37, y=0.00, rho=0.636, alpha=0.003, beta=0.003, v=0.318, w=0.003, L=0.340, R=0.263
+[INFO] [1792036668.893353862] [imu_waypoint_follower]: POSE x=0.37, y=0.00, rho=0.631, alpha=0.003, beta=0.003, v=0.316, w=0.003, L=0.338, R=0.261
+[INFO] [1792036668.908408020] [imu_waypoint_follower]: POSE x=0.38, y=0.00, rho=0.626, alpha=0.003, beta=0.003, v=0.313, w=0.003, L=0.335, R=0.260
+[INFO] [1792036668.923492386] [imu_waypoint_follower]: POSE x=0.38, y=0.00, rho=0.622, alpha=0.003, beta=0.003, v=0.311, w=0.003, L=0.333, R=0.258
+[INFO] [1792036668.929779457] [imu_waypoint_follower]: POSE x=0.38, y=0.00, rho=0.617, alpha=0.013, beta=0.003, v=0.309, w=0.018, L=0.325, R=0.260
+[INFO] [1792036668.936089756] [imu_waypoint_follower]: POSE x=0.39, y=0.00, rho=0.615, alpha=0.013, beta=0.003, v=0.308, w=0.018, L=0.324, R=0.259
+[INFO] [1792036668.941339050] [imu_waypoint_follower]: POSE x=0.39, y=0.00, rho=0.613, alpha=0.013, beta=0.003, v=0.307, w=0.018, L=0.323, R=0.258
+[INFO] [1792036668.947164731] [imu_waypoint_follower]: POSE x=0.39, y=0.00, rho=0.612, alpha=0.013, beta=0.002, v=0.306, w=0.019, L=0.322, R=0.257
+[INFO] [1792036668.961920410] [imu_waypoint_follower]: POSE x=0.39, y=0.00, rho=0.610, alpha=0.013, beta=0.002, v=0.305, w=0.019, L=0.321, R=0.257
+[INFO] [1792036668.976469482] [imu_waypoint_follower]: POSE x=0.40, y=0.00, rho=0.605, alpha=0.014, beta=0.002, v=0.303, w=0.019, L=0.319, R=0.255
+[INFO] [1792036668.991249483] [imu_waypoint_follower]: POSE x=0.40, y=0.00, rho=0.601, alpha=0.014, beta=0.002, v=0.300, w=0.019, L=0.316, R=0.253
+[INFO] [1792036669.003099223] [imu_waypoint_follower]: POSE x=0.41, y=0.00, rho=0.597, alpha=0.014, beta=0.002, v=0.300, w=0.019, L=0.316, R=0.253
+[INFO] [1792036669.016229074] [imu_waypoint_follower]: POSE x=0.41, y=0.00, rho=0.592, alpha=0.017, beta=0.002, v=0.300, w=0.024, L=0.314, R=0.254
+[INFO] [1792036669.021408007] [imu_waypoint_follower]: POSE x=0.41, y=0.00, rho=0.589, alpha=0.017, beta=0.002, v=0.300, w=0.024, L=0.314, R=0.254
+[INFO] [1792036669.027544822] [imu_waypoint_follower]: POSE x=0.41, y=0.00, rho=0.587, alpha=0.017, beta=0.002, v=0.300, w=0.024, L=0.314, R=0.254
+[INFO] [1792036669.033046764] [imu_waypoint_follower]: POSE x=0.42, y=0.00, rho=0.586, alpha=0.017, beta=0.002, v=0.300, w=0.024, L=0.314, R=0.254
+[INFO] [1792036669.050024032] [imu_waypoint_follower]: POSE x=0.42, y=0.00, rho=0.584, alpha=0.017, beta=0.002, v=0.300, w=0.025, L=0.314, R=0.254
+[INFO] [1792036669.065118918] [imu_waypoint_follower]: POSE x=0.43, y=0.00, rho=0.579, alpha=0.017, beta=0.002, v=0.300, w=0.025, L=0.314, R=0.254
+[INFO] [1792036669.079792829] [imu_waypoint_follower]: POSE x=0.43, y=0.00, rho=0.574, alpha=0.017, beta=0.002, v=0.300, w=0.025, L=0.314, R=0.254
+[INFO] [1792036669.094762512] [imu_waypoint_follower]: POSE x=0.43, y=0.00, rho=0.570, alpha=0.017, beta=0.001, v=0.300, w=0.025, L=0.314, R=0.254
+[INFO] [1792036669.105171677] [imu_waypoint_follower]: POSE x=0.44, y=0.00, rho=0.566, alpha=0.006, beta=0.001, v=0.300, w=0.008, L=0.319, R=0.250
+[INFO] [1792036669.111146779] [imu_waypoint_follower]: POSE x=0.44, y=0.00, rho=0.562, alpha=0.006, beta=0.001, v=0.300, w=0.008, L=0.319, R=0.250
+[INFO] [1792036669.116571797] [imu_waypoint_follower]: POSE x=0.44, y=0.00, rho=0.561, alpha=0.006, beta=0.001, v=0.300, w=0.008, L=0.319, R=0.250
+[INFO] [1792036669.122151913] [imu_waypoint_follower]: POSE x=0.44, y=0.00, rho=0.559, alpha=0.006, beta=0.001, v=0.300, w=0.008, L=0.319, R=0.250
+[INFO] [1792036669.127241214] [imu_waypoint_follower]: POSE x=0.44, y=0.00, rho=0.557, alpha=0.006, beta=0.001, v=0.300, w=0.008, L=0.319, R=0.250
+[INFO] [1792036669.142084077] [imu_waypoint_follower]: POSE x=0.45, y=0.00, rho=0.556, alpha=0.006, beta=0.001, v=0.300, w=0.009, L=0.319, R=0.250
+[INFO] [1792036669.156488415] [imu_waypoint_follower]: POSE x=0.45, y=0.00, rho=0.551, alpha=0.006, beta=0.001, v=0.300, w=0.009, L=0.319, R=0.250
+[INFO] [1792036669.171130244] [imu_waypoint_follower]: POSE x=0.46, y=0.00, rho=0.547, alpha=0.006, beta=0.001, v=0.300, w=0.009, L=0.319, R=0.250
+[INFO] [1792036669.186208672] [imu_waypoint_follower]: POSE x=0.46, y=0.00, rho=0.543, alpha=0.006, beta=0.001, v=0.300, w=0.009, L=0.319, R=0.250
+[INFO] [1792036669.193978608] [imu_waypoint_follower]: POSE x=0.46, y=0.00, rho=0.538, alpha=0.004, beta=0.001, v=0.300, w=0.005, L=0.320, R=0.249
+[INFO] [1792036669.199421333] [imu_waypoint_follower]: POSE x=0.47, y=0.00, rho=0.536, alpha=0.004, beta=0.001, v=0.300, w=0.005, L=0.320, R=0.249
+[INFO] [1792036669.205508411] [imu_waypoint_follower]: POSE x=0.47, y=0.00, rho=0.534, alpha=0.004, beta=0.001, v=0.300, w=0.005, L=0.320, R=0.249
+[INFO] [1792036669.210833640] [imu_waypoint_follower]: POSE x=0.47, y=0.00, rho=0.532, alpha=0.004, beta=0.001, v=0.300, w=0.005, L=0.320, R=0.249
+[INFO] [1792036669.226002690] [imu_waypoint_follower]: POSE x=0.47, y=0.00, rho=0.531, alpha=0.004, beta=0.001, v=0.300, w=0.005, L=0.320, R=0.249
+[INFO] [1792036669.241141221] [imu_waypoint_follower]: POSE x=0.48, y=0.00, rho=0.526, alpha=0.004, beta=0.001, v=0.300, w=0.005, L=0.320, R=0.249
+[INFO] [1792036669.256144756] [imu_waypoint_follower]: POSE x=0.48, y=0.00, rho=0.522, alpha=0.004, beta=0.001, v=0.300, w=0.006, L=0.320, R=0.249
+[INFO] [1792036669.271633170] [imu_waypoint_follower]: POSE x=0.49, y=0.00, rho=0.517, alpha=0.004, beta=0.001, v=0.300, w=0.006, L=0.320, R=0.249
+[INFO] [1792036669.282879962] [imu_waypoint_follower]: POSE x=0.49, y=0.00, rho=0.513, alpha=-0.000, beta=0.001, v=0.300, w=-0.001, L=0.322, R=0.248
+[INFO] [1792036669.288321021] [imu_waypoint_follower]: POSE x=0.49, y=0.00, rho=0.509, alpha=-0.000, beta=0.001, v=0.300, w=-0.001, L=0.322, R=0.248
+[INFO] [1792036669.294291071] [imu_waypoint_follower]: POSE x=0.49, y=0.00, rho=0.507, alpha=-0.000, beta=0.001, v=0.300, w=-0.001, L=0.322, R=0.248
+[INFO] [1792036669.300079722] [imu_waypoint_follower]: POSE x=0.50, y=0.00, rho=0.506, alpha=-0.000, beta=0.001, v=0.300, w=-0.001, L=0.322, R=0.248
+[INFO] [1792036669.305454273] [imu_waypoint_follower]: POSE x=0.50, y=0.00, rho=0.504, alpha=-0.000, beta=0.001, v=0.300, w=-0.001, L=0.322, R=0.248
+[INFO] [1792036669.320155683] [imu_waypoint_follower]: POSE x=0.50, y=0.00, rho=0.502, alpha=-0.000, beta=0.001, v=0.300, w=-0.001, L=0.322, R=0.248
+[INFO] [1792036669.543795323] [imu_waypoint_follower]: Turning to heading 0.000 rad
+[INFO] [1792036669.554633171] [imu_waypoint_follower]: TURN target=0.000, yaw=0.001, err=-0.001, pred=-0.001, rate=-0.08, cmd=0.000
+[INFO] [1792036669.572470669] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.001, err=0.001, pred=0.001, rate=-0.02, cmd=0.000
+[INFO] [1792036669.578052608] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.001, err=0.001, pred=0.001, rate=-0.14, cmd=0.000
+[INFO] [1792036669.583392837] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=-0.06, cmd=0.000
+[INFO] [1792036669.588143764] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=0.01, cmd=0.000
+[INFO] [1792036669.593444619] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=0.01, cmd=0.000
+[INFO] [1792036669.608137592] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=0.01, cmd=0.000
+[INFO] [1792036669.622333656] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=0.01, cmd=0.000
+[INFO] [1792036669.636956267] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=0.01, cmd=0.000
+[INFO] [1792036669.651720800] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=0.01, cmd=0.000
+[INFO] [1792036669.666008215] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.002, err=0.002, pred=0.002, rate=0.01, cmd=0.000
+[INFO] [1792036669.671033298] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=-0.04, cmd=0.000
+[INFO] [1792036669.675190392] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=0.04, cmd=0.000
+[INFO] [1792036669.679174158] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=-0.02, cmd=0.000
+[INFO] [1792036669.683428384] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=0.00, cmd=0.000
+[INFO] [1792036669.697337947] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=0.00, cmd=0.000
+[INFO] [1792036669.711697650] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=0.00, cmd=0.000
+[INFO] [1792036669.726482652] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=0.00, cmd=0.000
+[INFO] [1792036669.741747688] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=0.00, cmd=0.000
+[INFO] [1792036669.756582844] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.005, err=0.005, pred=0.005, rate=0.00, cmd=0.000
+[INFO] [1792036669.763157508] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.004, err=0.004, pred=0.004, rate=0.01, cmd=0.000
+[INFO] [1792036669.766831494] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.004, err=0.004, pred=0.004, rate=-0.01, cmd=0.000
+[INFO] [1792036669.770364390] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.004, err=0.004, pred=0.004, rate=0.02, cmd=0.000
+[INFO] [1792036669.773838227] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.004, err=0.004, pred=0.004, rate=-0.01, cmd=0.000
+[INFO] [1792036669.777184307] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.004, err=0.004, pred=0.004, rate=0.00, cmd=0.000
+[INFO] [1792036669.792212685] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.004, err=0.004, pred=0.004, rate=0.00, cmd=0.000
+[INFO] [1792036669.806939094] [imu_waypoint_follower]: TURN target=0.000, yaw=-0.004, err=0.004, pred=0.004, rate=0.00, cmd=0.000
+[INFO] [1792036671.044373469] [imu_waypoint_follower]: All waypoints completed.

@@ -18,8 +18,6 @@ class Trajectories:
         self.coast_time = 0.19 # s
         self.pause_time = 0.2 # s, pause between actions
 
-        self.reengage_tolerance = 0.30 
-
         # how much pid can maximally correct for
         self.max_heading_correction = 0.12 * node.kinematics.omega_per_cmd
         # multiplying by omega_per_cmd puts corrections in rad/s
@@ -36,10 +34,16 @@ class Trajectories:
         self.k_alpha = 1.5
         self.k_beta = -0.6
 
-        self.rho_tolerance = 0.10 # m
-        self.v_max = 0.28 # m/s
-        self.v_min = 0.15 # m/s
-        self.omega_max = 0.6 # rad/s
+        self.rho_tolerance = 0.5 # m
+        self.pose_timeout = 10
+        self.v_max = 0.35 # m/s
+        self.v_min = 0.3 # m/s
+        self.omega_max = 0.45 # rad/s
+
+        self.reverse_enter = math.pi / 2 + 0.2
+        self.reverse_exit  = math.pi / 2 - 0.2
+
+        self.prealign_tolerance = 0.3
 
     def turn_to_heading(self, target_heading):
         """
@@ -159,7 +163,7 @@ class Trajectories:
         # and angle to turn to
         heading = math.atan2(dy, dx)
 
-        if distance > 0.001: # within a meter
+        if distance > 0.01: # within a cm
             # face the waypoint
             self.turn_to_heading(heading)
             # drive to waypoint
@@ -176,6 +180,11 @@ class Trajectories:
         node.get_logger().info(
             f'Driving to pose ({goal_x:.2f}, {goal_y:.2f}, {goal_theta:.2f})')
 
+        best_rho = float('inf')
+        start = time.time()
+
+        reverse = False
+
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.01)
             now = time.time()
@@ -188,6 +197,13 @@ class Trajectories:
             # we are close enough to goal waypoint
             if rho < self.rho_tolerance:
                 break
+            if rho > best_rho + self.rho_tolerance:     # orbiting or diverging
+                node.get_logger().warn(f'Giving up: rho rising ({rho:.2f} > best {best_rho:.2f})')
+                break
+            if time.time() - start > self.pose_timeout:
+                node.get_logger().warn(f'Timeout at rho={rho:.2f}')
+                break
+            best_rho = min(best_rho, rho)
 
             bearing = math.atan2(dy, dx)
 
@@ -195,7 +211,12 @@ class Trajectories:
             beta = wrap_to_pi(goal_theta - bearing)
 
             # if goal is behind in world frame, reverse all motor actions to go backwards
-            reverse = abs(alpha) > math.pi / 2
+            # but also prevent chattering back-and-forth if target gets to directly sideways of robot
+            if reverse:
+                reverse = abs(alpha) > self.reverse_exit
+            else:
+                reverse = abs(alpha) > self.reverse_enter
+
             if reverse:
                 alpha = wrap_to_pi(alpha + math.pi)
                 beta = wrap_to_pi(beta + math.pi)
@@ -220,10 +241,14 @@ class Trajectories:
                 f'rho={rho:.3f}, alpha={alpha:.3f}, beta={beta:.3f}, '
                 f'v={v:.3f}, w={omega:.3f}, L={l:.3f}, R={r:.3f}'
             )
-            
+
         node.stop_robot(self.pause_time)
         
     def drive_to_pose_final_turn(self, goal_x, goal_y, goal_theta):
+        node = self.node
+        bearing = math.atan2(goal_y - node.pose.y, goal_x - node.pose.x)
+        if abs(wrap_to_pi(bearing - node.pose.yaw)) > self.prealign_tolerance:
+            self.turn_to_heading(bearing)
         self.drive_to_pose(goal_x, goal_y, goal_theta)
         self.turn_to_heading(goal_theta)
 

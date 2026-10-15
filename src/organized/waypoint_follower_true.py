@@ -69,7 +69,7 @@ class IMUWaypointFollower(Node):
         self.get_logger().info(
             f'left_scale={self.kinematics.left_forward_scale}, '
             f'right_scale={self.kinematics.right_forward_scale}, '
-            f'base_forward_cmd={self.kinematics.base_forward_cmd}'
+            f'base_forward_cmd={self.kinematics.base_forward_cmd} '
             f'Slip factor: {self.kinematics.tw_multiplier:.2f} '
             f'(effective width {self.kinematics.effective_width:.3f} m)'
         )
@@ -164,11 +164,11 @@ def read_waypoints_from_file(file_name: str):
 def main(args=None):
     rclpy.init(args=args)
 
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/turn_test.txt'))
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/drive_test.txt'))
     # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/waypoints.txt'))
 
     try:
-        node.run_waypoints()
+        node.run_waypoints(trajectory=node.traj.drive_to_pose_final_turn)
     except KeyboardInterrupt:
         pass
     finally:
