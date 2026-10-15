@@ -63,9 +63,11 @@ class IMUWaypointFollower(Node):
         self.get_logger().info('Subscribing to: imu_data')
         self.get_logger().info('Publishing to: motor_commands')
         self.get_logger().info(
-            f'Forward calibration: left_scale={self.kinematics.left_forward_scale}, '
+            f'left_scale={self.kinematics.left_forward_scale}, '
             f'right_scale={self.kinematics.right_forward_scale}, '
             f'base_forward_cmd={self.kinematics.base_forward_cmd}'
+            f'Slip factor: {self.kinematics.tw_multiplier:.2f} '
+            f'(effective width {self.kinematics.effective_width:.3f} m)'
         )
 
     def imu_callback(self, msg):

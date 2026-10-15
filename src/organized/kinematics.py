@@ -13,10 +13,14 @@ class Kinematics:
 
         self.wheel_diam = 0.075 # m
         self.track_width = 0.125 # m
-        self.usable_track_width = 0.37 # m
+        # since the robot has 4 wheels, turning means the wheels skid/slip when turning which is slower
+        # than the two wheeled model would predict
+        # so we add this slip factor to adjust for the actual time it takes
+        self.tw_multiplier = 3
+        self.effective_width = self.track_width * self.tw_multiplier
 
         # ratio of angular velocity to command values (-0.5 to 0.5)
-        self.omega_per_cmd = 2 * self.forward_speed_mps / (self.base_forward_cmd * self.usable_track_width)
+        self.omega_per_cmd = 2 * self.forward_speed_mps / (self.base_forward_cmd * self.effective_width)
 
     # information to send to the motors controlling wheels
     # IK
@@ -27,8 +31,8 @@ class Kinematics:
         # v_r = v + omega * (w/2)
         # w is track width, v is velocity, omega is angular velocity
 
-        v_left = v - omega * (self.usable_track_width / 2)
-        v_right = v + omega * (self.usable_track_width / 2)
+        v_left = v - omega * (self.effective_width / 2)
+        v_right = v + omega * (self.effective_width / 2)
 
         left_cmd = v_left / self.left_ratio
         right_cmd = v_right / self.right_ratio
@@ -45,6 +49,6 @@ class Kinematics:
         v_right = right_cmd * self.right_ratio
 
         v = (v_right + v_left) / 2
-        omega = (v_right - v_left) / self.usable_track_width
+        omega = (v_right - v_left) / self.effective_width
 
         return v, omega
