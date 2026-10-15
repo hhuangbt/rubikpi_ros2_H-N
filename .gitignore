@@ -7,3 +7,5 @@ gamma_tester.py
 /home/ubuntu/rubikpi_ros2_H-N/src/measuring/gamma_tester.py
 /home/ubuntu/rubikpi_ros2_H-N/src/measuring/imu_tester.py
 /home/ubuntu/rubikpi_ros2_H-N/src/organized/__pycache__
+
+output.txt
