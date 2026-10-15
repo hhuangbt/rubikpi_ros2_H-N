@@ -89,10 +89,6 @@ class IMUWaypointFollower(Node):
         return left_cmd, right_cmd
 
     def stop_robot(self, duration=0.3):
-        """
-        Publish stop commands repeatedly for duration seconds.
-        This avoids the motor controller timeout and ensures stop command is sent.
-        """
         start = time.time()
 
         while rclpy.ok() and time.time() - start < duration:
@@ -165,7 +161,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoint_tests/turn_test.txt'))
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoint_tests/Drive_test.txt'))
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/waypoints.txt'))
 
     try:
         node.run_waypoints()

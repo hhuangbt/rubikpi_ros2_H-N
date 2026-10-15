@@ -18,12 +18,14 @@ class Trajectories:
         self.coast_time = 0.25 # s
         self.pause_time = 0.2 # s, pause between actions
 
+        self.reengage_tolerance = 0.30 
+
         # how much pid can maximally correct for
         self.max_heading_correction = 0.12 * node.kinematics.omega_per_cmd
         # multiplying by omega_per_cmd puts corrections in rad/s
         self.drive_heading_pid = PID(
             kp=0.27 * node.kinematics.omega_per_cmd,
-            ki=0.0 * node.kinematics.omega_per_cmd,
+            ki=0.04 * node.kinematics.omega_per_cmd,
             kd=0.015 * node.kinematics.omega_per_cmd,
             output_limit=self.max_heading_correction,
             integral_limit=1.0,
@@ -40,6 +42,7 @@ class Trajectories:
 
         stable_start = None
         braking = False
+        settled = False
         last_time = time.time()
 
         while rclpy.ok():
@@ -59,11 +62,14 @@ class Trajectories:
                 turn_cmd = 0.0
                 if not moving:
                     braking = False
+                    settled = True
             else:
+                threshold = self.reengage_tolerance if settled else self.yaw_tolerance
                 predicted_yaw = wrap_to_pi(current_yaw + current_rate * self.coast_time)
                 pred_error = wrap_to_pi(target_heading - predicted_yaw)
-                if abs(pred_error) > self.yaw_tolerance:
+                if abs(pred_error) > threshold:
                     turn_cmd = math.copysign(node.kinematics.turn_cmd, pred_error)
+                    settled = False
                 else:
                     turn_cmd = 0.0
                     braking = True
@@ -81,7 +87,7 @@ class Trajectories:
             )
 
             # settle if within tolerance, and not moving
-            if not moving and abs(abs_error) < self.yaw_tolerance:
+            if not moving and abs(abs_error) < self.reengage_tolerance:
                 if stable_start is None:
                     stable_start = now
                 elif now - stable_start >= self.settle_time:
