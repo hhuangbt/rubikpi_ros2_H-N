@@ -33,10 +33,11 @@ class Trajectories:
         self.k_rho = 0.5
         self.k_alpha = 1.5
         self.k_beta = -0.6
+    
 
         self.rho_tolerance = 0.05 # m
         self.pose_timeout = 10
-        self.v_max = 0.35 # m/s
+        self.v_max = 0.4 # m/s
         self.v_min = 0.3 # m/s
         self.omega_max = 0.45 # rad/s
 
@@ -44,7 +45,6 @@ class Trajectories:
         self.reverse_exit  = math.pi / 2 - 0.2
 
         self.prealign_tolerance = 0.3
-        self.max_pivots = 4 # can turn in place max of 4 times as needed
 
     def turn_to_heading(self, target_heading):
         """
@@ -185,7 +185,6 @@ class Trajectories:
         start = time.time()
 
         reverse = False
-        pivots = 0
 
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.01)
@@ -234,24 +233,6 @@ class Trajectories:
             if reverse:
                 v = -v
             omega = clip(omega, -self.omega_max, self.omega_max)
-
-            # check if goal is unreachable due to being in turning circle deadzone
-            # in which case just turn in place and drive straight
-            r_min = abs(v) / self.omega_max
-            if rho < 2.0 * r_min * abs(math.sin(alpha)) and pivots < self.max_pivots:
-                pivots += 1
-                node.get_logger().info(
-                    f'Goal inside turning circle (rho={rho:.2f} < '
-                    f'{2 * r_min * abs(math.sin(alpha)):.2f}) — pivoting')
-                
-                node.stop_robot(self.pause_time)
-                
-                self.turn_to_heading(bearing)
-
-                last_time = time.time()
-                start = time.time()
-                best_rho = float('inf')
-                continue
 
             left_cmd, right_cmd = kin.to_wheels(v, omega)
             l, r = node.publish_motor(left_cmd, right_cmd)

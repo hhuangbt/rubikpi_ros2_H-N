@@ -168,7 +168,7 @@ def main(args=None):
     node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/waypoints.txt'))
 
     try:
-        node.run_waypoints(trajectory=node.traj.drive_to_pose_final_turn)
+        node.run_waypoints(trajectory=node.traj.turn_straight_final_turn)
     except KeyboardInterrupt:
         pass
     finally:
