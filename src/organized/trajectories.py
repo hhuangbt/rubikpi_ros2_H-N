@@ -3,7 +3,7 @@ import time
 
 import rclpy
 
-from utils import wrap_to_pi
+from utils import wrap_to_pi, clip
 from pid import PID
 
 
@@ -13,9 +13,9 @@ class Trajectories:
 
         # turn tuning
         self.stopped_rate = 0.15 # rad/s
-        self.yaw_tolerance = 0.18 # rad
+        self.yaw_tolerance = 0.175 # rad
         self.settle_time = 0.25 # s
-        self.coast_time = 0.25 # s
+        self.coast_time = 0.19 # s
         self.pause_time = 0.2 # s, pause between actions
 
         self.reengage_tolerance = 0.30 
@@ -31,19 +31,26 @@ class Trajectories:
             integral_limit=1.0,
         )
 
+        # drive to pose tunin
+        self.k_rho = 0.5
+        self.k_alpha = 1.5
+        self.k_beta = -0.6
+
+        self.rho_tolerance = 0.10 # m
+        self.v_max = 0.28 # m/s
+        self.v_min = 0.15 # m/s
+        self.omega_max = 0.6 # rad/s
+
     def turn_to_heading(self, target_heading):
         """
         Turn in place to target_heading
         """
         node = self.node
         target_heading = wrap_to_pi(target_heading)
+        stable_start = None
+        last_time = time.time()
 
         node.get_logger().info(f'Turning to heading {target_heading:.3f} rad')
-
-        stable_start = None
-        braking = False
-        settled = False
-        last_time = time.time()
 
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.01)
@@ -55,39 +62,31 @@ class Trajectories:
             current_rate = node.pose.yaw_rate
             moving = abs(current_rate) > self.stopped_rate
 
-            abs_error = wrap_to_pi(target_heading - current_yaw)
+            error = wrap_to_pi(target_heading - current_yaw)
 
-            if braking:
-                # keep braking until stopped, then check if we are within tolerance
-                turn_cmd = 0.0
-                if not moving:
-                    braking = False
-                    settled = True
+            lead = current_rate * self.coast_time if moving else 0.0
+            predicted_yaw = wrap_to_pi(current_yaw + lead)
+            pred_error = wrap_to_pi(target_heading - predicted_yaw)
+
+            not_reached = abs(error) > self.yaw_tolerance
+            not_predicted_reached = error * pred_error > 0
+            if not_reached and not_predicted_reached:
+                # need to correct, turn the other way
+                turn_cmd = math.copysign(node.kinematics.turn_cmd, error)
             else:
-                threshold = self.reengage_tolerance if settled else self.yaw_tolerance
-                predicted_yaw = wrap_to_pi(current_yaw + current_rate * self.coast_time)
-                pred_error = wrap_to_pi(target_heading - predicted_yaw)
-                if abs(pred_error) > threshold:
-                    turn_cmd = math.copysign(node.kinematics.turn_cmd, pred_error)
-                    settled = False
-                else:
-                    turn_cmd = 0.0
-                    braking = True
+                turn_cmd = 0.0
 
             l, r = node.publish_motor(-turn_cmd, turn_cmd)
             v_actual, _ = node.kinematics.from_wheels(l, r)
             node.pose.update_position(v_actual, dt)
 
             node.get_logger().info(
-                f'TURN target={target_heading:.3f}, '
-                f'yaw={current_yaw:.3f}, '
-                f'error={abs_error:.3f}, '
-                f'cmd={turn_cmd:.3f}, '
-                f'L={-turn_cmd:.3f}, R={turn_cmd:.3f}'
+                f'TURN target={target_heading:.3f}, yaw={current_yaw:.3f}, '
+                f'err={error:.3f}, pred={pred_error:.3f}, '
+                f'rate={current_rate:.2f}, cmd={turn_cmd:.3f}'
             )
 
-            # settle if within tolerance, and not moving
-            if not moving and abs(abs_error) < self.reengage_tolerance:
+            if not moving and abs(error) < self.yaw_tolerance:
                 if stable_start is None:
                     stable_start = now
                 elif now - stable_start >= self.settle_time:
@@ -151,16 +150,82 @@ class Trajectories:
 
         node.stop_robot(self.pause_time)
 
-    def turn_straight_final_turn(self, segment_heading, segment_distance, final_heading):
-        # 1. Turn to face along the segment.
-        self.turn_to_heading(segment_heading)
+    def turn_straight_final_turn(self, goal_x, goal_y, goal_theta):
+        node = self.node
+        dx = goal_x - node.pose.x
+        dy = goal_y - node.pose.y
+        # calculate segment distance
+        distance = math.hypot(dx, dy)
+        # and angle to turn to
+        heading = math.atan2(dy, dx)
 
-        # 2. Drive straight while holding that heading.
-        self.drive_straight_with_heading_hold(segment_distance, segment_heading)
+        if distance > 0.001: # within a meter
+            # face the waypoint
+            self.turn_to_heading(heading)
+            # drive to waypoint
+            self.drive_straight_with_heading_hold(distance, heading) 
 
-        # 3. Turn to the waypoint's required final heading, in case it isn't
-        #    the direction of the next waypoint.
-        self.turn_to_heading(final_heading)
+        # adjust for final heading needed
+        self.turn_to_heading(goal_theta)
+
+    def drive_to_pose(self, goal_x, goal_y, goal_theta):
+        node = self.node
+        kin = node.kinematics
+        last_time = time.time()
+
+        node.get_logger().info(
+            f'Driving to pose ({goal_x:.2f}, {goal_y:.2f}, {goal_theta:.2f})')
+
+        while rclpy.ok():
+            rclpy.spin_once(node, timeout_sec=0.01)
+            now = time.time()
+            dt = now - last_time
+            last_time = now
+
+            dx = goal_x - node.pose.x
+            dy = goal_y - node.pose.y
+            rho = math.hypot(dx, dy)
+            # we are close enough to goal waypoint
+            if rho < self.rho_tolerance:
+                break
+
+            bearing = math.atan2(dy, dx)
+
+            alpha = wrap_to_pi(bearing - node.pose.yaw)
+            beta = wrap_to_pi(goal_theta - bearing)
+
+            # if goal is behind in world frame, reverse all motor actions to go backwards
+            reverse = abs(alpha) > math.pi / 2
+            if reverse:
+                alpha = wrap_to_pi(alpha + math.pi)
+                beta = wrap_to_pi(beta + math.pi)
+
+            # forward velocity
+            v = self.k_rho * rho
+            # angular velocity
+            omega = self.k_alpha * alpha + self.k_beta * beta
+
+            v = clip(v, self.v_min, self.v_max)
+            if reverse:
+                v = -v
+            omega = clip(omega, -self.omega_max, self.omega_max)
+
+            left_cmd, right_cmd = kin.to_wheels(v, omega)
+            l, r = node.publish_motor(left_cmd, right_cmd)
+            v_actual, _ = kin.from_wheels(l, r)
+            node.pose.update_position(v_actual, dt)
+
+            node.get_logger().info(
+                f'POSE x={node.pose.x:.2f}, y={node.pose.y:.2f}, '
+                f'rho={rho:.3f}, alpha={alpha:.3f}, beta={beta:.3f}, '
+                f'v={v:.3f}, w={omega:.3f}, L={l:.3f}, R={r:.3f}'
+            )
+            
+        node.stop_robot(self.pause_time)
+        
+    def drive_to_pose_final_turn(self, goal_x, goal_y, goal_theta):
+        self.drive_to_pose(goal_x, goal_y, goal_theta)
+        self.turn_to_heading(goal_theta)
 
     def quintic(self, segment_heading, segment_distance, final_heading):
         pass

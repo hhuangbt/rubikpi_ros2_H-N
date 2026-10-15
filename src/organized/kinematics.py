@@ -4,7 +4,7 @@ class Kinematics:
         self.forward_speed_mps = 0.2795
         self.base_forward_cmd = 0.3
         self.left_forward_scale = 1.0
-        self.right_forward_scale = 0.71
+        self.right_forward_scale = 0.68
 
         self.left_ratio = self.forward_speed_mps / (self.base_forward_cmd * self.left_forward_scale)
         self.right_ratio = self.forward_speed_mps / (self.base_forward_cmd * self.right_forward_scale)

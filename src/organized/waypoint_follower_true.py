@@ -43,6 +43,10 @@ class IMUWaypointFollower(Node):
         self.pose = localization.Pose()
         self.traj = Trajectories(self)
 
+        # set dead reckoning to frame from first waypoint
+        node_x, node_y, _ = self.waypoints[0]
+        self.pose.x, self.pose.y = node_x, node_y
+
         # ----------------------------
         # ROS interfaces
         # ----------------------------
@@ -141,7 +145,7 @@ class IMUWaypointFollower(Node):
                 f'final heading={theta1:.3f} rad'
             )
 
-            trajectory(segment_heading, segment_distance, theta1)
+            trajectory(x1, y1, theta1)
 
         self.stop_robot(1.0)
         self.get_logger().info('All waypoints completed.')
@@ -160,8 +164,8 @@ def read_waypoints_from_file(file_name: str):
 def main(args=None):
     rclpy.init(args=args)
 
-    # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('waypoint_tests/turn_test.txt'))
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/waypoints.txt'))
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/turn_test.txt'))
+    # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/waypoints.txt'))
 
     try:
         node.run_waypoints()
