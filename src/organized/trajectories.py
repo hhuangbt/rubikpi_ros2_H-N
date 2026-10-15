@@ -34,7 +34,7 @@ class Trajectories:
         self.k_alpha = 1.5
         self.k_beta = -0.6
 
-        self.rho_tolerance = 0.5 # m
+        self.rho_tolerance = 0.05 # m
         self.pose_timeout = 10
         self.v_max = 0.35 # m/s
         self.v_min = 0.3 # m/s
