@@ -164,8 +164,8 @@ def read_waypoints_from_file(file_name: str):
 def main(args=None):
     rclpy.init(args=args)
 
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/drive_test.txt'))
-    # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/waypoints.txt'))
+    # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/drive_test.txt'))
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/waypoints.txt'))
 
     try:
         node.run_waypoints(trajectory=node.traj.drive_to_pose_final_turn)
