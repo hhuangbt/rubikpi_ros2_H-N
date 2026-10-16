@@ -12,8 +12,8 @@ from std_msgs.msg import Float32MultiArray
 import os
 from collections.abc import Callable
 
-import z_initial_testing.organized.utils as utils, z_initial_testing.organized.localization as localization, z_initial_testing.organized.kinematics as kinematics
-from z_initial_testing.organized.trajectories import Trajectories
+import organized.utils as utils, organized.localization as localization, organized.kinematics as kinematics
+from organized.trajectories import Trajectories
 
 Trajectory = Callable[[float, float, float], None]
 
@@ -145,7 +145,7 @@ class IMUWaypointFollower(Node):
                 f'final heading={theta1:.3f} rad'
             )
 
-            trajectory(x1, y1, theta1)
+            trajectory(x1, y1, theta1) # type: ignore
 
         self.stop_robot(1.0)
         self.get_logger().info('All waypoints completed.')
