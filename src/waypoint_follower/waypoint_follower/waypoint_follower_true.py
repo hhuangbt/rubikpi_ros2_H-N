@@ -113,7 +113,7 @@ class IMUWaypointFollower(Node):
         self.get_logger().info('IMU data received.')
 
 
-    def run_waypoints(self, trajectory: Trajectory | None = None):
+    def run_waypoints(self, trajectory: Trajectory | None = None, pause: bool=True):
         if trajectory is None:
             trajectory = self.traj.turn_straight_final_turn
         self.wait_for_imu()
