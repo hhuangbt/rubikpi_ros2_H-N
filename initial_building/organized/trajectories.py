@@ -3,8 +3,8 @@ import time
 
 import rclpy
 
-from utils import wrap_to_pi, clip
-from pid import PID
+from z_initial_testing.organized.utils import wrap_to_pi, clip
+from z_initial_testing.organized.pid import PID
 
 
 class Trajectories:
@@ -41,8 +41,8 @@ class Trajectories:
         self.v_min = 0.3 # m/s
         self.omega_max = 0.45 # rad/s
 
-        self.reverse_enter = math.pi / 2 + 0.2
-        self.reverse_exit  = math.pi / 2 - 0.2
+        # self.reverse_enter = math.pi / 2 + 0.2
+        # self.reverse_exit  = math.pi / 2 - 0.2
 
         self.prealign_tolerance = 0.3
 
@@ -215,14 +215,14 @@ class Trajectories:
 
             # if goal is behind in world frame, reverse all motor actions to go backwards
             # but also prevent chattering back-and-forth if target gets to directly sideways of robot
-            if reverse:
-                reverse = abs(alpha) > self.reverse_exit
-            else:
-                reverse = abs(alpha) > self.reverse_enter
+            # if reverse:
+            #     reverse = abs(alpha) > self.reverse_exit
+            # else:
+            #     reverse = abs(alpha) > self.reverse_enter
 
-            if reverse:
-                alpha = wrap_to_pi(alpha + math.pi)
-                beta = wrap_to_pi(beta + math.pi)
+            # if reverse:
+            #     alpha = wrap_to_pi(alpha + math.pi)
+            #     beta = wrap_to_pi(beta + math.pi)
 
             # forward velocity
             v = self.k_rho * rho
@@ -230,8 +230,8 @@ class Trajectories:
             omega = self.k_alpha * alpha + self.k_beta * beta
 
             v = clip(v, self.v_min, self.v_max)
-            if reverse:
-                v = -v
+            # if reverse:
+            #     v = -v
             omega = clip(omega, -self.omega_max, self.omega_max)
 
             left_cmd, right_cmd = kin.to_wheels(v, omega)
@@ -250,6 +250,8 @@ class Trajectories:
     def drive_to_pose_final_turn(self, goal_x, goal_y, goal_theta):
         node = self.node
         bearing = math.atan2(goal_y - node.pose.y, goal_x - node.pose.x)
+
+        # if its too difficult to get to, just turn directly at goal
         if abs(wrap_to_pi(bearing - node.pose.yaw)) > self.prealign_tolerance:
             self.turn_to_heading(bearing)
         self.drive_to_pose(goal_x, goal_y, goal_theta)

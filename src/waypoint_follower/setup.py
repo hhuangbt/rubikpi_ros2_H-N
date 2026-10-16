@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'my_first_package'
+package_name = 'waypoint_follower'
 
 setup(
     name=package_name,
@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='hhuangbt',
-    maintainer_email='hhuangbt@connect.ust.hk',
+    maintainer='root',
+    maintainer_email='bionicwolf234@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
@@ -24,7 +24,6 @@ setup(
     },
     entry_points={
         'console_scripts': [
-
         ],
     },
 )
