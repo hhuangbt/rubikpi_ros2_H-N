@@ -170,8 +170,8 @@ def read_waypoints_from_file(file_name: str="waypoints.txt"):
 def main(args=None):
     rclpy.init(args=args)
 
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file("turn_test.txt"))
-    # node = IMUWaypointFollower(waypoints=read_waypoints_from_file())
+    # node = IMUWaypointFollower(waypoints=read_waypoints_from_file("turn_test.txt"))
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file())
 
     try:
         node.run_waypoints(trajectory=node.traj.turn_straight_final_turn)
