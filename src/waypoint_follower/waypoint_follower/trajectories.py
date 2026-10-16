@@ -10,12 +10,13 @@ class Trajectories:
     def __init__(self, node):
         self.node = node
 
+        self.pause_time = 0.2 # s, pause between actions
+
         # turn tuning
         self.stopped_rate = 0.15 # rad/s
         self.yaw_tolerance = 0.175 # rad
         self.settle_time = 0.25 # s
         self.coast_time = 0.19 # s
-        self.pause_time = 0.2 # s, pause between actions
 
         # how much pid can maximally correct for
         self.max_heading_correction = 0.12 * node.kinematics.omega_per_cmd
@@ -74,7 +75,6 @@ class Trajectories:
             not_reached = abs(error) > self.yaw_tolerance
             not_predicted_reached = error * pred_error > 0
             if not_reached and not_predicted_reached:
-                # need to correct, turn the other way
                 turn_cmd = math.copysign(node.kinematics.turn_cmd, error)
             else:
                 turn_cmd = 0.0
