@@ -4,8 +4,12 @@ log/
 __pycache__/
 *.pyc
 
+omega_tester.py
+imu_tester.py
+turn_tester.py
+
 /home/ubuntu/rubikpi_ros2_H-N/src/organized/__pycache__
-/home/ubuntu/rubikpi_ros2_H-N/initial_building/measuring/omega_tester.py
-/home/ubuntu/rubikpi_ros2_H-N/initial_building/measuring/imu_tester.py
+
+
 
 output.txt

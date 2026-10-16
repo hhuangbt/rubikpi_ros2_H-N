@@ -11,13 +11,11 @@ class Pose:
         self.x = 0
         self.y = 0
 
-    def imu_update(self, raw_deg, timestamp):
-        # raw = yaw_from_quaternion(msg.orientation)
-        # use raw gyro since appears to be more accurate
-        # raw = msg.angular_velocity.z # in deg/s so no yaw_from_quaternion
-        # t = msg.header.stamp.sec + (msg.header.stamp.nanosec * 1e-9)
+        self.last_raw = None
+        self.stale_count = 0
 
-        if self.last_imu_t is None: 
+    def imu_update(self, raw_deg, timestamp):
+        if self.last_imu_t is None:
             self.last_imu_t = timestamp
             self.have_imu = True
             return
@@ -25,6 +23,17 @@ class Pose:
         dt = timestamp - self.last_imu_t
         self.last_imu_t = timestamp
         if not (0.0 < dt < 0.2):
+            return
+
+        # prevent repeat/duplicate values
+        if raw_deg == self.last_raw:
+            self.stale_count += 1
+        else:
+            self.stale_count = 0
+            self.last_raw = raw_deg
+
+        if self.stale_count > 10:
+            self.yaw_rate = 0.0
             return
 
         # instead of raw yaw change, convert to yaw rate over time and use that to determine yaw change

@@ -14,15 +14,11 @@ class Trajectories:
 
         # turn tuning
         self.stopped_rate = 0.15 # rad/s
-        self.yaw_tolerance = 0.1 # rad
+        self.yaw_tolerance = 0.175 # rad
         self.settle_time = 0.25 # s
-        self.coast_time = 1.00 # s
+        self.coast_time = 0.15 # s
 
-        self.approach_angle = 1 # rad
-        self.crawl_cmd = 0.2 # slow down as you get close to target
-
-        self.overshoot_margin = 0.3 # rad
-        self.brake_cmd = 0.35    # counter-pulse magnitude, start at turn_cmd
+        self.turn_timeout = 8.0  # in case turn goes forever for some reason
 
         # how much pid can maximally correct for
         self.max_heading_correction = 0.12 * node.kinematics.omega_per_cmd
@@ -59,12 +55,9 @@ class Trajectories:
         target_heading = wrap_to_pi(target_heading)
         stable_start = None
         last_time = time.time()
+        start = last_time
 
         node.get_logger().info(f'Turning to heading {target_heading:.3f} rad')
-
-        initial_error = wrap_to_pi(target_heading - node.pose.yaw)
-        if abs(initial_error) > self.overshoot_margin + self.yaw_tolerance:
-            target_heading = wrap_to_pi(target_heading - math.copysign(self.overshoot_margin, initial_error))
 
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.01)
@@ -78,24 +71,16 @@ class Trajectories:
 
             error = wrap_to_pi(target_heading - current_yaw)
 
+            # Where the robot would end up if the command were cut now
             lead = current_rate * self.coast_time if moving else 0.0
             predicted_yaw = wrap_to_pi(current_yaw + lead)
             pred_error = wrap_to_pi(target_heading - predicted_yaw)
 
-            if abs(error) > self.approach_angle:
-                cmd_mag = node.kinematics.turn_cmd
-            else:
-                cmd_mag = self.crawl_cmd
-
             not_reached = abs(error) > self.yaw_tolerance
             not_predicted_reached = error * pred_error > 0
+
             if not_reached and not_predicted_reached:
-                turn_cmd = math.copysign(cmd_mag, error)
-            elif moving:
-                # Target reached but still rotating. Zero duty cycle only
-                # freewheels, so counter-torque against the current spin
-                # until the gyro says the rotation is dead.
-                turn_cmd = math.copysign(self.brake_cmd, -current_rate)
+                turn_cmd = math.copysign(node.kinematics.turn_cmd, error)
             else:
                 turn_cmd = 0.0
 
@@ -116,6 +101,12 @@ class Trajectories:
                     break
             else:
                 stable_start = None
+
+            if now - start > self.turn_timeout:
+                node.get_logger().warn(
+                    f'Turn timeout after {self.turn_timeout:.1f} s '
+                    f'at err={error:.3f}, rate={current_rate:.2f}')
+                break
 
         node.stop_robot(self.pause_time)
 
