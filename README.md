@@ -12,7 +12,7 @@ colcon build --symlink-install --packages-select robot_control waypoint_follower
 
 Run each command below in two separate terminals (run `source install/setup.bash` first in each):
 ```bash
-ros2 run robot_control motor_controller_node
+ros2 run robot_control motor_control
 
 ros2 run waypoint_follower follower
 ```
