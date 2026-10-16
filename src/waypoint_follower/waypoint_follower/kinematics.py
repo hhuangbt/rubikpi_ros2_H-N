@@ -14,7 +14,8 @@ class Kinematics:
         self.wheel_diam = 0.075 # m
         self.track_width = 0.125 # m
         # since the robot has 4 wheels, turning means the wheels skid/slip when turning which is slower
-        # than the two wheeled model would predict
+        # than the two wheeled model would predict (since in two wheeled both wheels turning arcs align, since
+        # there is only one axle center to rotate around, but here we have two axle centers so either must slip)
         # so we add this slip factor to adjust for the actual time it takes
         self.tw_multiplier = 4.8
         self.effective_width = self.track_width * self.tw_multiplier

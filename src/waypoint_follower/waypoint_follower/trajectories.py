@@ -28,12 +28,11 @@ class Trajectories:
             integral_limit=1.0,
         )
 
-        # drive to pose tunin
+        # drive to pose tunings
         self.k_rho = 0.5
         self.k_alpha = 1.5
         self.k_beta = -0.6
     
-
         self.rho_tolerance = 0.05 # m
         self.pose_timeout = 10
         self.v_max = 0.4 # m/s
@@ -43,7 +42,7 @@ class Trajectories:
         # self.reverse_enter = math.pi / 2 + 0.2
         # self.reverse_exit  = math.pi / 2 - 0.2
 
-        self.prealign_tolerance = 0.3
+        self.prealign_tolerance = 0.3 # how much rad we're willing to let beta correct for
 
     def turn_to_heading(self, target_heading):
         """

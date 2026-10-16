@@ -129,7 +129,8 @@ class IMUWaypointFollower(Node):
             dx = x1 - x0
             dy = y1 - y0
 
-            segment_distance = math.sqrt(dx * dx + dy * dy)
+            # hypot = sqrt(dx**2 + dy**2)
+            segment_distance = math.hypot(dx, dy)
             segment_heading = math.atan2(dy, dx)
 
             self.get_logger().info(
