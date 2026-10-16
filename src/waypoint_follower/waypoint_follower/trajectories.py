@@ -14,9 +14,15 @@ class Trajectories:
 
         # turn tuning
         self.stopped_rate = 0.15 # rad/s
-        self.yaw_tolerance = 0.175 # rad
+        self.yaw_tolerance = 0.1 # rad
         self.settle_time = 0.25 # s
-        self.coast_time = 0.19 # s
+        self.coast_time = 1.00 # s
+
+        self.approach_angle = 1 # rad
+        self.crawl_cmd = 0.2 # slow down as you get close to target
+
+        self.overshoot_margin = 0.3 # rad
+        self.brake_cmd = 0.35    # counter-pulse magnitude, start at turn_cmd
 
         # how much pid can maximally correct for
         self.max_heading_correction = 0.12 * node.kinematics.omega_per_cmd
@@ -56,6 +62,10 @@ class Trajectories:
 
         node.get_logger().info(f'Turning to heading {target_heading:.3f} rad')
 
+        initial_error = wrap_to_pi(target_heading - node.pose.yaw)
+        if abs(initial_error) > self.overshoot_margin + self.yaw_tolerance:
+            target_heading = wrap_to_pi(target_heading - math.copysign(self.overshoot_margin, initial_error))
+
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.01)
             now = time.time()
@@ -72,10 +82,20 @@ class Trajectories:
             predicted_yaw = wrap_to_pi(current_yaw + lead)
             pred_error = wrap_to_pi(target_heading - predicted_yaw)
 
+            if abs(error) > self.approach_angle:
+                cmd_mag = node.kinematics.turn_cmd
+            else:
+                cmd_mag = self.crawl_cmd
+
             not_reached = abs(error) > self.yaw_tolerance
             not_predicted_reached = error * pred_error > 0
             if not_reached and not_predicted_reached:
-                turn_cmd = math.copysign(node.kinematics.turn_cmd, error)
+                turn_cmd = math.copysign(cmd_mag, error)
+            elif moving:
+                # Target reached but still rotating. Zero duty cycle only
+                # freewheels, so counter-torque against the current spin
+                # until the gyro says the rotation is dead.
+                turn_cmd = math.copysign(self.brake_cmd, -current_rate)
             else:
                 turn_cmd = 0.0
 

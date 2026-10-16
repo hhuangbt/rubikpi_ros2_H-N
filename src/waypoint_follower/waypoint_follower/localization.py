@@ -5,7 +5,7 @@ class Pose:
     def __init__(self):
         self.yaw = 0 # rad (heading = 0 by default)
         self.yaw_rate = 0 # rad/s (interpolate yaw change over time)
-        self.gyro_bias = -0.36      # assumed constant bias
+        self.gyro_bias = -0.041      # assumed constant bias
         self.last_imu_t = None
         self.have_imu = False
         self.x = 0

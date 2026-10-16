@@ -1,15 +1,15 @@
 class Kinematics:
     def __init__(self):
         self.motor_cmd_max = 0.5
-        self.forward_speed_mps = 0.2795
+        self.forward_speed_mps = 0.37
         self.base_forward_cmd = 0.3
         self.left_forward_scale = 1.0
-        self.right_forward_scale = 0.68
+        self.right_forward_scale = 0.76
 
         self.left_ratio = self.forward_speed_mps / (self.base_forward_cmd * self.left_forward_scale)
         self.right_ratio = self.forward_speed_mps / (self.base_forward_cmd * self.right_forward_scale)
 
-        self.turn_cmd = 0.42
+        self.turn_cmd = 0.35
 
         self.wheel_diam = 0.075 # m
         self.track_width = 0.125 # m
