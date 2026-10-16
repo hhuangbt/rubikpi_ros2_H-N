@@ -10,7 +10,6 @@ from sensor_msgs.msg import Imu
 from std_msgs.msg import Float32MultiArray
 
 import os
-from ament_index_python.packages import get_package_share_directory
 from collections.abc import Callable
 
 from waypoint_follower import kinematics, localization, utils
@@ -18,8 +17,7 @@ from waypoint_follower.trajectories import Trajectories
 
 Trajectory = Callable[[float, float, float], None]
 
-WAYPOINT_DIR = os.path.join(
-    get_package_share_directory('waypoint_follower'), 'waypoints')
+WAYPOINT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'waypoints')
 
 class IMUWaypointFollower(Node):
     def __init__(self, waypoints: list[tuple[float, float, float]] | None=None):
@@ -172,7 +170,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     # node = IMUWaypointFollower(waypoints=read_waypoints_from_file('../waypoint_tests/drive_test.txt'))
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file())
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file(""))
 
     try:
         node.run_waypoints(trajectory=node.traj.turn_straight_final_turn)

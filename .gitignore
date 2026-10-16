@@ -1,6 +1,8 @@
 build/
 install/
 log/
+__pycache__/
+*.pyc
 
 imu_tester.py
 gamma_tester.py

@@ -48,3 +48,10 @@ screen /dev/cu.usbmodem58C60621861 115200
 
 # nishanth ssh
 ssh ubuntu@192.168.1.56
+
+# build and run waypoint follower package
+source /opt/ros/jazzy/setup.bash 
+cd ~/rubikpi_ros2_H-N
+colcon build --symlink-install --packages-select waypoint_follower
+source install/setup.bash             
+ros2 run waypoint_follower follower
