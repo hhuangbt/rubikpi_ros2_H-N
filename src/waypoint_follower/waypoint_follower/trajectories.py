@@ -85,8 +85,7 @@ class Trajectories:
                 turn_cmd = 0.0
 
             l, r = node.publish_motor(-turn_cmd, turn_cmd)
-            v_actual, _ = node.kinematics.from_wheels(l, r)
-            node.pose.update_position(v_actual, dt)
+            # node.pose.update_position(0, dt) # pos should be the same, so no need to update
 
             node.get_logger().info(
                 f'TURN target={target_heading:.3f}, yaw={current_yaw:.3f}, '
@@ -145,7 +144,7 @@ class Trajectories:
             abs_error = wrap_to_pi(target_heading - current_yaw)
 
             omega_corr = self.drive_heading_pid.update(abs_error, dt)
-            # Pos correction turns left: left slows, right speeds up.
+            # Pos correction turns left: left reverses, right speeds up.
             left_cmd, right_cmd = node.kinematics.to_wheels(speed, omega_corr)
 
             l, r = node.publish_motor(left_cmd, right_cmd)
