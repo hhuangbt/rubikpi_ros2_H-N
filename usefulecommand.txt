@@ -33,6 +33,11 @@ sudo nmcli dev wifi connect "iphone_nishanth" password "paul0829"
 sudo nmcli dev wifi connect "UCSD_GUEST"
 sudo nmcli dev wifi connect "SpectrumSetup-3A" password "checkleader069"
 
+#Disconnect to wifi
+
+nmcli dev status
+sudo nmcli connection down "UCSD_GUEST"
+
 
 #Run the packages
 ros2 run robot_control motor_control
