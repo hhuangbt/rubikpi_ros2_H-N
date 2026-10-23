@@ -30,13 +30,13 @@ ros2 topic hz /topic_name
 sudo nmcli dev wifi connect "MySpectrumWiFi78-5G" password "classysled835"
 sudo nmcli dev wifi connect "iPhone-Hh" password "777888999"
 sudo nmcli dev wifi connect "iphone_nishanth" password "paul0829"
-sudo nmcli dev wifi connect "UCSD_GUEST"
+sudo nmcli dev wifi connect "UCSD-GUEST"
 sudo nmcli dev wifi connect "SpectrumSetup-3A" password "checkleader069"
 
 #Disconnect to wifi
 
 nmcli dev status
-sudo nmcli connection down "UCSD_GUEST"
+sudo nmcli connection down "UCSD-GUEST"
 
 
 #Run the packages
