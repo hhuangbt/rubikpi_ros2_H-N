@@ -63,6 +63,9 @@ class HW2WaypointFollower(Node):
 
         self.tag_map = {
                     0: (1.5, 0.0, 0),
+                    1: (1, 2.5, 0.5*math.pi),
+                    2: (-0.5, 2, math.pi),
+                    3: (0, 0.44, -0.5*math.pi)
                 }
 
         self.tag_localizer = TagLocalization(
@@ -246,7 +249,7 @@ class HW2WaypointFollower(Node):
 
         while rclpy.ok() and time.time() - start < duration:
             rclpy.spin_once(self, timeout_sec=0.01)
-            self.update_visual_localization()
+            # self.update_visual_localization()
             self.publish_motor(0.0, 0.0)
             time.sleep(0.02)
 
@@ -333,15 +336,15 @@ def read_waypoints_from_file(file_name: str = "hw2_waypoints.txt"):
 def main(args=None):
     rclpy.init(args=args)
 
-    try:
-        waypoints = read_waypoints_from_file("src/waypoint_follower/waypoint_follower/waypoints/hw2_waypoints.txt")
-    except Exception:
-        waypoints = [
-            (0.0, 0.0, 0.0),
-            (1.0, 0.0, 0.0),
-            (1.0, 2.0, math.pi),
-            (0.0, 0.0, 0.0),
-        ]
+    # try:
+    waypoints = read_waypoints_from_file("/home/ubuntu/rubikpi_ros2_H-N/src/waypoint_follower/waypoint_follower/waypoints/drive_test.txt")
+    # except Exception:
+    #     waypoints = [
+    #         (0.0, 0.0, 0.0),
+    #         (1.0, 0.0, 0.0),
+    #         (1.0, 2.0, math.pi),
+    #         (0.0, 0.0, 0.0),
+    #     ]
 
     node = HW2WaypointFollower(waypoints=waypoints)
 

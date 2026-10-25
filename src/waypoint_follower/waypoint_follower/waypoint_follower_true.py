@@ -171,7 +171,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     # node = IMUWaypointFollower(waypoints=read_waypoints_from_file("turn_test.txt"))
-    node = IMUWaypointFollower(waypoints=read_waypoints_from_file())
+    node = IMUWaypointFollower(waypoints=read_waypoints_from_file("hw2_waypoints.txt"))
 
     try:
         node.run_waypoints(trajectory=node.traj.turn_straight_final_turn)

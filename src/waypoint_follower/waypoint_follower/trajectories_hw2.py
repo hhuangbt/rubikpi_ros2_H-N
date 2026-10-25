@@ -122,26 +122,117 @@ class TrajectoriesHW2:
 
         return v_actual, omega_actual, left_cmd, right_cmd
 
+    # def turn_to_heading(self, target_heading):
+    #     """
+    #     HW1-style turn in place, but with HW2 feedback update.
+
+    #     Behavior:
+    #       - If AprilTag is visible, update_visual_localization() may correct node.pose.yaw.
+    #       - If no AprilTag is visible, node.pose.yaw is still updated by IMU callback.
+    #       - Motor command uses the known-good HW1 bang-bang turning command.
+    #     """
+    #     node = self.node
+    #     target_heading = wrap_to_pi(target_heading)
+
+    #     stable_start = None
+    #     last_time = time.time()
+    #     start_time = last_time
+
+    #     node.get_logger().info(
+    #         f'[HW2] HW1-style turning to heading {target_heading:.3f} rad'
+    #     )
+
+    #     while rclpy.ok():
+    #         self.update_feedback()
+
+    #         now = time.time()
+    #         dt = now - last_time
+    #         last_time = now
+
+    #         current_yaw = node.pose.yaw
+    #         current_rate = node.pose.yaw_rate
+    #         moving = abs(current_rate) > self.stopped_rate
+
+    #         error = wrap_to_pi(target_heading - current_yaw)
+
+    #         # Where the robot would end up if command is cut now.
+    #         lead = current_rate * self.coast_time if moving else 0.0
+    #         predicted_yaw = wrap_to_pi(current_yaw + lead)
+    #         pred_error = wrap_to_pi(target_heading - predicted_yaw)
+
+    #         not_reached = abs(error) > self.yaw_tolerance
+    #         not_predicted_reached = error * pred_error > 0.0
+
+    #         if not_reached and not_predicted_reached:
+    #             turn_cmd = math.copysign(node.kinematics.turn_cmd, error)
+    #         else:
+    #             turn_cmd = 0.0
+
+    #         left_cmd, right_cmd = node.publish_motor(-turn_cmd, turn_cmd)
+
+    #         node.get_logger().info(
+    #             f'[HW2 TURN] target={target_heading:.3f}, '
+    #             f'yaw={current_yaw:.3f}, err={error:.3f}, '
+    #             f'pred={pred_error:.3f}, rate={current_rate:.3f}, '
+    #             f'cmd={turn_cmd:.3f}, '
+    #             f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
+    #             f'tags={getattr(node, "tags_seen", 0)}'
+    #         )
+
+    #         if not moving and abs(error) < self.yaw_tolerance:
+    #             if stable_start is None:
+    #                 stable_start = now
+    #             elif now - stable_start >= self.settle_time:
+    #                 break
+    #         else:
+    #             stable_start = None
+
+    #         if now - start_time > self.turn_timeout:
+    #             node.get_logger().warn(
+    #                 f'[HW2] Turn timeout after {self.turn_timeout:.1f} s, '
+    #                 f'err={error:.3f}, rate={current_rate:.3f}'
+    #             )
+    #             break
+
+    #     node.stop_robot(self.pause_time)
+    #     self.reset_smoothing()
+
+
     def turn_to_heading(self, target_heading):
         """
-        Closed-loop turn to a target world heading.
-        Uses IMU/visual fused yaw from node.pose.yaw.
+        HW1-style turn in place for HW2.
+
+        This version intentionally does NOT use PID angular velocity.
+        It uses the same bang-bang motor command as HW1:
+
+            node.publish_motor(-turn_cmd, turn_cmd)
+
+        Feedback behavior:
+          - update_feedback() spins ROS callbacks, so IMU updates node.pose.yaw.
+          - update_feedback() also tries AprilTag visual localization.
+          - If AprilTag is visible, node.pose.yaw may be corrected by vision.
+          - If no AprilTag is visible, node.pose.yaw comes from IMU integration.
+
+        Therefore:
+          - With AprilTag: turn uses AprilTag-corrected yaw.
+          - Without AprilTag: turn behaves like HW1.
         """
         node = self.node
         target_heading = wrap_to_pi(target_heading)
-
-        self.turn_pid.reset()
-        self.reset_smoothing()
 
         stable_start = None
         last_time = time.time()
         start_time = last_time
 
         node.get_logger().info(
-            f'[HW2] Turning to heading {target_heading:.3f} rad'
+            f'[HW2] HW1-style turning to heading {target_heading:.3f} rad'
         )
 
         while rclpy.ok():
+            # This replaces HW1's:
+            #     rclpy.spin_once(node, timeout_sec=0.01)
+            #
+            # It still spins IMU callbacks, but also updates AprilTag localization.
             self.update_feedback()
 
             now = time.time()
@@ -150,43 +241,46 @@ class TrajectoriesHW2:
 
             current_yaw = node.pose.yaw
             current_rate = node.pose.yaw_rate
-            error = wrap_to_pi(target_heading - current_yaw)
-
-            # PID angular velocity command.
-            omega_cmd = self.turn_pid.update(error, dt)
-
-            # Add minimum turn effort when error is not tiny.
-            if abs(error) > self.yaw_tolerance:
-                if abs(omega_cmd) < self.min_turn_omega:
-                    omega_cmd = math.copysign(self.min_turn_omega, error)
-
-            omega_cmd = clip(omega_cmd, -self.max_turn_omega, self.max_turn_omega)
-
-            # Predict small coast to avoid overshoot.
-            predicted_yaw = wrap_to_pi(current_yaw + current_rate * self.coast_time)
-            pred_error = wrap_to_pi(target_heading - predicted_yaw)
-
-            if abs(error) < self.yaw_tolerance or error * pred_error <= 0:
-                omega_cmd = 0.0
-
-            v_cmd, omega_cmd = self.smooth_command(0.0, omega_cmd)
-
-            v_actual, omega_actual, left_cmd, right_cmd = self.publish_velocity(
-                v_cmd,
-                omega_cmd,
-            )
-
-            # For turning in place, no x/y dead-reckoning update is needed.
-            # Yaw is handled by IMU and visual localization.
-
-            node.get_logger().info(
-                f'[HW2 TURN] target={target_heading:.3f}, '
-                f'yaw={current_yaw:.3f}, err={error:.3f}, '
-                f'omega={omega_cmd:.3f}, L={left_cmd:.3f}, R={right_cmd:.3f}'
-            )
 
             moving = abs(current_rate) > self.stopped_rate
 
+            error = wrap_to_pi(target_heading - current_yaw)
+
+            # Same prediction logic as HW1.
+            # Estimate where the robot will coast to if command is cut now.
+            if moving:
+                lead = current_rate * self.coast_time
+            else:
+                lead = 0.0
+
+            predicted_yaw = wrap_to_pi(current_yaw + lead)
+            pred_error = wrap_to_pi(target_heading - predicted_yaw)
+
+            not_reached = abs(error) > self.yaw_tolerance
+            not_predicted_reached = error * pred_error > 0.0
+
+            # This is the important HW1-style part:
+            # directly command motor values, not omega -> to_wheels().
+            if not_reached and not_predicted_reached:
+                turn_cmd = math.copysign(node.kinematics.turn_cmd, error)
+            else:
+                turn_cmd = 0.0
+
+            left_cmd, right_cmd = node.publish_motor(-turn_cmd, turn_cmd)
+
+            node.get_logger().info(
+                f'[HW2 TURN] target={target_heading:.3f}, '
+                f'yaw={current_yaw:.3f}, '
+                f'err={error:.3f}, '
+                f'pred={pred_error:.3f}, '
+                f'rate={current_rate:.3f}, '
+                f'moving={moving}, '
+                f'cmd={turn_cmd:.3f}, '
+                f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
+                f'tags={getattr(node, "tags_seen", 0)}'
+            )
+
+            # Same stopping condition as HW1.
             if not moving and abs(error) < self.yaw_tolerance:
                 if stable_start is None:
                     stable_start = now
@@ -198,7 +292,10 @@ class TrajectoriesHW2:
             if now - start_time > self.turn_timeout:
                 node.get_logger().warn(
                     f'[HW2] Turn timeout after {self.turn_timeout:.1f} s, '
-                    f'error={error:.3f}'
+                    f'err={error:.3f}, '
+                    f'rate={current_rate:.3f}, '
+                    f'target={target_heading:.3f}, '
+                    f'yaw={current_yaw:.3f}'
                 )
                 break
 
@@ -214,7 +311,7 @@ class TrajectoriesHW2:
         node.pose during this loop.
         """
         node = self.node
-        kin = node.kinematics
+        # kin = node.kinematics
 
         self.reset_smoothing()
 
@@ -329,12 +426,12 @@ class TrajectoriesHW2:
             bearing = math.atan2(dy, dx)
             heading_error = wrap_to_pi(bearing - node.pose.yaw)
 
-            if abs(heading_error) > self.prealign_tolerance:
-                self.turn_to_heading(bearing)
+            # if abs(heading_error) > self.prealign_tolerance:
+                # self.turn_to_heading(bearing)
 
             self.drive_to_pose(goal_x, goal_y, goal_theta)
 
-        self.turn_to_heading(goal_theta)
+        # self.turn_to_heading(goal_theta)
 
     def turn_straight_final_turn(self, goal_x, goal_y, goal_theta):
         """

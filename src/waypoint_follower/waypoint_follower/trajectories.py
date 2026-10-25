@@ -176,7 +176,7 @@ class Trajectories:
             # face the waypoint
             self.turn_to_heading(heading)
             # drive to waypoint
-            self.drive_straight_with_heading_hold(distance, heading) 
+            # self.drive_straight_with_heading_hold(distance, heading) 
 
         # adjust for final heading needed
         self.turn_to_heading(goal_theta)
