@@ -334,7 +334,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     try:
-        waypoints = read_waypoints_from_file("src/waypoint_follower/waypoint_follower/waypoints/drive_test.txt")
+        waypoints = read_waypoints_from_file("src/waypoint_follower/waypoint_follower/waypoints/hw2_waypoints.txt")
     except Exception:
         waypoints = [
             (0.0, 0.0, 0.0),

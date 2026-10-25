@@ -87,5 +87,8 @@ ros2 run apriltag_ros apriltag_node --ros-args \
 
 ros2 topic echo /tf
 
-
-  
+# clean up for bad obj files
+cp -a ~/rubikpi_ros2_H-N ~/rubikpi_ros2_H-N.bak
+find .git/objects -type f -empty -print -delete
+git fetch origin
+git status
