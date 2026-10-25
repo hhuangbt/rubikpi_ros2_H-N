@@ -8,16 +8,17 @@ camera_matrix: !!opencv-matrix
   rows: 3
   cols: 3
   dt: d
-  data: [649.17581,   0.     , 655.6836 ,
-           0.     , 647.98768, 327.20887,
+  data: [631.74902,   0.     , 639.93716,
+           0.     , 631.00645, 306.68114,
            0.     ,   0.     ,   1.     ]
 
 distortion_model: plumb_bob
+
 distortion_coefficients: !!opencv-matrix
   rows: 1
   cols: 5
   dt: d
-  data: [-0.270333, 0.053087, -0.006035, -0.001966, 0.000000]
+  data: [-0.332946, 0.108445, -0.004323, -0.002647, 0.000000]
 
 rectification_matrix: !!opencv-matrix
   rows: 3
@@ -31,6 +32,6 @@ projection_matrix: !!opencv-matrix
   rows: 3
   cols: 4
   dt: d
-  data: [432.98404,   0.     , 646.47058,   0.     ,
-           0.     , 580.80603, 313.51763,   0.     ,
+  data: [489.61246,   0.     , 633.15067,   0.     ,
+           0.     , 543.41974, 286.20098,   0.     ,
            0.     ,   0.     ,   1.     ,   0.     ]

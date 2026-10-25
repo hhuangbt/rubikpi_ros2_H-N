@@ -71,7 +71,7 @@ ros2 topic list
 export QT_QPA_PLATFORM=xcb
 
 ros2 run camera_calibration cameracalibrator \
-  --size 7x5 \
+  --size 8x6 \
   --square 0.025 \
   --no-service-check \
   --ros-args \
