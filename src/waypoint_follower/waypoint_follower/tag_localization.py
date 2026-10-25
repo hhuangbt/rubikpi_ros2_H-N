@@ -26,8 +26,6 @@ class TagLocalization:
 
     and that the AprilTag package publishes transforms between:
       camera_frame -> tag_i
-
-    If your TF direction is reversed, set lookup order accordingly.
     """
 
     def __init__(
@@ -49,10 +47,9 @@ class TagLocalization:
         self.tag_frame_prefix = tag_frame_prefix
 
         self.max_tag_age = max_tag_age
+        #Avoid oscillation
         self.filter_alpha = filter_alpha
 
-        # camera pose expressed in base frame.
-        # For first implementation, you can keep these as zero.
         self.camera_x_in_base = camera_x_in_base
         self.camera_y_in_base = camera_y_in_base
         self.camera_yaw_in_base = camera_yaw_in_base
@@ -104,7 +101,7 @@ class TagLocalization:
         else:
             old_x, old_y, old_yaw = self.filtered_pose
             a = self.filter_alpha
-
+            #Filters to avoid oscillation
             filt_x = (1.0 - a) * old_x + a * x
             filt_y = (1.0 - a) * old_y + a * y
             yaw_error = wrap_to_pi(yaw - old_yaw)
@@ -120,12 +117,6 @@ class TagLocalization:
     def _pose_from_single_tag(self, tf_msg, tag_world_pose):
         """
         Given T_camera_tag and known T_world_tag, estimate T_world_base.
-
-        This is a simplified planar method. It uses x/y translation and yaw only.
-
-        Important:
-        AprilTag optical-frame axes may not match the robot planar frame.
-        You may need to adjust the mapping depending on your camera frame.
 
         Common optical frame convention:
           z: forward
@@ -152,31 +143,14 @@ class TagLocalization:
         tag_x_world, tag_y_world, tag_yaw_world = tag_world_pose
 
         # Convert camera optical translation to robot planar relative translation.
-        #
-        # If your camera frame is optical:
-        #   z is forward distance
-        #   x is right
-        #   therefore robot-frame y is -x
-        #
-        # If your TF already uses base_link-like axes, change this to:
-        #   rel_x = tx
-        #   rel_y = ty
         rel_x_cam = tz
         rel_y_cam = -tx
 
         # Approximate bearing from camera to tag in camera/base coordinates.
         rel_yaw_cam_to_tag = math.atan2(rel_y_cam, rel_x_cam)
 
-        # If the tag's orientation in world is known and reliable, yaw could be estimated
-        # from orientation too. In practice, translation bearing is often more stable for
-        # short homework demos.
-        #
         # Robot position is:
         #   p_tag_world = p_robot_world + R(robot_yaw) * p_tag_robot
-        #
-        # We need robot_yaw. Approximate it using tag orientation:
-        #
-        # This line may need a constant offset depending on tag frame orientation.
         robot_yaw = wrap_to_pi(tag_yaw_world - yaw_cam_tag)
 
         c = math.cos(robot_yaw)
