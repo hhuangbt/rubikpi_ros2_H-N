@@ -6,6 +6,8 @@ import tf2_ros
 
 from waypoint_follower.utils import wrap_to_pi
 
+from geometry_msgs.msg import PoseStamped
+
 
 class TagLocalization:
     """
@@ -60,6 +62,10 @@ class TagLocalization:
         self.last_visual_time = None
         self.filtered_pose = None  # (x, y, yaw)
 
+
+        self.world_frame = "world_frame"
+        self.pose_pub = node.create_publisher(PoseStamped, "pose_topic", 10)
+
     def estimate_robot_pose(self):
         """
         Return visual robot pose estimate:
@@ -112,7 +118,23 @@ class TagLocalization:
         self.last_visual_time = time.time()
 
         fx, fy, fyaw = self.filtered_pose
+        self._publish_pose(fx, fy, fyaw)
         return fx, fy, fyaw, len(estimates)
+    
+    def _publish_pose(self, x, y, yaw):
+        msg = PoseStamped()
+        # timestamp
+        msg.header.stamp = self.node.get_clock().now().to_msg()
+        # frame
+        msg.header.frame_id = self.world_frame
+
+        # pose
+        msg.pose.position.x = x
+        msg.pose.position.y = y
+        msg.pose.orientation.z = math.sin(yaw / 2.0)
+        msg.pose.orientation.w = math.cos(yaw / 2.0)
+
+        self.pose_pub.publish(msg)
 
     def _pose_from_single_tag(self, tf_msg, tag_world_pose):
         """

@@ -78,11 +78,14 @@ ros2 run camera_calibration cameracalibrator \
   -r image:=/camera/image_raw \
   -r camera:=/camera
 
-#Activate the ApirlTag
+#Activate the Apriltag
 ros2 run apriltag_ros apriltag_node --ros-args \
   -r __node:=apriltag \
   -r image_rect:=/camera/image_raw \
   -r camera_info:=/camera/camera_info \
   --params-file /home/ubuntu/rubikpi_ros2_H-N/rubikpi_ros2/apriltag_ros/cfg/tags_36h11.yaml
 
-  ros2 topic echo /tf
+ros2 topic echo /tf
+
+
+  

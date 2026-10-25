@@ -54,17 +54,21 @@ class HW2WaypointFollower(Node):
         #   tag_id: (x_world, y_world, yaw_world)
         #
         # yaw_world is the orientation of the tag frame in world.
+        # self.tag_map = {
+        #     0: (0.0, -0.6, 0.0),
+        #     1: (1.0, -0.6, 0.0),
+        #     2: (1.0,  2.6, math.pi),
+        #     3: (0.0,  2.6, math.pi),
+        # }
+
         self.tag_map = {
-            0: (0.0, -0.6, 0.0),
-            1: (1.0, -0.6, 0.0),
-            2: (1.0,  2.6, math.pi),
-            3: (0.0,  2.6, math.pi),
-        }
+                    0: (1.5, 0.0, 0),
+                }
 
         self.tag_localizer = TagLocalization(
             node=self,
             tag_map=self.tag_map,
-            camera_frame="camera_color_optical_frame",
+            camera_frame="camera_frame",
             tag_frame_prefix="tag_",
             filter_alpha=0.35,
 
@@ -330,7 +334,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     try:
-        waypoints = read_waypoints_from_file("src/waypoint_follower/waypoint_follower/waypoints/hw2_waypoints.txt")
+        waypoints = read_waypoints_from_file("src/waypoint_follower/waypoint_follower/waypoints/drive_test.txt")
     except Exception:
         waypoints = [
             (0.0, 0.0, 0.0),

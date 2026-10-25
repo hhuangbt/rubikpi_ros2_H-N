@@ -1,7 +1,10 @@
 {
+  "python.defaultInterpreterPath": "/usr/bin/python3",
   "python.analysis.extraPaths": [
     "src/waypoint_follower",
-    "/opt/ros/jazzy/lib/python3.12/site-packages"
+    "/opt/ros/jazzy/lib/python3.12/site-packages",
+    "${workspaceFolder}/install/waypoint_follower/lib/python3.12/site-packages",
+    "${workspaceFolder}/install/robot_control/lib/python3.12/site-packages"
   ],
   "cmake.ignoreCMakeListsMissing": true
 }
