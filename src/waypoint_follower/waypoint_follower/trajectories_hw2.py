@@ -16,10 +16,6 @@ class TrajectoriesHW2:
       - IMU yaw integration
       - dead reckoning from motor commands
       - AprilTag visual localization through node.update_visual_localization()
-
-    The main difference from HW1 is that this class calls visual localization
-    inside every control loop, so the robot continuously corrects its estimated
-    x, y, and yaw while moving.
     """
 
     def __init__(self, node):
@@ -31,7 +27,7 @@ class TrajectoriesHW2:
         # Turn tuning
         # ----------------------------
         self.stopped_rate = 0.15
-        self.yaw_tolerance = 0.15
+        self.yaw_tolerance = 0.175
         self.settle_time = 0.25
         self.coast_time = 0.10
         self.turn_timeout = 8.0
@@ -45,7 +41,7 @@ class TrajectoriesHW2:
             integral_limit=0.5,
         )
 
-        self.min_turn_omega = 0.18
+        self.min_turn_omega = 0.30
         self.max_turn_omega = 0.45
 
         # ----------------------------
@@ -69,7 +65,7 @@ class TrajectoriesHW2:
         # Command smoothing.
         self.last_v_cmd = 0.0
         self.last_omega_cmd = 0.0
-        self.max_v_step = 0.04
+        self.max_v_step = 0.08
         self.max_omega_step = 0.08
 
         # If visual pose is not available, the robot still uses dead reckoning.
