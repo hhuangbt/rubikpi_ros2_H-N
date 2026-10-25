@@ -2,5 +2,6 @@
   "python.analysis.extraPaths": [
     "src/waypoint_follower",
     "/opt/ros/jazzy/lib/python3.12/site-packages"
-  ]
+  ],
+  "cmake.ignoreCMakeListsMissing": true
 }

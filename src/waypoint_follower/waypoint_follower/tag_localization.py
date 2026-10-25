@@ -78,7 +78,7 @@ class TagLocalization:
                 tf_msg = self.tf_buffer.lookup_transform(
                     self.camera_frame,
                     tag_frame,
-                    rclpy.time.Time()
+                    rclpy.time.Time() # type: ignore
                 )
             except Exception:
                 continue

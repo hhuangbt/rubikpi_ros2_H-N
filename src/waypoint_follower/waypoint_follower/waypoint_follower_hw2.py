@@ -50,8 +50,6 @@ class HW2WaypointFollower(Node):
         # ----------------------------
         # AprilTag world map
         # ----------------------------
-        # You MUST edit these numbers to match your physical tag placement.
-        #
         # Format:
         #   tag_id: (x_world, y_world, yaw_world)
         #
