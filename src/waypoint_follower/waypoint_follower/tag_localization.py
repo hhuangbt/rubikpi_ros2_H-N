@@ -86,11 +86,7 @@ class TagLocalization:
                     tag_frame,
                     rclpy.time.Time() # type: ignore
                 )
-            except Exception as exc:
-                self.node.get_logger().warning(
-                    f"Tag TF lookup failed: "
-                    f"{self.camera_frame} <- {tag_frame}: {exc}"
-                )
+            except Exception:
                 continue
 
             age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(tf_msg.header.stamp)).nanoseconds * 1e-9  # type: ignore
@@ -183,6 +179,7 @@ class TagLocalization:
         # Robot position is:
         #   p_tag_world = p_robot_world + R(robot_yaw) * p_tag_robot
         robot_yaw = wrap_to_pi(tag_yaw_world - yaw_cam_tag)
+        # robot_yaw = wrap_to_pi(tag_yaw_world - yaw_cam_tag + math.pi)
 
         c = math.cos(robot_yaw)
         s = math.sin(robot_yaw)

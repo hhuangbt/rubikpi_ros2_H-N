@@ -391,6 +391,9 @@ class TrajectoriesHW2:
             omega_cmd = self.k_alpha * alpha + self.k_beta * beta
             omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
 
+            # omega_cmd = self.k_alpha * alpha
+            # omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
+
             v_cmd, omega_cmd = self.smooth_command(v_cmd, omega_cmd)
 
             v_actual, omega_actual, left_cmd, right_cmd = self.publish_velocity(

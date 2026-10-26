@@ -45,7 +45,7 @@ class Pose:
         self.yaw_rate = math.radians(raw_deg - self.gyro_bias)
         self.yaw = utils.wrap_to_pi(self.yaw + self.yaw_rate * dt)
 
-    def visual_update(self, x_vis, y_vis, yaw_vis, alpha_pos=0.4, alpha_yaw=0.25):
+    def visual_update(self, x_vis, y_vis, yaw_vis, alpha_pos=0.9, alpha_yaw=0.25):
         """
         Fuse visual pose estimate into current dead-reckoning pose.
 

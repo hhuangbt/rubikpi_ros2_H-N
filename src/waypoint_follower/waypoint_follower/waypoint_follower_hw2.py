@@ -62,6 +62,7 @@ class HW2WaypointFollower(Node):
         #     3: (0.0,  2.6, math.pi),
         # }
 
+        # based off camera at 0/0
         self.tag_map = {
                     0: (1.5, 0.0, math.pi),
                     1: (1, 2.5, 0.5*math.pi),
@@ -181,7 +182,7 @@ class HW2WaypointFollower(Node):
             x_vis,
             y_vis,
             yaw_vis,
-            alpha_pos=0.35,
+            alpha_pos=1,
             alpha_yaw=0.20,
         )
 
