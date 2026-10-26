@@ -277,7 +277,10 @@ class TrajectoriesHW2:
                 f'moving={moving}, '
                 f'cmd={turn_cmd:.3f}, '
                 f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
-                f'tags={getattr(node, "tags_seen", 0)}'
+                f'tags={getattr(node, "tags_seen", 0)}, '
+                f'loop_dt={dt*1000:.0f}ms, '
+                f'imu_age={(now - node.pose.last_wall)*1000:.0f}ms, '
+                f'dropped={node.pose.dropped}'
             )
 
             # Same stopping condition as HW1.

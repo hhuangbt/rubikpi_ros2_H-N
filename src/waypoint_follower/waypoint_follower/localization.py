@@ -1,5 +1,6 @@
 import math
 from waypoint_follower import utils
+import rclpy
 
 class Pose:
     def __init__(self):
@@ -13,6 +14,8 @@ class Pose:
 
         self.last_raw = None
         self.stale_count = 0
+        self.dropped = 0
+        self.last_wall = rclpy.time.time() # type: ignore
 
     def imu_update(self, raw_deg, timestamp):
         if self.last_imu_t is None:
@@ -20,9 +23,11 @@ class Pose:
             self.have_imu = True
             return
 
+        self.last_wall = rclpy.time.time() # type: ignore
         dt = timestamp - self.last_imu_t
         self.last_imu_t = timestamp
         if not (0.0 < dt < 0.2):
+            self.dropped += 1
             return
 
         # prevent repeat/duplicate values

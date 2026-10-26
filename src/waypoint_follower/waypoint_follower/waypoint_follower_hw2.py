@@ -37,6 +37,7 @@ class HW2WaypointFollower(Node):
         else:
             self.waypoints = waypoints
 
+        self.calib_samples = None # automatic gyro calibration, since value seems to vary
         self.kinematics = kinematics.Kinematics()
         self.pose = localization.Pose()
         self.traj = TrajectoriesHW2(self)
@@ -137,6 +138,8 @@ class HW2WaypointFollower(Node):
 
     def imu_callback(self, msg):
         raw = msg.angular_velocity.z
+        if self.calib_samples is not None:
+            self.calib_samples.append(raw)
         t = msg.header.stamp.sec + (msg.header.stamp.nanosec * 1e-9)
         return self.pose.imu_update(raw, t)
 
@@ -263,11 +266,27 @@ class HW2WaypointFollower(Node):
 
         self.get_logger().info('IMU data received.')
 
+    def calibrate_gyro(self, duration=2.0):
+        self.get_logger().info('Calibrating gyro bias, keep the robot still...')
+        self.calib_samples = []
+
+        end = time.time() + duration
+        while rclpy.ok() and time.time() < end:
+            rclpy.spin_once(self, timeout_sec=0.05)
+            self.publish_motor(0.0, 0.0)
+        samples, self.calib_samples = self.calib_samples, None
+
+        if samples:
+            self.pose.gyro_bias = sum(samples) / len(samples)
+            self.get_logger().info(f'Gyro bias = {self.pose.gyro_bias:.3f} deg/s')
+        self.pose.yaw = self.waypoints[0][2]   # drop any drift
+
     def run_waypoints(self, trajectory: Trajectory | None = None):
         if trajectory is None:
             trajectory = self.traj.drive_to_pose_final_turn
 
         self.wait_for_imu()
+        self.calibrate_gyro()
         self.stop_robot(0.5)
 
         self.get_logger().info('Starting HW2 waypoint traversal.')

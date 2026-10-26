@@ -89,6 +89,10 @@ class TagLocalization:
             except Exception:
                 continue
 
+            age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(tf_msg.header.stamp)).nanoseconds * 1e-9  # type: ignore
+            if age > self.max_tag_age:
+                continue
+
             est = self._pose_from_single_tag(tf_msg, tag_world_pose)
             if est is not None:
                 estimates.append(est)
@@ -160,7 +164,8 @@ class TagLocalization:
         tz = tf_msg.transform.translation.z
 
         q = tf_msg.transform.rotation
-        yaw_cam_tag = self._yaw_from_quaternion(q)
+        # yaw_cam_tag = self._yaw_from_quaternion(q)
+        yaw_cam_tag = self._tag_heading_in_camera(q)
 
         tag_x_world, tag_y_world, tag_yaw_world = tag_world_pose
 
@@ -197,6 +202,13 @@ class TagLocalization:
         siny_cosp = 2.0 * (q.w * q.z + q.x * q.y)
         cosy_cosp = 1.0 - 2.0 * (q.y * q.y + q.z * q.z)
         return math.atan2(siny_cosp, cosy_cosp)
+
+    def _tag_heading_in_camera(self, q):
+        # Tag's z axis (its normal, pointing into the tag) in the camera frame,
+        # projected onto the horizontal plane (camera x-z).
+        nx = 2.0 * (q.x * q.z + q.y * q.w)
+        nz = 1.0 - 2.0 * (q.x * q.x + q.y * q.y)
+        return math.atan2(-nx, nz)   # counter-clockwise angle from camera-forward
 
     def _average_angles(self, angles):
         sx = sum(math.cos(a) for a in angles)
