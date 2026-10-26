@@ -47,9 +47,9 @@ class TrajectoriesHW2:
         # ----------------------------
         # Drive-to-pose tuning
         # ----------------------------
-        self.rho_tolerance = 0.06
+        self.rho_tolerance = 0.01
         self.yaw_final_tolerance = 0.15
-        self.pose_timeout = 18.0
+        self.pose_timeout = 10.0
 
         self.k_rho = 0.65
         self.k_alpha = 1.4
@@ -429,10 +429,10 @@ class TrajectoriesHW2:
             bearing = math.atan2(dy, dx)
             heading_error = wrap_to_pi(bearing - node.pose.yaw)
 
-            # if abs(heading_error) > self.prealign_tolerance:
-            #     self.turn_to_heading(bearing)
+            if abs(heading_error) > self.prealign_tolerance:
+                self.turn_to_heading(bearing)
 
-            # self.drive_to_pose(goal_x, goal_y, goal_theta)
+            self.drive_to_pose(goal_x, goal_y, goal_theta)
 
         self.turn_to_heading(goal_theta)
 

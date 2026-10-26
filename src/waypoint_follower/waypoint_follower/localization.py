@@ -45,13 +45,12 @@ class Pose:
         self.yaw_rate = math.radians(raw_deg - self.gyro_bias)
         self.yaw = utils.wrap_to_pi(self.yaw + self.yaw_rate * dt)
 
-    #Added for Homework 2
     def visual_update(self, x_vis, y_vis, yaw_vis, alpha_pos=0.4, alpha_yaw=0.25):
         """
         Fuse visual pose estimate into current dead-reckoning pose.
 
         alpha close to 1.0 trusts vision more.
-        alpha close to 0.0 trusts odometry/IMU more.
+        alpha close to 0.0 trusts dead reckoning/IMU more.
         """
         self.x = (1.0 - alpha_pos) * self.x + alpha_pos * x_vis
         self.y = (1.0 - alpha_pos) * self.y + alpha_pos * y_vis

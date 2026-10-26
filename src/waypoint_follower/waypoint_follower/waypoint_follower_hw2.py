@@ -63,9 +63,9 @@ class HW2WaypointFollower(Node):
         # }
 
         self.tag_map = {
-                    0: (1.5, 0.0, 0),
+                    0: (1.5, 0.0, math.pi),
                     1: (1, 2.5, 0.5*math.pi),
-                    2: (-0.5, 2, math.pi),
+                    2: (-0.5, 2, 0),
                     3: (0, 0.44, -0.5*math.pi)
                 }
 
@@ -356,7 +356,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     # try:
-    waypoints = read_waypoints_from_file("turn_test.txt")
+    waypoints = read_waypoints_from_file("hw2_waypoints.txt")
     # except Exception:
     #     waypoints = [
     #         (0.0, 0.0, 0.0),

@@ -86,7 +86,11 @@ class TagLocalization:
                     tag_frame,
                     rclpy.time.Time() # type: ignore
                 )
-            except Exception:
+            except Exception as exc:
+                self.node.get_logger().warning(
+                    f"Tag TF lookup failed: "
+                    f"{self.camera_frame} <- {tag_frame}: {exc}"
+                )
                 continue
 
             age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(tf_msg.header.stamp)).nanoseconds * 1e-9  # type: ignore
