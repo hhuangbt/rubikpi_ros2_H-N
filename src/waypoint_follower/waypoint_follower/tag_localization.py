@@ -89,7 +89,7 @@ class TagLocalization:
             except Exception:
                 continue
 
-            age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(tf_msg.header.stamp)).nanoseconds * 1e-9  # type: ignore
+            age = (self.node.get_clock().now() - rcply.time.Time.from_msg(tf_msg.header.stamp)).nanoseconds * 1e-9  # type: ignore
             if age > self.max_tag_age:
                 continue
 
