@@ -28,7 +28,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'follower = waypoint_follower.waypoint_follower_true:main',
+            'follower = waypoint_follower.waypoint_follower_hw2:main',
         ],
     },
 )

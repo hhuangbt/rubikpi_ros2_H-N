@@ -430,11 +430,11 @@ class TrajectoriesHW2:
             heading_error = wrap_to_pi(bearing - node.pose.yaw)
 
             # if abs(heading_error) > self.prealign_tolerance:
-                # self.turn_to_heading(bearing)
+            #     self.turn_to_heading(bearing)
 
-            self.drive_to_pose(goal_x, goal_y, goal_theta)
+            # self.drive_to_pose(goal_x, goal_y, goal_theta)
 
-        # self.turn_to_heading(goal_theta)
+        self.turn_to_heading(goal_theta)
 
     def turn_straight_final_turn(self, goal_x, goal_y, goal_theta):
         """
