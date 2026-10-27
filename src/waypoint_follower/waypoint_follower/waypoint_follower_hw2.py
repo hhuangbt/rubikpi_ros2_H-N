@@ -88,6 +88,7 @@ class HW2WaypointFollower(Node):
         self.max_visual_yaw_jump = 1.2
 
         self.last_visual_pose = None
+        self.pending_vision = None
         self.tags_seen = 0
 
         # ----------------------------
@@ -144,14 +145,7 @@ class HW2WaypointFollower(Node):
         return self.pose.imu_update(raw, t)
 
     def update_visual_localization(self):
-        """
-        Called frequently from trajectory loops.
-        If a tag is visible, fuse visual pose into self.pose.
-        If no tag is visible, do nothing and rely on dead reckoning.
-        """
-
         result = self.tag_localizer.estimate_robot_pose()
-
         if result is None:
             self.tags_seen = 0
             self.log_pose(None)
@@ -159,44 +153,46 @@ class HW2WaypointFollower(Node):
 
         x_vis, y_vis, yaw_vis, tags_used = result
         self.tags_seen = tags_used
-
         if not self.tag_localizer.fresh:
             return False
 
-        # Reject huge outliers.
-        dx = x_vis - self.pose.x
-        dy = y_vis - self.pose.y
-        pos_jump = math.hypot(dx, dy)
+        ids = self.tag_localizer.last_ids
+        rng = self.tag_localizer.last_range
+        pos_jump = math.hypot(x_vis - self.pose.x, y_vis - self.pose.y)
         yaw_jump = abs(utils.wrap_to_pi(yaw_vis - self.pose.yaw))
 
+        # check if robot pose estimate is valid or extreme
         if pos_jump > self.max_visual_position_jump or yaw_jump > self.max_visual_yaw_jump:
-            self.get_logger().warn(
-                f'Rejecting visual outlier: tags={self.tag_localizer.last_ids}, '
-                f'pos_jump={pos_jump:.2f}, yaw_jump={yaw_jump:.2f}, '
-                f'vis=({x_vis:.2f},{y_vis:.2f},{yaw_vis:.2f}), '
-                f'pose=({self.pose.x:.2f},{self.pose.y:.2f},{self.pose.yaw:.2f})'
-            )
-            self.log_pose((x_vis, y_vis, yaw_vis, tags_used))
-            return False
+            prev = self.pending_vision
+            self.pending_vision = (x_vis, y_vis, yaw_vis)
 
-        # Fuse vision into pose.
-        self.pose.visual_update(
-            x_vis,
-            y_vis,
-            yaw_vis,
-            alpha_pos=0.3,
-            alpha_yaw=0.20,
-        )
+            agrees = (prev is not None
+                    and math.hypot(x_vis - prev[0], y_vis - prev[1]) < 0.12
+                    and abs(utils.wrap_to_pi(yaw_vis - prev[2])) < 0.15)
+            if not agrees:
+                self.get_logger().warn(
+                    f'Rejecting visual outlier: tags={ids}, rng={rng:.2f}, '
+                    f'pos_jump={pos_jump:.2f}, yaw_jump={yaw_jump:.2f}, '
+                    f'vis=({x_vis:.2f},{y_vis:.2f},{yaw_vis:.2f}), '
+                    f'pose=({self.pose.x:.2f},{self.pose.y:.2f},{self.pose.yaw:.2f})')
+                self.log_pose((x_vis, y_vis, yaw_vis, tags_used))
+                return False
+            self.get_logger().warn('Two consecutive vision fixes agree but differ from pose; trusting vision.')
+        self.pending_vision = None
 
+        # is tag close enough to be valid, if so trust it more
+        close = rng is not None and rng < 1.5
+        self.pose.visual_update(x_vis, 
+                                y_vis, 
+                                yaw_vis,
+                                alpha_pos=0.7 if close else 0.45,
+                                alpha_yaw=0.35 if close else 0.20)
         self.last_visual_pose = (x_vis, y_vis, yaw_vis)
+
         self.log_pose((x_vis, y_vis, yaw_vis, tags_used))
-
         self.get_logger().info(
-            f'VISION tags={self.tag_localizer.last_ids}, tags={tags_used}, '
-            f'vis=({x_vis:.2f}, {y_vis:.2f}, {yaw_vis:.2f}), '
-            f'fused=({self.pose.x:.2f}, {self.pose.y:.2f}, {self.pose.yaw:.2f})'
-        )
-
+            f'VISION ids={ids}, rng={rng:.2f}, vis=({x_vis:.2f}, {y_vis:.2f}, {yaw_vis:.2f}), '
+            f'fused=({self.pose.x:.2f}, {self.pose.y:.2f}, {self.pose.yaw:.2f})')
         return True
 
     def log_pose(self, visual_result):

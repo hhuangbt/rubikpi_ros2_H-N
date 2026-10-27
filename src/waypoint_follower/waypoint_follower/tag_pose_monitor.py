@@ -26,10 +26,10 @@ from waypoint_follower.tag_localization import TagLocalization
 
 # Keep identical to tag_map in waypoint_follower_hw2.py
 TAG_MAP = {
-    0: (1.5, 0.0, math.pi),
-    1: (1.0, 2.5, -0.5 * math.pi),
-    2: (-0.5, 2.0, 0.0),
-    3: (0.0, -0.44, -0.5 * math.pi),
+    0: (1.6,  0.0,  math.pi),
+    1: (1.0,  2.6, -0.5 * math.pi),
+    2: (-0.6, 2.0,  0.0),
+    3: (0.0, -0.5,  0.5 * math.pi),
 }
 
 
@@ -42,23 +42,24 @@ class TagPoseMonitor(Node):
         self.declare_parameter('rate_hz', 20.0)
 
         only_tag = self.get_parameter('only_tag').value
-        tag_map = TAG_MAP if only_tag < 0 else {only_tag: TAG_MAP[only_tag]}
-
+        tag_map = TAG_MAP if only_tag < 0 else {only_tag: TAG_MAP[only_tag]} # type: ignore
         self.loc = TagLocalization(
             node=self,
             tag_map=tag_map,
             camera_frame='camera_frame',
             tag_frame_prefix='tag_',
-            filter_alpha=self.get_parameter('filter_alpha').value,
+            filter_alpha=self.get_parameter('filter_alpha').value, # type: ignore
+
+            camera_x_in_base=0.09,
         )
         # Replace the class's default 'pose_topic' publisher with a clearer name.
         self.loc.pose_pub = self.create_publisher(PoseStamped, 'robot_pose_world', 10)
         self.tf_br = TransformBroadcaster(self)
 
-        self.create_timer(1.0 / self.get_parameter('rate_hz').value, self.tick)
+        self.create_timer(1.0 / self.get_parameter('rate_hz').value, self.tick) # type: ignore
         self.create_timer(0.25, self.report)
         self.latest = None
-        self.get_logger().info(f'Monitoring tags {sorted(tag_map)}; publishing /robot_pose_world')
+        self.get_logger().info(f'Monitoring tags {sorted(tag_map)}; publishing /robot_pose_world') # type: ignore
 
         self.last_good = None
         self.last_good_time = 0.0

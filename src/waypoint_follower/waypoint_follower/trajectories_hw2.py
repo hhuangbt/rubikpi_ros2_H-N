@@ -47,7 +47,7 @@ class TrajectoriesHW2:
         # ----------------------------
         # Drive-to-pose tuning
         # ----------------------------
-        self.rho_tolerance = 0.05
+        self.rho_tolerance = 0.01
         self.yaw_final_tolerance = 0.15
         self.pose_timeout = 10.0
 
@@ -74,22 +74,9 @@ class TrajectoriesHW2:
         self.vision_applied = False
 
     def update_feedback(self):
-        """
-        Spin ROS callbacks and update visual localization if available.
-
-        This should be called in every control loop.
-        """
-        node = self.node
-        rclpy.spin_once(node, timeout_sec=0.01)
-        
-        if node.update_visual_localization():
-            self.vision_applied = True
-
-        if hasattr(node, "update_visual_localization"):
-            now = time.time()
-            if now - self.last_visual_update_time >= self.visual_update_period:
-                node.update_visual_localization()
-                self.last_visual_update_time = now
+       rclpy.spin_once(self.node, timeout_sec=0.01)
+       if self.node.update_visual_localization():
+           self.vision_applied = True
 
     def reset_smoothing(self):
         self.last_v_cmd = 0.0
