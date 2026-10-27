@@ -66,7 +66,7 @@ class HW2WaypointFollower(Node):
         self.tag_map = {
             0: (1.6,  0.0,  math.pi),
             1: (1.0,  2.6, -0.5 * math.pi),
-            2: (-0.6, 2.0,  0.0),
+            2: (0.0, 2.0,  0.0),
             3: (0.0, -0.5,  0.5 * math.pi),
         }
 
@@ -75,7 +75,7 @@ class HW2WaypointFollower(Node):
             tag_map=self.tag_map,
             camera_frame="camera_frame",
             tag_frame_prefix="tag_",
-            filter_alpha=0.35,
+            filter_alpha=0.9,
 
             # camera in relation to robot center
             camera_x_in_base=0.09,

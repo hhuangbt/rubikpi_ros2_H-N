@@ -28,7 +28,7 @@ from waypoint_follower.tag_localization import TagLocalization
 TAG_MAP = {
     0: (1.6,  0.0,  math.pi),
     1: (1.0,  2.6, -0.5 * math.pi),
-    2: (-0.6, 2.0,  0.0),
+    2: (0.0, 2.0,  0.0),
     3: (0.0, -0.5,  0.5 * math.pi),
 }
 
@@ -38,7 +38,7 @@ class TagPoseMonitor(Node):
         super().__init__('tag_pose_monitor')
 
         self.declare_parameter('only_tag', -1)          # -1 = use every tag in TAG_MAP
-        self.declare_parameter('filter_alpha', 0.35)    # 1.0 = no smoothing
+        self.declare_parameter('filter_alpha', 0.9)    # 1.0 = no smoothing
         self.declare_parameter('rate_hz', 20.0)
 
         only_tag = self.get_parameter('only_tag').value
