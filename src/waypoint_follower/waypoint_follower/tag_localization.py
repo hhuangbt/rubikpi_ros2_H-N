@@ -62,43 +62,55 @@ class TagLocalization:
         self.last_visual_time = None
         self.filtered_pose = None  # (x, y, yaw)
 
-
-        self.world_frame = "world_frame"
+        self.frame = "world_frame"
         self.pose_pub = node.create_publisher(PoseStamped, "pose_topic", 10)
+
+        self.tag_distance_limit = 2 # how close the tag should be before we trust its measurements
+        self.fresh = False
+        self.last_ids = []
+        self._last_stamps = {}
 
     def estimate_robot_pose(self):
         """
         Return visual robot pose estimate:
           (x, y, yaw, number_of_tags_used)
-
-        If no valid tag is detected, return None.
         """
 
         estimates = []
+        self.last_ids = []
+        stamps = {}
 
         for tag_id, tag_world_pose in self.tag_map.items():
             tag_frame = f"{self.tag_frame_prefix}{tag_id}"
-
             try:
-                # We want T_camera_tag.
                 tf_msg = self.tf_buffer.lookup_transform(
-                    self.camera_frame,
-                    tag_frame,
-                    rclpy.time.Time() # type: ignore
+                    self.camera_frame, tag_frame, rclpy.time.Time()  # type: ignore
                 )
             except Exception:
                 continue
 
-            age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(tf_msg.header.stamp)).nanoseconds * 1e-9  # type: ignore
+            stamp = tf_msg.header.stamp
+            age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(stamp)).nanoseconds * 1e-9  # type: ignore
             if age > self.max_tag_age:
                 continue
 
             est = self._pose_from_single_tag(tf_msg, tag_world_pose)
-            if est is not None:
-                estimates.append(est)
+            if est is None:
+                continue
+            estimates.append(est)
+            self.last_ids.append(tag_id)
+            stamps[tag_id] = (stamp.sec, stamp.nanosec)
 
         if not estimates:
+            self.fresh = False
             return None
+
+        # True only if at least one tag has a new detection since the last call.
+        self.fresh = stamps != self._last_stamps
+        self._last_stamps = stamps
+        if not self.fresh and self.filtered_pose is not None:
+            fx, fy, fyaw = self.filtered_pose
+            return fx, fy, fyaw, len(estimates)
 
         x = sum(p[0] for p in estimates) / len(estimates)
         y = sum(p[1] for p in estimates) / len(estimates)
@@ -111,16 +123,13 @@ class TagLocalization:
         else:
             old_x, old_y, old_yaw = self.filtered_pose
             a = self.filter_alpha
-            #Filters to avoid oscillation
-            filt_x = (1.0 - a) * old_x + a * x
-            filt_y = (1.0 - a) * old_y + a * y
-            yaw_error = wrap_to_pi(yaw - old_yaw)
-            filt_yaw = wrap_to_pi(old_yaw + a * yaw_error)
-
-            self.filtered_pose = (filt_x, filt_y, filt_yaw)
+            self.filtered_pose = (
+                (1.0 - a) * old_x + a * x,
+                (1.0 - a) * old_y + a * y,
+                wrap_to_pi(old_yaw + a * wrap_to_pi(yaw - old_yaw)),
+            )
 
         self.last_visual_time = time.time()
-
         fx, fy, fyaw = self.filtered_pose
         self._publish_pose(fx, fy, fyaw)
         return fx, fy, fyaw, len(estimates)
@@ -130,7 +139,7 @@ class TagLocalization:
         # timestamp
         msg.header.stamp = self.node.get_clock().now().to_msg()
         # frame
-        msg.header.frame_id = self.world_frame
+        msg.header.frame_id = self.frame
 
         # pose
         msg.pose.position.x = x
@@ -162,6 +171,9 @@ class TagLocalization:
         tx = tf_msg.transform.translation.x
         ty = tf_msg.transform.translation.y
         tz = tf_msg.transform.translation.z
+
+        if tz > self.tag_distance_limit: 
+            return None
 
         q = tf_msg.transform.rotation
         # yaw_cam_tag = self._yaw_from_quaternion(q)

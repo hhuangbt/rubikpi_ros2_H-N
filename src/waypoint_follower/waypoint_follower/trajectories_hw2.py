@@ -47,7 +47,7 @@ class TrajectoriesHW2:
         # ----------------------------
         # Drive-to-pose tuning
         # ----------------------------
-        self.rho_tolerance = 0.01
+        self.rho_tolerance = 0.05
         self.yaw_final_tolerance = 0.15
         self.pose_timeout = 10.0
 
@@ -71,6 +71,7 @@ class TrajectoriesHW2:
         # If visual pose is not available, the robot still uses dead reckoning.
         self.visual_update_period = 0.02
         self.last_visual_update_time = 0.0
+        self.vision_applied = False
 
     def update_feedback(self):
         """
@@ -80,6 +81,9 @@ class TrajectoriesHW2:
         """
         node = self.node
         rclpy.spin_once(node, timeout_sec=0.01)
+        
+        if node.update_visual_localization():
+            self.vision_applied = True
 
         if hasattr(node, "update_visual_localization"):
             now = time.time()
@@ -354,6 +358,9 @@ class TrajectoriesHW2:
                 break
 
             # If rho gets much worse, stop to avoid orbiting forever.
+            if self.vision_applied:
+                best_rho = rho
+                self.vision_applied = False
             if rho > best_rho + 0.35:
                 node.get_logger().warn(
                     f'[HW2] Giving up because rho increased: '
@@ -388,11 +395,11 @@ class TrajectoriesHW2:
             if abs(alpha) > 0.9:
                 v_cmd = min(v_cmd, 0.12)
 
-            omega_cmd = self.k_alpha * alpha + self.k_beta * beta
-            omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
-
-            # omega_cmd = self.k_alpha * alpha
+            # omega_cmd = self.k_alpha * alpha + self.k_beta * beta
             # omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
+
+            omega_cmd = self.k_alpha * alpha
+            omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
 
             v_cmd, omega_cmd = self.smooth_command(v_cmd, omega_cmd)
 

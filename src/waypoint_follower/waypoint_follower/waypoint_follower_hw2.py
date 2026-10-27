@@ -65,9 +65,9 @@ class HW2WaypointFollower(Node):
         # based off camera at 0/0
         self.tag_map = {
                     0: (1.5, 0.0, math.pi),
-                    1: (1, 2.5, 0.5*math.pi),
+                    1: (1, 2.5, -0.5*math.pi),
                     2: (-0.5, 2, 0),
-                    3: (0, 0.44, -0.5*math.pi)
+                    3: (0, -0.44, -0.5*math.pi)
                 }
 
         self.tag_localizer = TagLocalization(
@@ -161,6 +161,9 @@ class HW2WaypointFollower(Node):
         x_vis, y_vis, yaw_vis, tags_used = result
         self.tags_seen = tags_used
 
+        if not self.tag_localizer.fresh:
+            return False
+
         # Reject huge outliers.
         dx = x_vis - self.pose.x
         dy = y_vis - self.pose.y
@@ -169,7 +172,7 @@ class HW2WaypointFollower(Node):
 
         if pos_jump > self.max_visual_position_jump or yaw_jump > self.max_visual_yaw_jump:
             self.get_logger().warn(
-                f'Rejecting visual outlier: '
+                f'Rejecting visual outlier: tags={self.tag_localizer.last_ids}, '
                 f'pos_jump={pos_jump:.2f}, yaw_jump={yaw_jump:.2f}, '
                 f'vis=({x_vis:.2f},{y_vis:.2f},{yaw_vis:.2f}), '
                 f'pose=({self.pose.x:.2f},{self.pose.y:.2f},{self.pose.yaw:.2f})'
@@ -182,7 +185,7 @@ class HW2WaypointFollower(Node):
             x_vis,
             y_vis,
             yaw_vis,
-            alpha_pos=1,
+            alpha_pos=0.3,
             alpha_yaw=0.20,
         )
 
@@ -190,7 +193,7 @@ class HW2WaypointFollower(Node):
         self.log_pose((x_vis, y_vis, yaw_vis, tags_used))
 
         self.get_logger().info(
-            f'VISION tags={tags_used}, '
+            f'VISION tags={self.tag_localizer.last_ids}, tags={tags_used}, '
             f'vis=({x_vis:.2f}, {y_vis:.2f}, {yaw_vis:.2f}), '
             f'fused=({self.pose.x:.2f}, {self.pose.y:.2f}, {self.pose.yaw:.2f})'
         )
