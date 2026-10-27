@@ -64,11 +64,11 @@ class HW2WaypointFollower(Node):
 
         # based off camera at 0/0
         self.tag_map = {
-                    0: (1.5, 0.0, math.pi),
-                    1: (1, 2.5, -0.5*math.pi),
-                    2: (-0.5, 2, 0),
-                    3: (0, -0.44, -0.5*math.pi)
-                }
+            0: (1.6,  0.0,  math.pi),
+            1: (1.0,  2.6, -0.5 * math.pi),
+            2: (-0.6, 2.0,  0.0),
+            3: (0.0, -0.5,  0.5 * math.pi),
+        }
 
         self.tag_localizer = TagLocalization(
             node=self,
@@ -77,9 +77,8 @@ class HW2WaypointFollower(Node):
             tag_frame_prefix="tag_",
             filter_alpha=0.35,
 
-            # If your camera is 8 cm in front of robot center:
-            # camera_x_in_base=0.08
-            camera_x_in_base=0.0,
+            # camera in relation to robot center
+            camera_x_in_base=0.09,
             camera_y_in_base=0.0,
             camera_yaw_in_base=0.0,
         )
