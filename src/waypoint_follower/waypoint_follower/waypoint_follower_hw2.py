@@ -55,21 +55,21 @@ class HW2WaypointFollower(Node):
         # ----------------------------
         stamp = time.strftime("%Y%m%d_%H%M%S")
         self.log_path = os.path.join(os.getcwd(), f"hw2_trajectory_{stamp}.csv")
-        # self.log_file = open(self.log_path, "w", newline="")
-        # self.csv_writer = csv.writer(self.log_file)
-        # self.csv_writer.writerow([
-        #     "time",
-        #     "x",
-        #     "y",
-        #     "yaw",
-        #     "x_vis",
-        #     "y_vis",
-        #     "yaw_vis",
-        #     "tags_used",
-        #     "target_x",
-        #     "target_y",
-        #     "target_yaw",
-        # ])
+        self.log_file = open(self.log_path, "w", newline="")
+        self.csv_writer = csv.writer(self.log_file)
+        self.csv_writer.writerow([
+            "time",
+            "x",
+            "y",
+            "yaw",
+            "x_vis",
+            "y_vis",
+            "yaw_vis",
+            "tags_used",
+            "target_x",
+            "target_y",
+            "target_yaw",
+        ])
         self.start_time = time.time()
         self.current_target = (0.0, 0.0, 0.0)
         self.last_log_time = 0.0
@@ -118,20 +118,20 @@ class HW2WaypointFollower(Node):
 
         tx, ty, tyaw = self.current_target
 
-        # self.csv_writer.writerow([
-        #     f"{t:.3f}",
-        #     f"{self.pose.x:.4f}",
-        #     f"{self.pose.y:.4f}",
-        #     f"{self.pose.yaw:.4f}",
-        #     x_vis if x_vis == "" else f"{x_vis:.4f}",
-        #     y_vis if y_vis == "" else f"{y_vis:.4f}",
-        #     yaw_vis if yaw_vis == "" else f"{yaw_vis:.4f}",
-        #     tags_used,
-        #     f"{tx:.4f}",
-        #     f"{ty:.4f}",
-        #     f"{tyaw:.4f}",
-        # ])
-        # self.log_file.flush()
+        self.csv_writer.writerow([
+            f"{t:.3f}",
+            f"{self.pose.x:.4f}",
+            f"{self.pose.y:.4f}",
+            f"{self.pose.yaw:.4f}",
+            x_vis if x_vis == "" else f"{x_vis:.4f}",
+            y_vis if y_vis == "" else f"{y_vis:.4f}",
+            yaw_vis if yaw_vis == "" else f"{yaw_vis:.4f}",
+            tags_used,
+            f"{tx:.4f}",
+            f"{ty:.4f}",
+            f"{tyaw:.4f}",
+        ])
+        self.log_file.flush()
 
     def wait_for_imu(self):
         self.get_logger().info('Waiting for IMU data...')
@@ -206,10 +206,10 @@ class HW2WaypointFollower(Node):
         self.get_logger().info('All HW2 waypoints completed.')
 
     def destroy_node(self):
-        # try:
-            # self.log_file.close()
-        # except Exception:
-        #     pass
+        try:
+            self.log_file.close()
+        except Exception:
+            pass
         super().destroy_node()
 
 

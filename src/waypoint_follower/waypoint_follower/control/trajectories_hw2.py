@@ -307,11 +307,11 @@ class TrajectoriesHW2:
             if abs(alpha) > 0.9:
                 v_cmd = min(v_cmd, 0.12)
 
-            # omega_cmd = self.k_alpha * alpha + self.k_beta * beta
-            # omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
-
-            omega_cmd = cfg.K_ALPHA * alpha
+            omega_cmd = cfg.K_ALPHA * alpha + cfg.K_BETA * beta
             omega_cmd = clip(omega_cmd, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
+
+            # omega_cmd = cfg.K_ALPHA * alpha
+            # omega_cmd = clip(omega_cmd, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
 
             v_cmd, omega_cmd = node.drive.smooth_command(v_cmd, omega_cmd)
 
@@ -373,10 +373,14 @@ class TrajectoriesHW2:
         dy = goal_y - node.pose.y
         distance = math.hypot(dx, dy)
         heading = math.atan2(dy, dx)
-
-        if distance > cfg.RHO_TOLERANCE:
+        
+        for _ in range(cfg.MAX_CONTROL_LOOPS):
             self.turn_to_heading(heading)
+
             self.drive_straight_with_heading_hold(distance, heading)
+
+            if distance <= cfg.RHO_TOLERANCE:
+                break
 
         self.turn_to_heading(goal_theta)
 

@@ -6,8 +6,9 @@ import math
 TAG_MAP = {
     0: (1.6,  0.0,  math.pi),
     1: (1.0,  2.6, -0.5 * math.pi),
-    2: (0.0, -0.5,  0.5 * math.pi),
+    2: (0.0, -0.45,  0.5 * math.pi),
     3: (0.0,  2.0,  0.0),
+    4: (-0.39, 0.03, 0.25 * math.pi),
 }
 
 # ---------------------------------------------------------------
@@ -29,7 +30,7 @@ MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
 
 MAX_TAG_BEARING = math.radians(10)     # ignore tags further than this off the camera axis
 MAX_TURN_RATE_FOR_TAG = 0.3            # rad/s, ignore tag fixes while turning faster
-SPEED_GAIN = ((0.12, 0.60), (0.20, 0.87), (0.28, 0.96), (0.35, 0.97))   # commanded v -> true/believed distance
+SPEED_GAIN = ((0.12, 1.0), (0.35, 1.0))  # commanded v -> true/believed distance
 
 # ---------------------------------------------------------------
 # Vision fusion into the pose (Pose.fuse_vision)
@@ -71,10 +72,11 @@ TURN_TIMEOUT = 8.0      # s
 # ---------------------------------------------------------------
 RHO_TOLERANCE = 0.03        # m
 YAW_FINAL_TOLERANCE = 0.15  # rad
-POSE_TIMEOUT = 10.0         # s
+POSE_TIMEOUT = 12.0         # s
 
-K_RHO = 0.65
+K_RHO = 0.75
 K_ALPHA = 1.4
+K_BETA = -0.05
 
 V_MAX = 0.35
 V_MIN = 0.12
@@ -84,6 +86,8 @@ PREALIGN_TOLERANCE = 0.6    # rad, turn in place first if the target is further 
 # Command smoothing (max change per control step)
 MAX_V_STEP = 0.08
 MAX_OMEGA_STEP = 0.08
+
+MAX_CONTROL_LOOPS = 3
 
 # ---------------------------------------------------------------
 # Estimators
