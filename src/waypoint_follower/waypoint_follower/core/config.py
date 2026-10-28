@@ -1,0 +1,80 @@
+import math
+
+# ---------------------------------------------------------------
+# AprilTag world map: tag_id -> (x_world, y_world, yaw_world)
+# ---------------------------------------------------------------
+TAG_MAP = {
+    0: (1.6,  0.0,  math.pi),
+    1: (1.0,  2.6, -0.5 * math.pi),
+    2: (0.0,  2.0,  0.0),
+    3: (0.0, -0.5,  0.5 * math.pi),
+}
+
+# ---------------------------------------------------------------
+# Camera mounting (relative to robot centre) and TF frame names
+# ---------------------------------------------------------------
+CAMERA_FRAME = "camera_frame"
+TAG_FRAME_PREFIX = "tag_"
+CAMERA_X_IN_BASE = 0.09         # m, camera is ahead of robot centre
+CAMERA_Y_IN_BASE = 0.0
+CAMERA_YAW_IN_BASE = 0.0
+
+# ---------------------------------------------------------------
+# Single-tag measurement validity (used by TagLocalization)
+# ---------------------------------------------------------------
+MAX_TAG_AGE = 0.5                       # s, ignore TF older than this
+TAG_FILTER_ALPHA = 0.9                  # how much to smooth
+TAG_DISTANCE_LIMIT = 2.0                # m, ignore tags farther than this
+MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
+
+# ---------------------------------------------------------------
+# Vision fusion into the pose (Pose.fuse_vision)
+# ---------------------------------------------------------------
+MAX_VISUAL_POSITION_JUMP = 0.5  # m 
+MAX_VISUAL_YAW_JUMP = 1.2       # rad
+AGREE_POS = 0.12                # m
+AGREE_YAW = 0.15                # rad
+
+CLOSE_RANGE = 1.5               # m, trust tag if within range
+ALPHA_POS_CLOSE = 0.7
+ALPHA_POS_FAR = 0.45
+ALPHA_YAW_CLOSE = 0.35
+ALPHA_YAW_FAR = 0.20
+
+# ---------------------------------------------------------------
+# Startup
+# ---------------------------------------------------------------
+GYRO_CAL_SECONDS = 2.0
+
+# ---------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------
+LOG_PERIOD = 0.5 # s between CSV points
+
+# ---------------------------------------------------------------
+# Controller: turning
+# ---------------------------------------------------------------
+PAUSE_TIME = 0.2
+STOPPED_RATE = 0.15     # rad/s
+YAW_TOLERANCE = 0.175   # rad
+SETTLE_TIME = 0.25
+COAST_TIME = 0.10
+TURN_TIMEOUT = 8.0
+
+# ---------------------------------------------------------------
+# Controller: drive-to-pose
+# ---------------------------------------------------------------
+RHO_TOLERANCE = 0.01        # m
+YAW_FINAL_TOLERANCE = 0.15  # rad
+POSE_TIMEOUT = 10.0         # s
+
+K_RHO = 0.65
+K_ALPHA = 1.4
+V_MAX = 0.35
+V_MIN = 0.12
+OMEGA_MAX = 0.55
+PREALIGN_TOLERANCE = 0.6    # rad, turn in place first if the target is further off
+
+# Command smoothing (max change per control step)
+MAX_V_STEP = 0.08
+MAX_OMEGA_STEP = 0.08

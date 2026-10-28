@@ -3,8 +3,9 @@ import time
 
 import rclpy
 
-from waypoint_follower.utils import wrap_to_pi, clip
-from waypoint_follower.pid import PID
+from waypoint_follower.core import config as cfg
+from waypoint_follower.core.utils import wrap_to_pi, clip
+from hw1.pid import PID
 
 
 class TrajectoriesHW2:
@@ -21,17 +22,9 @@ class TrajectoriesHW2:
     def __init__(self, node):
         self.node = node
 
-        self.pause_time = 0.2
-
         # ----------------------------
         # Turn tuning
         # ----------------------------
-        self.stopped_rate = 0.15
-        self.yaw_tolerance = 0.175
-        self.settle_time = 0.25
-        self.coast_time = 0.10
-        self.turn_timeout = 8.0
-
         # Turn PID gives smoother turns than bang-bang turning.
         self.turn_pid = PID(
             kp=1.2,
@@ -47,26 +40,7 @@ class TrajectoriesHW2:
         # ----------------------------
         # Drive-to-pose tuning
         # ----------------------------
-        self.rho_tolerance = 0.01
-        self.yaw_final_tolerance = 0.15
-        self.pose_timeout = 10.0
-
-        self.k_rho = 0.65
-        self.k_alpha = 1.4
         self.k_beta = -0.45
-
-        self.v_max = 0.35
-        self.v_min = 0.12
-        self.omega_max = 0.55
-
-        # If the target is too far to the side/back, pre-align first.
-        self.prealign_tolerance = 0.6
-
-        # Command smoothing.
-        self.last_v_cmd = 0.0
-        self.last_omega_cmd = 0.0
-        self.max_v_step = 0.08
-        self.max_omega_step = 0.08
 
         # If visual pose is not available, the robot still uses dead reckoning.
         self.visual_update_period = 0.02
@@ -74,44 +48,10 @@ class TrajectoriesHW2:
         self.vision_applied = False
 
     def update_feedback(self):
-       rclpy.spin_once(self.node, timeout_sec=0.01)
-       if self.node.update_visual_localization():
-           self.vision_applied = True
-
-    def reset_smoothing(self):
-        self.last_v_cmd = 0.0
-        self.last_omega_cmd = 0.0
-
-    def smooth_command(self, v, omega):
-        """
-        Limit per-loop change in v and omega to reduce jerky motion.
-        """
-        dv = clip(v - self.last_v_cmd, -self.max_v_step, self.max_v_step)
-        domega = clip(
-            omega - self.last_omega_cmd,
-            -self.max_omega_step,
-            self.max_omega_step,
-        )
-
-        self.last_v_cmd += dv
-        self.last_omega_cmd += domega
-
-        return self.last_v_cmd, self.last_omega_cmd
-
-    def publish_velocity(self, v, omega):
-        """
-        Convert desired v, omega to wheel commands and publish.
-        Also update dead reckoning using the clipped motor commands.
-        """
-        node = self.node
-        kin = node.kinematics
-
-        left_cmd, right_cmd = kin.to_wheels(v, omega)
-        left_cmd, right_cmd = node.publish_motor(left_cmd, right_cmd)
-
-        v_actual, omega_actual = kin.from_wheels(left_cmd, right_cmd)
-
-        return v_actual, omega_actual, left_cmd, right_cmd
+        rclpy.spin_once(self.node, timeout_sec=0.01)
+        if self.node.pose.update_from_tags(self.node.tag_localizer, self.node.get_logger()):
+            self.vision_applied = True
+        self.node.log_pose(self.node.pose.last_vis)
 
     # def turn_to_heading(self, target_heading):
     #     """
@@ -196,7 +136,7 @@ class TrajectoriesHW2:
         This version intentionally does NOT use PID angular velocity.
         It uses the same bang-bang motor command as HW1:
 
-            node.publish_motor(-turn_cmd, turn_cmd)
+            node.drive.publish_motor(-turn_cmd, turn_cmd)
 
         Feedback behavior:
           - update_feedback() spins ROS callbacks, so IMU updates node.pose.yaw.
@@ -233,21 +173,21 @@ class TrajectoriesHW2:
             current_yaw = node.pose.yaw
             current_rate = node.pose.yaw_rate
 
-            moving = abs(current_rate) > self.stopped_rate
+            moving = abs(current_rate) > cfg.STOPPED_RATE
 
             error = wrap_to_pi(target_heading - current_yaw)
 
             # Same prediction logic as HW1.
             # Estimate where the robot will coast to if command is cut now.
             if moving:
-                lead = current_rate * self.coast_time
+                lead = current_rate * cfg.COAST_TIME
             else:
                 lead = 0.0
 
             predicted_yaw = wrap_to_pi(current_yaw + lead)
             pred_error = wrap_to_pi(target_heading - predicted_yaw)
 
-            not_reached = abs(error) > self.yaw_tolerance
+            not_reached = abs(error) > cfg.YAW_TOLERANCE
             not_predicted_reached = error * pred_error > 0.0
 
             # This is the important HW1-style part:
@@ -257,7 +197,7 @@ class TrajectoriesHW2:
             else:
                 turn_cmd = 0.0
 
-            left_cmd, right_cmd = node.publish_motor(-turn_cmd, turn_cmd)
+            left_cmd, right_cmd = node.drive.publish_motor(-turn_cmd, turn_cmd)
 
             node.get_logger().info(
                 f'[HW2 TURN] target={target_heading:.3f}, '
@@ -275,17 +215,17 @@ class TrajectoriesHW2:
             )
 
             # Same stopping condition as HW1.
-            if not moving and abs(error) < self.yaw_tolerance:
+            if not moving and abs(error) < cfg.YAW_TOLERANCE:
                 if stable_start is None:
                     stable_start = now
-                elif now - stable_start >= self.settle_time:
+                elif now - stable_start >= cfg.SETTLE_TIME:
                     break
             else:
                 stable_start = None
 
-            if now - start_time > self.turn_timeout:
+            if now - start_time > cfg.TURN_TIMEOUT:
                 node.get_logger().warn(
-                    f'[HW2] Turn timeout after {self.turn_timeout:.1f} s, '
+                    f'[HW2] Turn timeout after {cfg.TURN_TIMEOUT:.1f} s, '
                     f'err={error:.3f}, '
                     f'rate={current_rate:.3f}, '
                     f'target={target_heading:.3f}, '
@@ -293,8 +233,8 @@ class TrajectoriesHW2:
                 )
                 break
 
-        node.stop_robot(self.pause_time)
-        self.reset_smoothing()
+        node.drive.stop_robot(cfg.PAUSE_TIME)
+        node.drive.reset_smoothing()
 
     def drive_to_pose(self, goal_x, goal_y, goal_theta):
         """
@@ -307,7 +247,7 @@ class TrajectoriesHW2:
         node = self.node
         # kin = node.kinematics
 
-        self.reset_smoothing()
+        node.drive.reset_smoothing()
 
         start_time = time.time()
         last_time = start_time
@@ -332,13 +272,13 @@ class TrajectoriesHW2:
             dy = goal_y - node.pose.y
             rho = math.hypot(dx, dy)
 
-            if rho < self.rho_tolerance:
+            if rho < cfg.RHO_TOLERANCE:
                 node.get_logger().info(
                     f'[HW2] Reached position tolerance, rho={rho:.3f}'
                 )
                 break
 
-            if now - start_time > self.pose_timeout:
+            if now - start_time > cfg.POSE_TIMEOUT:
                 node.get_logger().warn(
                     f'[HW2] drive_to_pose timeout, rho={rho:.3f}'
                 )
@@ -371,8 +311,8 @@ class TrajectoriesHW2:
                 break
 
             # Linear velocity slows down near target.
-            v_cmd = self.k_rho * rho
-            v_cmd = clip(v_cmd, self.v_min, self.v_max)
+            v_cmd = cfg.K_RHO * rho
+            v_cmd = clip(v_cmd, cfg.V_MIN, cfg.V_MAX)
 
             # Slow down if heading error is large.
             heading_scale = max(0.25, math.cos(alpha))
@@ -385,12 +325,12 @@ class TrajectoriesHW2:
             # omega_cmd = self.k_alpha * alpha + self.k_beta * beta
             # omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
 
-            omega_cmd = self.k_alpha * alpha
-            omega_cmd = clip(omega_cmd, -self.omega_max, self.omega_max)
+            omega_cmd = cfg.K_ALPHA * alpha
+            omega_cmd = clip(omega_cmd, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
 
-            v_cmd, omega_cmd = self.smooth_command(v_cmd, omega_cmd)
+            v_cmd, omega_cmd = node.drive.smooth_command(v_cmd, omega_cmd)
 
-            v_actual, omega_actual, left_cmd, right_cmd = self.publish_velocity(
+            v_actual, omega_actual, left_cmd, right_cmd = node.drive.publish_velocity(
                 v_cmd,
                 omega_cmd,
             )
@@ -408,8 +348,8 @@ class TrajectoriesHW2:
                 f'tags={getattr(node, "tags_seen", 0)}'
             )
 
-        node.stop_robot(self.pause_time)
-        self.reset_smoothing()
+        node.drive.stop_robot(cfg.PAUSE_TIME)
+        node.drive.reset_smoothing()
 
     def drive_to_pose_final_turn(self, goal_x, goal_y, goal_theta):
         """
@@ -422,11 +362,11 @@ class TrajectoriesHW2:
         dx = goal_x - node.pose.x
         dy = goal_y - node.pose.y
 
-        if math.hypot(dx, dy) > self.rho_tolerance:
+        if math.hypot(dx, dy) > cfg.RHO_TOLERANCE:
             bearing = math.atan2(dy, dx)
             heading_error = wrap_to_pi(bearing - node.pose.yaw)
 
-            if abs(heading_error) > self.prealign_tolerance:
+            if abs(heading_error) > cfg.PREALIGN_TOLERANCE:
                 self.turn_to_heading(bearing)
 
             self.drive_to_pose(goal_x, goal_y, goal_theta)
@@ -434,10 +374,6 @@ class TrajectoriesHW2:
         self.turn_to_heading(goal_theta)
 
     def turn_straight_final_turn(self, goal_x, goal_y, goal_theta):
-        """
-        Optional HW1-style behavior, but with visual correction.
-        This is useful for comparison, but drive_to_pose_final_turn is better for HW2.
-        """
         node = self.node
 
         self.update_feedback()
@@ -447,7 +383,7 @@ class TrajectoriesHW2:
         distance = math.hypot(dx, dy)
         heading = math.atan2(dy, dx)
 
-        if distance > self.rho_tolerance:
+        if distance > cfg.RHO_TOLERANCE:
             self.turn_to_heading(heading)
             self.drive_straight_with_heading_hold(distance, heading)
 
@@ -464,7 +400,7 @@ class TrajectoriesHW2:
         node = self.node
         target_heading = wrap_to_pi(target_heading)
 
-        speed = min(node.kinematics.forward_speed_mps, self.v_max)
+        speed = min(node.kinematics.forward_speed_mps, cfg.V_MAX)
         drive_time = distance / speed
 
         heading_pid = PID(
@@ -475,7 +411,7 @@ class TrajectoriesHW2:
             integral_limit=1.0,
         )
 
-        self.reset_smoothing()
+        node.drive.reset_smoothing()
 
         start_time = time.time()
         last_time = start_time
@@ -499,9 +435,9 @@ class TrajectoriesHW2:
             omega_cmd = heading_pid.update(yaw_error, dt)
             omega_cmd = clip(omega_cmd, -0.35, 0.35)
 
-            v_cmd, omega_cmd = self.smooth_command(speed, omega_cmd)
+            v_cmd, omega_cmd = node.drive.smooth_command(speed, omega_cmd)
 
-            v_actual, omega_actual, left_cmd, right_cmd = self.publish_velocity(
+            v_actual, omega_actual, left_cmd, right_cmd = node.drive.publish_velocity(
                 v_cmd,
                 omega_cmd,
             )
@@ -517,5 +453,5 @@ class TrajectoriesHW2:
                 f'remaining={remaining:.2f}'
             )
 
-        node.stop_robot(self.pause_time)
-        self.reset_smoothing()
+        node.drive.stop_robot(cfg.PAUSE_TIME)
+        node.drive.reset_smoothing()

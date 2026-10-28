@@ -12,8 +12,9 @@ from std_msgs.msg import Float32MultiArray
 import os
 from collections.abc import Callable
 
-from waypoint_follower import kinematics, localization, utils
-from waypoint_follower.hw1.trajectories import Trajectories
+from waypoint_follower.estimation import localization
+from waypoint_follower.core import kinematics, utils
+from hw1.trajectories import Trajectories
 
 Trajectory = Callable[[float, float, float], None]
 

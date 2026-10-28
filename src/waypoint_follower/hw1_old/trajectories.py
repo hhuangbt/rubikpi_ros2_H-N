@@ -3,8 +3,8 @@ import time
 
 import rclpy
 
-from waypoint_follower.utils import wrap_to_pi, clip
-from waypoint_follower.pid import PID
+from waypoint_follower.core.utils import wrap_to_pi, clip
+from hw1.pid import PID
 
 class Trajectories:
     def __init__(self, node):
