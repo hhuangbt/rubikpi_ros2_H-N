@@ -3,10 +3,9 @@ import time
 
 import rclpy
 
-from waypoint_follower.core import config as cfg
+import waypoint_follower.core.config as cfg
+from waypoint_follower.core.pid import PID
 from waypoint_follower.core.utils import wrap_to_pi, clip
-from hw1.pid import PID
-
 
 class TrajectoriesHW2:
     """
