@@ -54,12 +54,13 @@ LOG_PERIOD = 0.5 # s between CSV points
 # ---------------------------------------------------------------
 # Controller: turning
 # ---------------------------------------------------------------
-PAUSE_TIME = 0.2
 STOPPED_RATE = 0.15     # rad/s
 YAW_TOLERANCE = 0.175   # rad
-SETTLE_TIME = 0.25
-COAST_TIME = 0.10
-TURN_TIMEOUT = 8.0
+
+PAUSE_TIME = 0.2        # s
+SETTLE_TIME = 0.25      # s
+COAST_TIME = 0.10       # s
+TURN_TIMEOUT = 8.0      # s
 
 # ---------------------------------------------------------------
 # Controller: drive-to-pose
@@ -70,6 +71,7 @@ POSE_TIMEOUT = 10.0         # s
 
 K_RHO = 0.65
 K_ALPHA = 1.4
+
 V_MAX = 0.35
 V_MIN = 0.12
 OMEGA_MAX = 0.55
