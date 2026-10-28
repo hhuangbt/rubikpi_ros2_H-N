@@ -33,7 +33,12 @@ def pose_from_tag(tf_msg, tag_world_pose):
     # ty = tf_msg.transform.translation.y
     tz = tf_msg.transform.translation.z
 
+    # check if tag in range
     if tz <= 0.0 or tz > cfg.TAG_DISTANCE_LIMIT:
+        return None
+
+    # check if tag in readable yaw
+    if abs(math.atan2(tx, tz)) > cfg.MAX_TAG_BEARING:
         return None
 
     q = tf_msg.transform.rotation

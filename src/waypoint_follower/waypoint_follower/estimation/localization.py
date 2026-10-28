@@ -4,6 +4,14 @@ import time
 from waypoint_follower.core import utils, config as cfg
 from waypoint_follower.estimation.filters import Measurement, make_estimator
 
+def _speed_gain(speed):
+    pts = cfg.SPEED_GAIN
+    if speed <= pts[0][0]:
+        return pts[0][1]
+    for (s0, g0), (s1, g1) in zip(pts, pts[1:]):
+        if speed <= s1:
+            return g0 + (g1 - g0) * (speed - s0) / (s1 - s0)
+    return pts[-1][1]
 
 class Pose:
     """
@@ -86,7 +94,7 @@ class Pose:
         self.estimator.predict_yaw(self.yaw_rate, dt)
 
     def update_position(self, v, dt):
-        self.estimator.predict_position(v, dt)
+        self.estimator.predict_position(v * _speed_gain(abs(v)), dt)
 
     def start_calibration(self):
         self.calib_samples = []
@@ -107,6 +115,9 @@ class Pose:
         result = tag_localizer.measure_pose()
         self.last_vis = result # for CSV logging; None if no usable tag
         if result is None or not tag_localizer.fresh:
+            return False
+
+        if abs(self.yaw_rate) > cfg.MAX_TURN_RATE_FOR_TAG:
             return False
 
         x_vis, y_vis, yaw_vis, _ = result

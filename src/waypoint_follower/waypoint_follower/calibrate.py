@@ -1,0 +1,571 @@
+#!/usr/bin/env python3
+"""
+Calibration + sanity tests, using a visible AprilTag as the ground-truth reference.
+You never have to place the robot precisely: every result is a BEFORE/AFTER
+comparison of what the tag sees, versus what the gyro / dead reckoning claims.
+
+Setup: robot on the floor, camera facing tag `tag` (default 0), 1.3-1.8 m away,
+with ~1 m clear space in front and behind it.  It will spin in place and drive
+~0.8 m forward/back.  Ctrl+C stops it.
+
+Run (after sourcing install/setup.bash):
+  python3 -m waypoint_follower.calibrate
+  python3 -m waypoint_follower.calibrate --ros-args -p tag:=0 -p quick:=true
+
+Stages:
+  A  stationary   gyro bias + noise, tag-fix noise at this range   (-> EKF_Q_YAW, EKF_R_*)
+  B  spins        gyro scale vs tag, turn-rate model, L/R asymmetry (-> gyro scale, tw_multiplier)
+  C  straight     speed scale, veer, lateral drift                  (-> forward_speed_mps, right_forward_scale, EKF_Q_POS)
+"""
+import json
+import math
+import statistics as st
+import threading
+import time
+
+import rclpy
+import tf2_ros
+from rclpy.executors import SingleThreadedExecutor
+from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
+from sensor_msgs.msg import Imu
+from std_msgs.msg import Float32MultiArray
+
+from waypoint_follower.core import config as cfg
+from waypoint_follower.core import utils
+from waypoint_follower.core.kinematics import Kinematics
+from waypoint_follower.estimation.tag_localization import pose_from_tag
+
+TWO_PI = 2.0 * math.pi
+COAST = 0.10          # s, same idea as cfg.COAST_TIME
+
+
+# ---------------------------------------------------------------- pure analysis
+def circ_mean(angles):
+    return math.atan2(sum(math.sin(a) for a in angles), sum(math.cos(a) for a in angles))
+
+
+def mean_fix(fixes):
+    """fixes: list of (x, y, yaw, rng) -> (x, y, yaw, rng) averaged, or None."""
+    if not fixes:
+        return None
+    return (st.fmean(f[0] for f in fixes), st.fmean(f[1] for f in fixes),
+            circ_mean([f[2] for f in fixes]), st.fmean(f[3] for f in fixes))
+
+
+def spin_scale(gyro_total, yaw_before, yaw_after):
+    """
+    The tag only tells us the rotation modulo 2*pi; the gyro tells us roughly how many
+    turns. Pick the tag-consistent total closest to the gyro total.
+    Returns (true_total, scale) where scale = true / gyro  (multiply gyro by it).
+    """
+    d = utils.wrap_to_pi(yaw_after - yaw_before)
+    k = round((gyro_total - d) / TWO_PI)
+    true_total = d + TWO_PI * k
+    return true_total, true_total / gyro_total
+
+
+def _interp(tl, t, idx):
+    """tl: list of (t, a, b) sorted by t; linear interpolation of column idx at time t."""
+    if t <= tl[0][0]:
+        return tl[0][idx]
+    for (t0, *v0), (t1, *v1) in zip(tl, tl[1:]):
+        if t0 <= t <= t1:
+            w = (t - t0) / (t1 - t0) if t1 > t0 else 0.0
+            return v0[idx - 1] + w * (v1[idx - 1] - v0[idx - 1])
+    return tl[-1][idx]
+
+
+def drive_series(before, tl, fixes):
+    """
+    before: mean tag fix (x, y, yaw, rng) before the drive.
+    tl:     [(t, dead-reckoned distance, gyro yaw change)] sampled during the drive.
+    fixes:  [(t_stamp, x, y, yaw, rng)] tag fixes seen DURING and just after the drive.
+    Each fix is compared with the dead-reckoning value at that fix's own timestamp, so it does
+    not matter if the tag is lost before the robot stops.
+    """
+    h = before[2]
+    rows = []
+    total = tl[-1][1]
+    t_stop = next((t for t, d, _ in tl if abs(d) >= abs(total) - 1e-6), tl[-1][0])
+    for t, x, y, yaw, rng in fixes:
+        d = _interp(tl, t, 1)
+        if abs(d) < 0.05:
+            continue
+        dx, dy = x - before[0], y - before[1]
+        rows.append(dict(
+            t=t, at_rest=t >= t_stop + 0.8, dr=d, along=dx * math.cos(h) + dy * math.sin(h), lateral=-dx * math.sin(h) + dy * math.cos(h),
+            tag_dyaw=utils.wrap_to_pi(yaw - h), gyro_dyaw=_interp(tl, t, 2), rng=rng))
+    if not rows:
+        return dict(error='no tag fixes while moving', dr_total=tl[-1][1], n_fixes=len(fixes))
+    # Fixes taken while moving lag the robot (camera + detection latency), which biases any
+    # fit over them. The reliable number is the last fix taken once the robot has stopped.
+    rest = [r for r in rows if r['at_rest']]
+    fin = rest[-1] if rest else None
+    if fin is None:
+        return dict(error='tag lost before the robot stopped: no at-rest fix', dr_total=total, n_fixes=len(rows), rows=rows)
+    return dict(n_fixes=len(rows), dr_total=total, last_dr=fin['dr'], last_range=fin['rng'],
+                scale=fin['along'] / fin['dr'], lateral_per_m=fin['lateral'] / fin['dr'],
+                tag_yaw_per_m=fin['tag_dyaw'] / fin['dr'], gyro_yaw_per_m=fin['gyro_dyaw'] / fin['dr'], rows=rows)
+
+
+# ---------------------------------------------------------------- node
+class Calibrator(Node):
+    def __init__(self):
+        super().__init__('calibrate')
+        self.declare_parameter('tag', 0)
+        self.declare_parameter('quick', False)          # fewer repeats
+        self.declare_parameter('stationary_s', 20.0)
+        self.tag_id = int(self.get_parameter('tag').value)          # type: ignore
+        self.quick = bool(self.get_parameter('quick').value)
+        self.stationary_s = float(self.get_parameter('stationary_s').value)  # type: ignore
+
+        self.kin = Kinematics()
+        self.tag_world = cfg.TAG_MAP[self.tag_id]
+
+        self.tf_buffer = tf2_ros.Buffer()
+        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
+        self.motor_pub = self.create_publisher(Float32MultiArray, 'motor_commands', 10)
+        self.create_subscription(Imu, 'imu_data', self.imu_cb, 10)
+
+        # gyro state (written by the executor thread, read by main)
+        self.bias_deg = 0.0
+        self.yaw_int = 0.0        # unwrapped, bias-corrected, rad
+        self.rate = 0.0           # rad/s
+        self.last_t = None
+        self.have_imu = False
+        self.raw_log = None       # list while recording raw samples
+        self.rate_log = None
+        self.imu_times = []
+        self.gyro_ref = 0.0
+        self.heading_ref = 0.0
+
+    # ------------------------------------------------ IMU
+    def imu_cb(self, msg):
+        raw = msg.angular_velocity.z                  # deg/s (same convention as Pose.imu_update)
+        t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        self.have_imu = True
+        if self.raw_log is not None:
+            self.raw_log.append(raw)
+        if self.last_t is None:
+            self.last_t = t
+            return
+        dt = t - self.last_t
+        self.last_t = t
+        if not (0.0 < dt < 0.2):
+            return
+        self.rate = math.radians(raw - self.bias_deg)
+        self.yaw_int += self.rate * dt
+        if self.rate_log is not None:
+            self.rate_log.append(self.rate)
+        self.imu_times.append(dt)
+
+    # ------------------------------------------------ motors
+    def motor(self, left, right):
+        m = self.kin.motor_cmd_max
+        msg = Float32MultiArray()
+        msg.data = [float(utils.clip(left, -m, m)), float(utils.clip(right, -m, m))]
+        self.motor_pub.publish(msg)
+
+    def stop(self, seconds=0.8):
+        end = time.time() + seconds
+        while time.time() < end:
+            self.motor(0.0, 0.0)
+            time.sleep(0.02)
+
+    # ------------------------------------------------ tag
+    def poll_fix(self):
+        """Latest fix from the chosen tag as (key, x, y, yaw, rng), or None."""
+        try:
+            tf_msg = self.tf_buffer.lookup_transform(
+                cfg.CAMERA_FRAME, f"{cfg.TAG_FRAME_PREFIX}{self.tag_id}", rclpy.time.Time())  # type: ignore
+        except Exception:
+            return None
+        stamp = tf_msg.header.stamp
+        age = (self.get_clock().now() - rclpy.time.Time.from_msg(stamp)).nanoseconds * 1e-9  # type: ignore
+        if age > cfg.MAX_TAG_AGE:
+            return None
+        est = pose_from_tag(tf_msg, self.tag_world)
+        if est is None:
+            return None
+        return ((stamp.sec, stamp.nanosec),) + tuple(est) + (tf_msg.transform.translation.z,)
+
+    def collect(self, seconds):
+        seen, out = set(), []
+        end = time.time() + seconds
+        while time.time() < end:
+            f = self.poll_fix()
+            if f is not None and f[0] not in seen:
+                seen.add(f[0])
+                out.append(f[1:])
+            time.sleep(0.02)
+        return out
+
+    def ref_fix(self, seconds=3.5):
+        fx = self.collect(seconds)
+        return mean_fix(fx), len(fx)
+
+    # ------------------------------------------------ motions
+    def spin(self, angle, cmd=None):
+        """Closed loop on the gyro. Returns the gyro-measured rotation in rad."""
+        cmd = cmd or self.kin.turn_cmd
+        sign = 1.0 if angle > 0 else -1.0
+        start = self.yaw_int
+        t0 = time.time()
+        rates = []
+        while time.time() - t0 < 25.0:
+            done = self.yaw_int - start
+            remaining = abs(angle) - sign * done
+            if remaining <= abs(self.rate) * COAST:
+                break
+            self.motor(-sign * cmd, sign * cmd)
+            if abs(self.rate) > 0.5:
+                rates.append(abs(self.rate))
+            time.sleep(0.01)
+        self.stop(1.0)
+        return self.yaw_int - start, (st.fmean(rates) if rates else float('nan'))
+
+    def drive(self, distance, v):
+        """
+        Open-loop dead-reckoned drive, 0.7 m/s^2 ramp. Samples DR, gyro yaw and every new tag fix
+        while moving (and for 2 s after stopping). Returns (timeline, fixes).
+        """
+        sign = 1.0 if distance > 0 else -1.0
+        start_yaw = self.yaw_int
+        dr, t0, last = 0.0, time.time(), time.time()
+        tl, fixes, seen = [], [], set()
+
+        def sample(now):
+            tl.append((now, dr, self.yaw_int - start_yaw))
+            f = self.poll_fix()
+            if f is not None and f[0] not in seen:
+                seen.add(f[0])
+                fixes.append((f[0][0] + f[0][1] * 1e-9,) + f[1:])
+
+        while abs(dr) < abs(distance) and time.time() - t0 < 15:
+            now = time.time()
+            dt, last = now - last, now
+            vc = sign * min(v, 0.7 * (now - t0) + 0.08)
+            l, r = self.kin.to_wheels(vc, 0.0)
+            self.motor(l, r)
+            dr += vc * dt
+            sample(now)
+            time.sleep(0.02)
+        end = time.time() + 2.0
+        while time.time() < end:
+            self.motor(0.0, 0.0)
+            sample(time.time())
+            time.sleep(0.02)
+        return tl, fixes
+
+    # ------------------------------------------------ stages
+    def stage_a(self, rep):
+        self.get_logger().info(f'[A] stationary {self.stationary_s:.0f}s: keep hands off')
+        self.raw_log = []
+        self.rate_log = []
+        t0 = time.time()
+        fixes = self.collect(self.stationary_s)
+        dur = time.time() - t0
+        raw, self.raw_log, self.rate_log = self.raw_log, None, None
+        if len(raw) < 50:
+            rep['A'] = dict(error='too few IMU samples')
+            return
+        bias = st.fmean(raw)
+        sd_deg = st.pstdev(raw)
+        n = len(raw)
+        dt = dur / n
+        a = dict(gyro_samples=n, gyro_hz=n / dur, gyro_bias_deg_s=bias, gyro_std_deg_s=sd_deg,
+                 q_yaw_suggest=math.radians(sd_deg) * math.sqrt(dt))
+        # bias drift: first half vs second half
+        h = n // 2
+        a['gyro_bias_drift_deg_s'] = st.fmean(raw[h:]) - st.fmean(raw[:h])
+        if len(fixes) >= 4:
+            xs, ys, yaws, rs = zip(*fixes)
+            yaw_c = circ_mean(yaws)
+            a.update(fixes=len(fixes), range=st.fmean(rs), x=st.fmean(xs), y=st.fmean(ys), yaw=yaw_c,
+                     std_x=st.pstdev(xs), std_y=st.pstdev(ys),
+                     std_yaw=st.pstdev([utils.wrap_to_pi(v - yaw_c) for v in yaws]))
+        else:
+            a['fixes'] = len(fixes)
+            a['warning'] = 'tag not seen enough: check distance (<=2 m) and that it faces the camera'
+        rep['A'] = a
+        self.bias_deg = bias         # use the fresh bias for everything after this
+        self.yaw_int = 0.0
+        self.gyro_ref = 0.0                      # gyro heading when the tag was dead ahead
+        self.heading_ref = a.get('yaw', 0.0)     # what the tag said that heading was
+        self.get_logger().info(f'[A] {json.dumps(a, default=float)}')
+
+    def stage_b(self, rep):
+        runs = [('ccw_360', [TWO_PI]), ('cw_360', [-TWO_PI]),
+                ('ccw_4x90', [math.pi / 2] * 4), ('cw_4x90', [-math.pi / 2] * 4)]
+        if self.quick:
+            runs = runs[:2]
+        out = {}
+        for name, steps in runs:
+            self.realign()
+            before, nb = self.ref_fix()
+            if before is None:
+                out[name] = dict(error='tag not visible before')
+                continue
+            y_before = self.yaw_int
+            rates = []
+            for a in steps:
+                _, r = self.spin(a)
+                rates.append(r)
+                time.sleep(0.4)
+            after, na = self.ref_fix()
+            if after is None:
+                # Spin ended outside the camera's view. Rotate back by the gyro (this rotation
+                # is part of the gyro total below, so the comparison stays valid) and look again.
+                self.spin(utils.wrap_to_pi(y_before - self.yaw_int))
+                after, na = self.ref_fix()
+            if after is None:
+                out[name] = dict(error='tag not visible after', gyro_total_deg=math.degrees(self.yaw_int - y_before))
+                continue
+            total = self.yaw_int - y_before
+            true_total, scale = spin_scale(total, before[2], after[2])
+            res = dict(gyro_total_deg=math.degrees(total), tag_total_deg=math.degrees(true_total),
+                       shift_cm=100 * math.hypot(after[0] - before[0], after[1] - before[1]),
+                       before_xy=before[:2], after_xy=after[:2],
+                       scale=scale, mean_rate_rad_s=(st.fmean([r for r in rates if r == r]) if any(r == r for r in rates) else float("nan")))
+            out[name] = res
+            self.get_logger().info(f'[B] {name}: {json.dumps(res, default=float)}')
+        rep['B'] = out
+
+    def stage_d(self, rep):
+        """
+        Tag accuracy vs viewing angle. Rotate in place in small steps. The robot centre barely moves
+        (see B), so a correct tag pose keeps x, y fixed and its yaw follows the gyro. Any drift of
+        x, y or any yaw-vs-gyro gap is tag/camera error that grows as the tag leaves the image centre.
+        """
+        self.realign()
+        base, _ = self.ref_fix()
+        if base is None:
+            rep['D'] = dict(error='tag not visible')
+            return
+        g0 = self.yaw_int
+        rows = []
+
+        def record():
+            fx, _ = self.ref_fix(2.5)
+            if fx is None:
+                return False
+            rows.append(dict(
+                gyro_deg=math.degrees(self.yaw_int - g0),
+                tag_yaw_deg=math.degrees(utils.wrap_to_pi(fx[2] - base[2])),
+                dx_cm=100 * (fx[0] - base[0]), dy_cm=100 * (fx[1] - base[1]), rng=fx[3]))
+            return True
+
+        rows.append(dict(gyro_deg=0.0, tag_yaw_deg=0.0, dx_cm=0.0, dy_cm=0.0, rng=base[3]))
+        for direction in (-1.0, 1.0):
+            if direction > 0:
+                self.spin(g0 - self.yaw_int)          # back to the start heading, by the gyro
+                time.sleep(0.3)
+            misses = 0
+            for _ in range(7):
+                self.spin(direction * math.radians(10))
+                time.sleep(0.3)
+                if record():
+                    misses = 0
+                else:
+                    misses += 1
+                    if misses >= 2:
+                        break
+        self.spin(g0 - self.yaw_int)
+        rep['D'] = dict(rows=sorted(rows, key=lambda r: r['gyro_deg']))
+
+    def realign(self, tol=math.radians(17)):
+        """
+        Get the tag back in view. The robot cannot turn finer than ~10-15 deg (the turn
+        overshoots), so the goal is only 'roughly facing the tag', not an exact heading:
+        every test below is a before/after comparison and does not need exact alignment.
+        """
+        for _ in range(4):
+            fx, _ = self.ref_fix(1.8)
+            if fx is None:
+                err = utils.wrap_to_pi(self.gyro_ref - self.yaw_int)   # tag lost: go by the gyro
+            else:
+                err = utils.wrap_to_pi(self.heading_ref - fx[2])
+                if abs(err) < tol:
+                    return True
+            self.spin(err)
+            time.sleep(0.3)
+        fx, _ = self.ref_fix(1.8)
+        if fx is None:
+            self.get_logger().warn('realign: tag still not in view')
+        return fx is not None
+
+    def wait_for_tag(self, timeout=90.0):
+        """Block until the tag is seen on 3 fixes in a row, telling the person what to fix."""
+        t0, last_msg, n = time.time(), 0.0, 0
+        seen = set()
+        while time.time() - t0 < timeout:
+            f = self.poll_fix()
+            if f is not None and f[0] not in seen:
+                seen.add(f[0])
+                n += 1
+                if n >= 3:
+                    return True
+            if time.time() - last_msg > 5.0:
+                last_msg = time.time()
+                self.get_logger().info(
+                    f'Waiting to see tag {self.tag_id}: face the camera at it, 1.5-2 m away, tag square-on '
+                    f'({n}/3 fixes)')
+            time.sleep(0.05)
+        return False
+
+    def stage_c(self, rep):
+        out = {}
+        self.realign()
+        before, _ = self.ref_fix()
+        if before is None:
+            rep['C'] = dict(error='tag not visible')
+            return
+        dist = min(1.0, before[3] - 0.45)
+        if dist < 0.5:
+            rep['C'] = dict(error=f'too close to the tag (range {before[3]:.2f} m); start >= 1.5 m away')
+            return
+        # The real run slows to V_MIN near each goal, so the low speeds matter most.
+        speeds = [0.12, 0.35] if self.quick else [0.12, 0.2, 0.28, 0.35]
+        for v in speeds:
+            for name, d in (('fwd', dist), ('back', -dist)):
+                b, _ = self.ref_fix(2.5)
+                if b is None:
+                    out[f'{name}_{v}'] = dict(error='tag lost before')
+                    continue
+                tl, fixes = self.drive(d, v)
+                res = drive_series(b, tl, fixes)
+                res['start_range'] = b[3]
+                res['start_xy'] = (b[0], b[1])
+                out[f'{name}_{v}'] = res
+                brief = {k: val for k, val in res.items() if k != 'rows'}
+                self.get_logger().info(f'[C] {name} v={v}: {json.dumps(brief, default=float)}')
+        rep['C'] = out
+
+
+# ---------------------------------------------------------------- report
+def summarize(rep, kin):
+    L = ['', '=' * 64, 'CALIBRATION SUMMARY', '=' * 64]
+    A = rep.get('A', {})
+    if 'error' in A:
+        L.append(f"A: {A['error']}")
+    elif A:
+        L.append(f"A  gyro: bias {A['gyro_bias_deg_s']:+.3f} deg/s (cfg assumes -0.041), noise {A['gyro_std_deg_s']:.3f} deg/s, "
+                 f"rate {A['gyro_hz']:.0f} Hz, bias drift over run {A['gyro_bias_drift_deg_s']:+.3f} deg/s")
+        L.append(f"   -> EKF_Q_YAW from noise alone ~ {A['q_yaw_suggest']:.4f} rad/sqrt(s) "
+                 f"(real value is larger; it must also cover scale error, see B)")
+        if 'std_x' in A:
+            L.append(f"   tag fix at {A['range']:.2f} m: std x {A['std_x']*100:.1f} cm, y {A['std_y']*100:.1f} cm, "
+                     f"yaw {math.degrees(A['std_yaw']):.1f} deg   ({A['fixes']} fixes)")
+            L.append(f"   -> compare with EKF_R_POS_BASE+PER_M*range = {cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * A['range']:.3f} m, "
+                     f"EKF_R_YAW = {cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * A['range']:.3f} rad")
+        else:
+            L.append(f"   {A.get('warning', '')}")
+    B = rep.get('B', {})
+    sc = {k: v['scale'] for k, v in B.items() if 'scale' in v}
+    for k, v in B.items():
+        if 'scale' in v:
+            L.append(f"B  {k:9s} gyro {v['gyro_total_deg']:7.1f} deg   tag says {v['tag_total_deg']:7.1f} deg   "
+                     f"scale {v['scale']:.3f}   robot centre moved {v['shift_cm']:.0f} cm")
+        else:
+            L.append(f"B  {k:9s} {v.get('error')}")
+    if sc:
+        mean_scale = st.fmean(sc.values())
+        spread = max(sc.values()) - min(sc.values())
+        L.append(f"   -> gyro scale (true/gyro) mean {mean_scale:.3f}, run-to-run spread {spread:.3f}")
+        if abs(mean_scale - 1) <= max(0.03, spread / 2):
+            L.append("   -> within the scatter of the test: treat the gyro as correct, no scale factor needed")
+        else:
+            L.append("   -> consistently off: add cfg.GYRO_SCALE and multiply the gyro rate by it")
+        shifts = [v['shift_cm'] for v in B.values() if 'shift_cm' in v]
+        L.append(f"   -> turning 'in place' moves the robot centre {st.fmean(shifts):.0f} cm on average per test; "
+                 f"dead reckoning assumes 0")
+        rates = [v['mean_rate_rad_s'] for k, v in B.items() if 'scale' in v and k.endswith('360')]
+        if rates:
+            cmd = kin.turn_cmd
+            model = abs(kin.from_wheels(-cmd, cmd)[1])
+            true_rate = st.fmean(rates) * mean_scale
+            L.append(f"   spin rate at cmd {cmd}: measured {true_rate:.2f} rad/s vs model {model:.2f} rad/s "
+                     f"-> kinematics tw_multiplier {kin.tw_multiplier} -> {kin.tw_multiplier * model / true_rate:.2f}")
+    C = rep.get('C', {})
+    if 'error' in C:
+        L.append(f"C: {C['error']}")
+    D = rep.get('D', {})
+    if 'error' in D:
+        L.append(f"D: {D['error']}")
+    elif D:
+        L.append("D  tag accuracy vs viewing angle (robot turned in place; truth: x,y unchanged, yaw = gyro)")
+        L.append("     gyro deg | tag yaw deg | yaw gap | x,y moved (cm)")
+        for r in D['rows']:
+            L.append(f"     {r['gyro_deg']:8.1f} | {r['tag_yaw_deg']:11.1f} | {r['tag_yaw_deg'] - r['gyro_deg']:+7.1f} | "
+                     f"{r['dx_cm']:+6.1f}, {r['dy_cm']:+6.1f}")
+        worst = max(D['rows'], key=lambda r: abs(r['tag_yaw_deg'] - r['gyro_deg']))
+        L.append(f"   -> worst yaw gap {worst['tag_yaw_deg'] - worst['gyro_deg']:+.1f} deg at {worst['gyro_deg']:.0f} deg off-axis. "
+                 f"A gap that grows with the angle means camera distortion / intrinsics, not the gyro.")
+    by_speed = {}
+    for k, v in C.items():
+        if isinstance(v, dict) and 'scale' in v:
+            L.append(f"C  {k:9s} {v['n_fixes']} fixes, DR {v['last_dr']:+.2f} m, at rest: moved {v['scale']*100:.0f}% of what DR claims   "
+                     f"lateral {v['lateral_per_m']*100:+.1f} cm/m   yaw: gyro {math.degrees(v['gyro_yaw_per_m']):+.1f} / "
+                     f"tag {math.degrees(v['tag_yaw_per_m']):+.1f} deg/m")
+            by_speed.setdefault(k.split('_')[1], []).append(v)
+        elif isinstance(v, dict) and 'error' in v:
+            L.append(f"C  {k:9s} {v['error']}")
+    if by_speed:
+        L.append("   -> speed map (commanded v -> true / believed distance; the dead reckoning needs this):")
+        for sp in sorted(by_speed, key=float):
+            vv = by_speed[sp]
+            L.append(f"        v={sp}: scale {st.fmean(x['scale'] for x in vv):.2f}   "
+                     f"veer {math.degrees(st.fmean(x['gyro_yaw_per_m'] for x in vv)):+.1f} deg/m (gyro)")
+        L.append("      if the scale changes with speed, one forward_speed_mps cannot be right; DR needs a speed-dependent gain")
+    L.append('')
+    return '\n'.join(L)
+
+
+def main(args=None):
+    # NO: Ctrl+C raises KeyboardInterrupt instead of killing the ROS context, so the
+    # motors can still be told to stop in the finally block.
+    rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    node = Calibrator()
+    ex = SingleThreadedExecutor()
+    ex.add_node(node)
+    spin_thread = threading.Thread(target=ex.spin)
+    spin_thread.start()
+    rep = {}
+    try:
+        node.get_logger().info('Waiting for IMU...')
+        while rclpy.ok() and not node.have_imu:
+            node.motor(0.0, 0.0)
+            time.sleep(0.05)
+        if not node.wait_for_tag():
+            print(f'Tag {node.tag_id} was never seen; nothing was moved. Check the camera/apriltag launch and placement.')
+            return
+        node.stage_a(rep)
+        if 'std_x' not in rep.get('A', {}):
+            print('Tag not seen enough during stage A; not moving the robot. Re-place it and rerun.')
+        else:
+            node.stage_d(rep)   # tag accuracy vs viewing angle
+            node.stage_c(rep)   # straight driving, while the tag is still comfortably ahead
+            node.stage_b(rep)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        try:
+            node.stop(0.5)
+        except Exception:
+            pass
+        text = summarize(rep, node.kin)
+        print(text)
+        path = f"calibration_{time.strftime('%Y%m%d_%H%M%S')}.json"
+        with open(path, 'w') as f:
+            json.dump(rep, f, indent=2, default=float)
+        print(f'raw results saved to {path}')
+        ex.shutdown()
+        spin_thread.join(timeout=2.0)
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

@@ -6,8 +6,8 @@ import math
 TAG_MAP = {
     0: (1.6,  0.0,  math.pi),
     1: (1.0,  2.6, -0.5 * math.pi),
-    2: (0.0,  2.0,  0.0),
-    3: (0.0, -0.5,  0.5 * math.pi),
+    2: (0.0, -0.5,  0.5 * math.pi),
+    3: (0.0,  2.0,  0.0),
 }
 
 # ---------------------------------------------------------------
@@ -26,6 +26,10 @@ MAX_TAG_AGE = 0.5                       # s, ignore TF older than this
 TAG_FILTER_ALPHA = 1.0                  # how much to smooth
 TAG_DISTANCE_LIMIT = 2.0                # m, ignore tags farther than this
 MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
+
+MAX_TAG_BEARING = math.radians(10)     # ignore tags further than this off the camera axis
+MAX_TURN_RATE_FOR_TAG = 0.3            # rad/s, ignore tag fixes while turning faster
+SPEED_GAIN = ((0.12, 0.60), (0.20, 0.87), (0.28, 0.96), (0.35, 0.97))   # commanded v -> true/believed distance
 
 # ---------------------------------------------------------------
 # Vision fusion into the pose (Pose.fuse_vision)
@@ -65,7 +69,7 @@ TURN_TIMEOUT = 8.0      # s
 # ---------------------------------------------------------------
 # Controller: drive-to-pose
 # ---------------------------------------------------------------
-RHO_TOLERANCE = 0.01        # m
+RHO_TOLERANCE = 0.03        # m
 YAW_FINAL_TOLERANCE = 0.15  # rad
 POSE_TIMEOUT = 10.0         # s
 
