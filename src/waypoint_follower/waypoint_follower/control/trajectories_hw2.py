@@ -48,7 +48,7 @@ class TrajectoriesHW2:
 
     def update_feedback(self):
         rclpy.spin_once(self.node, timeout_sec=0.01)
-        if self.node.pose.update_from_tags(self.node.tag_localizer, self.node.get_logger()):
+        if self.node.pose.fuse_tags(self.node.tag_localizer, self.node.get_logger()):
             self.vision_applied = True
         self.node.log_pose(self.node.pose.last_vis)
 
@@ -357,6 +357,12 @@ class TrajectoriesHW2:
             self.drive_to_pose(goal_x, goal_y, goal_theta)
 
         self.turn_to_heading(goal_theta)
+
+
+
+# ---------------------------------------------------------------------------------------------------
+# OLD
+# ---------------------------------------------------------------------------------------------------
 
     def turn_straight_final_turn(self, goal_x, goal_y, goal_theta):
         node = self.node

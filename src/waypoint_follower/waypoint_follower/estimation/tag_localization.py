@@ -105,7 +105,7 @@ class TagLocalization:
         self.last_range = None    # distance to the tag used (m)
         self._last_key = None
 
-    def estimate_robot_pose(self):
+    def measure_pose(self):
         """
         Return (x, y, yaw, 1) from the nearest valid tag, or None if none is usable.
         Check self.fresh to know whether it is a new measurement.

@@ -58,7 +58,7 @@ class TagPoseMonitor(Node):
         self.last_good_time = 0.0
 
     def tick(self):
-        result = self.loc.estimate_robot_pose()   # also publishes the PoseStamped
+        result = self.loc.measure_pose()   # also publishes the PoseStamped
         if result is None:
             self.latest = None
             return
