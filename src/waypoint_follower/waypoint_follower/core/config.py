@@ -23,7 +23,7 @@ CAMERA_YAW_IN_BASE = 0.0
 # Single-tag measurement validity (used by TagLocalization)
 # ---------------------------------------------------------------
 MAX_TAG_AGE = 0.5                       # s, ignore TF older than this
-TAG_FILTER_ALPHA = 0.9                  # how much to smooth
+TAG_FILTER_ALPHA = 1.0                  # how much to smooth
 TAG_DISTANCE_LIMIT = 2.0                # m, ignore tags farther than this
 MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
 
@@ -84,7 +84,7 @@ MAX_OMEGA_STEP = 0.08
 # ---------------------------------------------------------------
 # Estimators
 # ---------------------------------------------------------------
-ESTIMATOR = "current"   # filter fuses IMU, dead reckoning and tags
+ESTIMATOR = "ekf"   # filter fuses IMU, dead reckoning and tags
 
 # ---------------------------------------------------------------
 # Kalman estimator

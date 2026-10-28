@@ -245,8 +245,6 @@ class EKFEstimator(Estimator):
         self.P = (np.eye(3) - K @ H) @ self.P
         self.P = 0.5 * (self.P + self.P.T) # symmetrize
 
-        pos_jump = 0.0
-        yaw_jump = 0.0
         return Correction("fused", pos_jump, yaw_jump)
 
     def _measurement_noise(self, rng):
