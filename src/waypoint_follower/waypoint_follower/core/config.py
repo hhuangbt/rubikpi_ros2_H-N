@@ -85,3 +85,16 @@ MAX_OMEGA_STEP = 0.08
 # Estimators
 # ---------------------------------------------------------------
 ESTIMATOR = "current"   # filter fuses IMU, dead reckoning and tags
+
+# ---------------------------------------------------------------
+# Kalman estimator
+# ---------------------------------------------------------------
+EKF_P0_POS = 0.03               # m,   initial position std dev (how well you place the robot)
+EKF_P0_YAW = math.radians(3.0)  # rad, initial yaw std dev
+EKF_Q_YAW = 0.01                # rad / sqrt(s)  gyro noise      (measure: startup gyro samples)
+EKF_Q_POS = 0.02                # m   / sqrt(s)  speed/slip error (measure: straight-line runs)
+EKF_R_POS_BASE = 0.01           # m,   tag position std dev at range 0    (measure: tag_pose_monitor)
+EKF_R_POS_PER_M = 0.03          # m per m of range
+EKF_R_YAW_BASE = 0.02           # rad, tag yaw std dev at range 0
+EKF_R_YAW_PER_M = 0.04          # rad per m of range
+EKF_GATE = 11.34                # chi-square threshold, 3 dof, 99%
