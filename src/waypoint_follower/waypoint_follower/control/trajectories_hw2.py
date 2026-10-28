@@ -130,22 +130,8 @@ class TrajectoriesHW2:
 
     def turn_to_heading(self, target_heading):
         """
-        HW1-style turn in place for HW2.
-
-        This version intentionally does NOT use PID angular velocity.
-        It uses the same bang-bang motor command as HW1:
-
-            node.drive.publish_motor(-turn_cmd, turn_cmd)
-
-        Feedback behavior:
-          - update_feedback() spins ROS callbacks, so IMU updates node.pose.yaw.
-          - update_feedback() also tries AprilTag visual localization.
-          - If AprilTag is visible, node.pose.yaw may be corrected by vision.
-          - If no AprilTag is visible, node.pose.yaw comes from IMU integration.
-
-        Therefore:
-          - With AprilTag: turn uses AprilTag-corrected yaw.
-          - Without AprilTag: turn behaves like HW1.
+        Turn in place, no PID
+        Prioritizes tag yaw if tag visible
         """
         node = self.node
         target_heading = wrap_to_pi(target_heading)
