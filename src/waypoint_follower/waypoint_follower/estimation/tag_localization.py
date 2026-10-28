@@ -22,7 +22,7 @@ def _tag_heading_in_camera(q):
 
 def pose_from_tag(tf_msg, tag_world_pose):
     """
-    Estimate the robot pose
+    Estimate the robot pose given seen Tag
     return None if the detection is not trustworthy.
 
     Optical: z forward, x right, y down.
@@ -109,9 +109,12 @@ class TagLocalization:
         """
         Return (x, y, yaw, 1) from the nearest valid tag, or None if none is usable.
         Check self.fresh to know whether it is a new measurement.
+
+        Should be called whenever a tag is visible
         """
         candidates = []  # (range, tag_id, (x, y, yaw), stamp_key)
 
+        # iterate over our possible tags
         for tag_id, tag_world_pose in cfg.TAG_MAP.items():
             tag_frame = f"{cfg.TAG_FRAME_PREFIX}{tag_id}"
             try:
@@ -126,9 +129,12 @@ class TagLocalization:
             if age > cfg.MAX_TAG_AGE:
                 continue
 
+            # estimate robot pose from tag
             est = pose_from_tag(tf_msg, tag_world_pose)
             if est is None:
                 continue
+
+            # collect all candidate positions
             candidates.append(
                 (tf_msg.transform.translation.z, tag_id, est, (stamp.sec, stamp.nanosec))
             )
@@ -137,6 +143,7 @@ class TagLocalization:
         if not candidates:
             self.fresh = False
             return None
+
 
         rng, tag_id, raw_pose, stamp_key = min(candidates, key=lambda c: c[0])
         self.last_ids = [tag_id]

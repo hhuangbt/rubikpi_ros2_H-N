@@ -80,3 +80,8 @@ PREALIGN_TOLERANCE = 0.6    # rad, turn in place first if the target is further 
 # Command smoothing (max change per control step)
 MAX_V_STEP = 0.08
 MAX_OMEGA_STEP = 0.08
+
+# ---------------------------------------------------------------
+# Estimators
+# ---------------------------------------------------------------
+ESTIMATOR = "current"   # filter fuses IMU, dead reckoning and tags
