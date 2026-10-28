@@ -307,8 +307,13 @@ class TrajectoriesHW2:
             if abs(alpha) > 0.9:
                 v_cmd = min(v_cmd, 0.12)
 
-            omega_cmd = cfg.K_ALPHA * alpha + cfg.K_BETA * beta
-            omega_cmd = clip(omega_cmd, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
+            # fade beta out as the goal moves off to the side (full below 45°, zero above 75°)
+            a0, a1 = math.radians(45), math.radians(75)
+            beta_gate = min(1.0, max(0.0, (a1 - abs(alpha)) / (a1 - a0)))
+            omega_cmd = cfg.K_ALPHA * alpha + cfg.K_BETA * beta_gate * beta
+
+            # omega_cmd = cfg.K_ALPHA * alpha + cfg.K_BETA * beta
+            # omega_cmd = clip(omega_cmd, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
 
             # omega_cmd = cfg.K_ALPHA * alpha
             # omega_cmd = clip(omega_cmd, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
@@ -373,7 +378,7 @@ class TrajectoriesHW2:
         dy = goal_y - node.pose.y
         distance = math.hypot(dx, dy)
         heading = math.atan2(dy, dx)
-        
+
         for _ in range(cfg.MAX_CONTROL_LOOPS):
             self.turn_to_heading(heading)
 
