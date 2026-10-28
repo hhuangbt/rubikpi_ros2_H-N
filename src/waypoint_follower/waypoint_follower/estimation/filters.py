@@ -137,37 +137,113 @@ class EKFEstimator(Estimator):
         self.s[1] = v
 
     @property
-    def yaw(self): return self.s[2]
+    def yaw(self): 
+        return self.s[2]
+    
     @yaw.setter
-    def yaw(self, v): self.s[2] = v
+    def yaw(self, v): 
+        self.s[2] = v
 
     # gyro is around 25 hz
     def predict_yaw(self, rate, dt):
-        # s update
-        # F 
-        # Q
-        # P = F P F^T + Q
-        raise NotImplementedError
+        # s update (update after 1 gyro step)
+        # only yaw changes; it's a gyro step
+        self.s[2] = utils.wrap_to_pi(self.s[2] + rate * dt)
+            
+        # F (jacobian, how much new state changes if current state is believed)
+        # new yaw = old yaw + (constant), d(new_yaw)/d(old_yaw) = 1.
+        # x and y are unchanged, so jacobian is just identity
+        # so just identity
+        F = np.eye(3)
+
+        # Q (noise covariance)
+        # EKF_Q_YAW is a std dev per sqrt(second) for gyro uncertainty
+        # variance per dt step is thus var**2 * d
+        Q = np.diag([0.0, 0.0, cfg.EKF_Q_YAW ** 2 * dt])
+
+        # Pred = FPF^T + Q
+        self.P = F @ self.P @ F.T + Q
 
     # position is around 50 hz
     def predict_position(self, v, dt):
         # s update (uses current yaw)
+        yaw = self.s[2]
+        x_delta = v * np.cos(yaw) * dt
+        y_delta = v * np.sin(yaw) * dt
+
+        self.s[0] = self.s[0] + x_delta
+        self.s[1] = self.s[1] + y_delta
+        # self.s[2] = yaw
+
         # F = Jacobian of the motion model w.r.t. [x, y, yaw]
+        # d(x + vel*cos(yaw)*dt) / dx = 1
+        # d(x + vel*cos(yaw)*dt) / dy = 0
+        # d(x + vel*cos(yaw)*dt) / dyaw = −v*sin(yaw)*dt
+
+        # d(y + vel*sin(yaw)*dt) / dx = 0
+        # d(y + vel*sin(yaw)*dt) / dy = 1
+        # d(y + vel*sin(yaw)*dt) / dyaw = v*cost(yaw)*dt
+
+        # dyaw / dx = 0
+        # dyaw / dy = 0
+        # dyaw / dyaw = 1
+        F = np.array([
+            [1, 0, -1 * y_delta],
+            [0, 1, x_delta],
+            [0, 0, 1]
+        ])
+
         # Q for this step (speed error; scales with dt)
-        # P = F P F^T + Q
-        raise NotImplementedError
+        q2dt = cfg.EKF_Q_POS ** 2 * dt
+
+        # assume equal noise in x and y, none in yaw
+        # Q = np.diag([q2dt, q2dt, 0.0])
+
+        # direction-aware
+        # noise only along the heading (cos yaw, sin yaw)
+        u = np.array([np.cos(yaw), np.sin(yaw)])
+        Q = np.zeros((3, 3))
+        Q[:2, :2] = q2dt * np.outer(u, u)
+
+        # Pred = FPF^T + Q
+        self.P = F @ self.P @ F.T + Q
+
 
     def correct(self, m: Measurement) -> Correction:
         z = np.array([m.x, m.y, m.yaw])
         R = self._measurement_noise(m.range)
 
-        # H
-        # innovation nu = z - H s          (wrap the yaw component!)
-        # S = H P H^T + R
-        # gate: nu^T S^-1 nu  vs  cfg.EKF_GATE   -> return rejected if over
-        # K = P H^T S^-1
-        # s = s + K nu                     (wrap yaw)
-        # P = (I - K H) P                  (keep it symmetric)
+        # H (sensor state, should just reflect x, y, yaw)
+        H = np.eye(3)
+
+        # nu (distance between tag reading and expected loc)
+        nu = z - H @ self.s
+        nu[2] = utils.wrap_to_pi(nu[2]) 
+
+        pos_jump = float(np.hypot(nu[0], nu[1]))
+        yaw_jump = float(abs(nu[2]))
+
+        # S (how big of an error do we expect given expected noise and uncertainty)
+        S = H @ self.P @ H.T + R
+
+        # mahalonobis gate (error in expected errors)
+        # consistency of tag
+        d2 = float(nu @ np.linalg.solve(S, nu))
+        if d2 > cfg.EKF_GATE: # if incosistent, reject
+            return Correction("rejected", pos_jump, yaw_jump)
+        
+        # K (gain, how much we trust error)
+        # big P -> large cov, unsure
+        # small R -> good tag
+        K = self.P @ H.T @ np.linalg.inv(S)
+
+        # s (update state)
+        self.s = self.s + K @ nu
+        self.s[2] = utils.wrap_to_pi(self.s[2])
+
+        # P (update uncertainty (should decrease since we got more info))
+        self.P = (np.eye(3) - K @ H) @ self.P
+        self.P = 0.5 * (self.P + self.P.T) # symmetrize
 
         pos_jump = 0.0
         yaw_jump = 0.0
@@ -175,9 +251,9 @@ class EKFEstimator(Estimator):
 
     def _measurement_noise(self, rng):
         # R for a tag at distance rng (m)
-        sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng # (and yaw)
-        # return np.diag([...])
-        raise NotImplementedError
+        sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng
+        sigma_yaw = cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * rng
+        return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
 
     @property
     def pos_std(self):
