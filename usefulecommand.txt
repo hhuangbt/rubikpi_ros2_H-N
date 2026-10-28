@@ -92,3 +92,6 @@ cp -a ~/rubikpi_ros2_H-N ~/rubikpi_ros2_H-N.bak
 find .git/objects -type f -empty -print -delete
 git fetch origin
 git status
+
+# run tag pose checker
+python3 -m waypoint_follower.tag_pose_monitor
