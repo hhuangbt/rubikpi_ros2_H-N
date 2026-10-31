@@ -1,0 +1,4 @@
+waypoint,evaluation_time,target_x_m,target_y_m,target_yaw_rad,estimated_x_m,estimated_y_m,estimated_yaw_rad,position_error_m,heading_error_deg,evaluation_method
+1,7.334,1.0,0.0,0.0,0.9749,0.0145,-0.0953,0.02898723857148177,5.460287787596742,pre-switch proxy
+2,17.639,1.0,2.0,3.1416,1.0158,1.9747,-3.0624,0.029828342226815192,4.536983900837282,pre-switch proxy
+3,28.799,0.0,0.0,0.0,-0.0137,0.0266,0.0548,0.02992072860075436,3.139808717316922,final sample; arrival unverified

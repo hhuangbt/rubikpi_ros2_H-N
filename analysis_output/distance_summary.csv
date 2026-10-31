@@ -1,0 +1,2 @@
+duration_s,estimated_translation_m,cumulative_absolute_rotation_rad,cumulative_absolute_rotation_deg,reference_translation_m,difference_from_reference_percent,maximum_log_gap_s
+26.078,5.195017748538365,7.715685307179587,442.0762041524905,5.23606797749979,-0.7839896108649547,0.617
