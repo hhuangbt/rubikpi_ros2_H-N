@@ -20,7 +20,7 @@ def _tag_heading_in_camera(q):
     return math.atan2(-nx, nz)   # counter-clockwise angle from camera-forward
 
 
-def pose_from_tag(tf_msg, tag_world_pose):
+def pose_from_tag(tf_msg, tag_world_pose, robot_yaw=None):
     """
     Estimate the robot pose given seen Tag
     return None if the detection is not trustworthy.
@@ -57,7 +57,10 @@ def pose_from_tag(tf_msg, tag_world_pose):
     rel_x_cam = tz
     rel_y_cam = -tx
 
-    robot_yaw = wrap_to_pi(tag_yaw_world - yaw_cam_tag)
+    if robot_yaw is None:
+        robot_yaw = wrap_to_pi(tag_yaw_world - yaw_cam_tag)
+    else:
+        robot_yaw = wrap_to_pi(robot_yaw + cfg.CAMERA_YAW_IN_BASE)   # gyro heading, not the tag's
     c = math.cos(robot_yaw)
     s = math.sin(robot_yaw)
 
@@ -110,7 +113,7 @@ class TagLocalization:
         self.last_range = None    # distance to the tag used (m)
         self._last_key = None
 
-    def measure_pose(self):
+    def measure_pose(self, robot_yaw=None):
         """
         Return (x, y, yaw, 1) from the nearest valid tag, or None if none is usable.
         Check self.fresh to know whether it is a new measurement.
@@ -135,7 +138,7 @@ class TagLocalization:
                 continue
 
             # estimate robot pose from tag
-            est = pose_from_tag(tf_msg, tag_world_pose)
+            est = pose_from_tag(tf_msg, tag_world_pose, robot_yaw)
             if est is None:
                 continue
 

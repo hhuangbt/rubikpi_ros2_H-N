@@ -112,7 +112,7 @@ class Pose:
         return true if a new fix was accepted.
         """
 
-        result = tag_localizer.measure_pose()
+        result = tag_localizer.measure_pose(self.yaw)
         self.last_vis = result # for CSV logging; None if no usable tag
         if result is None or not tag_localizer.fresh:
             return False

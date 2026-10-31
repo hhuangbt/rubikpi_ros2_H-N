@@ -210,18 +210,19 @@ class EKFEstimator(Estimator):
 
 
     def correct(self, m: Measurement) -> Correction:
-        z = np.array([m.x, m.y, m.yaw])
+        z = np.array([m.x, m.y])
         R = self._measurement_noise(m.range)
 
         # H (sensor state, should just reflect x, y, yaw)
-        H = np.eye(3)
+        H = np.eye(3)[:2]
 
         # nu (distance between tag reading and expected loc)
         nu = z - H @ self.s
-        nu[2] = utils.wrap_to_pi(nu[2]) 
+        # nu[2] = utils.wrap_to_pi(nu[2]) 
 
         pos_jump = float(np.hypot(nu[0], nu[1]))
-        yaw_jump = float(abs(nu[2]))
+        # yaw_jump = float(abs(nu[2]))
+        yaw_jump = float(abs(utils.wrap_to_pi(m.yaw - self.s[2])))
 
         # S (how big of an error do we expect given expected noise and uncertainty)
         S = H @ self.P @ H.T + R
@@ -251,7 +252,8 @@ class EKFEstimator(Estimator):
         # R for a tag at distance rng (m)
         sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng
         sigma_yaw = cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * rng
-        return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
+        # return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
+        return np.diag([sigma_pos ** 2, sigma_pos ** 2])
 
     @property
     def pos_std(self):

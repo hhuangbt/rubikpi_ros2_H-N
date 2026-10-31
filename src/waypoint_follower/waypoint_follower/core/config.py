@@ -28,7 +28,7 @@ TAG_FILTER_ALPHA = 1.0                  # how much to smooth
 TAG_DISTANCE_LIMIT = 2.0                # m, ignore tags farther than this
 MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
 
-MAX_TAG_BEARING = math.radians(10)     # ignore tags further than this off the camera axis
+MAX_TAG_BEARING = math.radians(15)     # ignore tags further than this off the camera axis
 MAX_TURN_RATE_FOR_TAG = 0.3            # rad/s, ignore tag fixes while turning faster
 SPEED_GAIN = ((0.12, 1.0), (0.35, 1.0))  # commanded v -> true/believed distance
 
@@ -105,4 +105,4 @@ EKF_R_POS_BASE = 0.01           # m,   tag position std dev at range 0    (measu
 EKF_R_POS_PER_M = 0.03          # m per m of range
 EKF_R_YAW_BASE = 0.02           # rad, tag yaw std dev at range 0
 EKF_R_YAW_PER_M = 0.04          # rad per m of range
-EKF_GATE = 11.34                # chi-square threshold, 3 dof, 99%
+EKF_GATE = 9.21                # chi-square threshold, 3 dof, 99%
