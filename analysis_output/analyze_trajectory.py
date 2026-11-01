@@ -1,6 +1,5 @@
 # pip install numpy pandas matplotlib
 # python rubikpi_ros2_H-N/analysis_output/analyze_trajectory.py rubikpi_ros2_H-N/tests/nishanth_vid1.csv --meters-per-unit 1
-
 """
 Trajectory analysis for the HW2 CSV log.
 
@@ -20,6 +19,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 
 REQUIRED_COLUMNS = ["time", "x", "y", "yaw", "target_x", "target_y", "target_yaw"]
 
@@ -194,7 +194,7 @@ def report_pose_1sec(t, elapsed, xy, yaw, reference, goals, out):
         "yaw_rad": yaws,
     }).to_csv(out / "pose_1sec.csv", index=False)
 
-    fig, ax = plt.subplots(figsize=(7, 6))
+    fig, ax = plt.subplots(figsize=(7.5, 7.5))
     ax.plot(reference[:, 0], reference[:, 1], "--", color="gray", label="Waypoint reference")
     ax.plot(xy[:, 0], xy[:, 1], color="steelblue", alpha=0.45, linewidth=1,
             label="Logged estimated trajectory")
@@ -216,10 +216,18 @@ def report_pose_1sec(t, elapsed, xy, yaw, reference, goals, out):
         color="darkred", width=0.004, alpha=0.7,
     )
 
+    # pad the view around everything drawn, like the arena map, so nothing sits on the edge
+    pts = np.vstack([xy, reference, goals])
+    pad = 0.125 * max(float(np.ptp(pts, axis=0).max()), 0.5)
+    ax.set_xlim(pts[:, 0].min() - pad, pts[:, 0].max() + pad)
+    ax.set_ylim(pts[:, 1].min() - pad, pts[:, 1].max() + pad)
+
+    ax.xaxis.set_major_locator(MultipleLocator(0.25))     # x ticks every 0.25 m
     ax.set(xlabel="x (m)", ylabel="y (m)", title="Estimated trajectory: 1-second pose dots")
     ax.set_aspect("equal", adjustable="box")
     ax.grid(alpha=0.25)
-    ax.legend(fontsize=8)
+    # boxed legend in the top-left corner (the padding above leaves it clear of the path)
+    ax.legend(fontsize=7, loc="upper left", frameon=True, framealpha=0.9)
     save_fig(fig, "trajectory_1sec", out)
 
 
