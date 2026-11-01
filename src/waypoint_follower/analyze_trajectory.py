@@ -1,5 +1,5 @@
 # pip install numpy pandas matplotlib
-# python analyze_trajectory.py hw2_trajectory_20261031_213641.csv --meters-per-unit 1
+# python src/waypoint_follower/analyze_trajectory.py nishanth_vid1.csv --meters-per-unit 1
 
 import argparse
 from pathlib import Path
