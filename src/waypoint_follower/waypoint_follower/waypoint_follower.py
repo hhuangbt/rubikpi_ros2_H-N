@@ -239,7 +239,7 @@ class HW2WaypointFollower(Node):
         super().destroy_node()
 
 
-def read_waypoints_from_file(file_name: str = "hw2_waypoints.txt"):
+def read_waypoints_from_file(file_name: str = "hw3_combined.txt"):
     path = file_name if os.path.isabs(file_name) else os.path.join(WAYPOINT_DIR, file_name)
     waypoints = []
 
@@ -257,7 +257,7 @@ def read_waypoints_from_file(file_name: str = "hw2_waypoints.txt"):
 def main(args=None):
     rclpy.init(args=args)
 
-    waypoints = read_waypoints_from_file("hw2_waypoints.txt")
+    waypoints = read_waypoints_from_file("hw3_square.txt")
 
     waypoints = utils.feet_to_meters(waypoints)
 
