@@ -1,0 +1,8 @@
+# HW3 square, 8 x 8 ft, one lap. Start at (0, 0) facing +x.
+# x_ft, y_ft, theta_rad (theta = heading of the next leg, so the robot
+# turns at each corner and then drives straight)
+0, 0, 0
+8, 0, 1.570796
+8, 8, 3.141593
+0, 8, -1.570796
+0, 0, 0

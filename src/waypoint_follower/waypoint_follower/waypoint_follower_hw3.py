@@ -259,6 +259,8 @@ def main(args=None):
 
     waypoints = read_waypoints_from_file("hw2_waypoints.txt")
 
+    waypoints = utils.feet_to_meters(waypoints)
+
     node = HW2WaypointFollower(waypoints=waypoints)
 
     try:
