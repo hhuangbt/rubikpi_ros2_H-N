@@ -116,9 +116,9 @@ WHEEL_BASE = 0.127                  # m, real wheel base (no skid multiplier)
 
 # (deadzone, slope): command = deadzone + |wheel speed| / slope
 # starting values from old calibration (stage C + spin rate)
-WHEEL_DRIVE_LEFT = (0.05, 1.42)
-WHEEL_DRIVE_RIGHT = (0.037, 1.89)
-WHEEL_TURN_LEFT = (0.20, 0.93)
-WHEEL_TURN_RIGHT = (0.20, 0.93)
+WHEEL_DRIVE_LEFT = (0.064, 1.777)
+WHEEL_DRIVE_RIGHT = (0.063, 1.842)
+WHEEL_TURN_LEFT = (0.188, 0.848)
+WHEEL_TURN_RIGHT = (0.188, 0.848)
 
-TURN_RATE = 0.8                     # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)
+TURN_RATE = 1.2                    # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)

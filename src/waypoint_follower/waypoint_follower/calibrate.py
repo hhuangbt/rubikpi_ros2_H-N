@@ -49,6 +49,7 @@ from waypoint_follower.estimation.tag_localization import pose_from_tag
 TWO_PI = 2.0 * math.pi
 COAST = 0.10          # s, same idea as cfg.COAST_TIME
 SETTLE = 0.6          # s, ignore the first part of a raw-command run (motors spinning up)
+RUN_DIST = 0.35       # m, how far each stage C / F run drives (then it comes back)
 
 
 # ---------------------------------------------------------------- pure analysis
@@ -74,6 +75,15 @@ def spin_scale(gyro_total, yaw_before, yaw_after):
     k = round((gyro_total - d) / TWO_PI)
     true_total = d + TWO_PI * k
     return true_total, true_total / gyro_total
+
+
+def bearing_to_tag(fix):
+    """
+    Angle from the robot's heading to the tag (left +), from a fix (x, y, yaw, ...) with the
+    tag at (0, 0). The tag's orientation is used to get both x, y and yaw, and the errors
+    cancel here, so this is as good as the camera's own bearing to the tag.
+    """
+    return utils.wrap_to_pi(math.atan2(-fix[1], -fix[0]) - fix[2])
 
 
 def fit_deadzone(points):
@@ -429,7 +439,7 @@ class Calibrator(Node):
         self.spin(g0 - self.yaw_int)
         rep['D'] = dict(rows=sorted(rows, key=lambda r: r['gyro_deg']))
 
-    def raw_run(self, left, right, seconds, min_range=0.6):
+    def raw_run(self, left, right, seconds, min_range=0.45):
         """
         Hold raw motor commands for `seconds` (no wheel model involved). Records tag fixes and the
         gyro rate after the motors have spun up. Stops early if driving too close to the tag.
@@ -467,22 +477,37 @@ class Calibrator(Node):
         drive_rows, turn_rows = [], []
 
         for c in drive_cmds:
+            forward_time = None
             for direction in (1.0, -1.0):
                 if direction > 0:
                     self.realign()
-                before, _ = self.ref_fix(2.0)
+                elif forward_time is None:      # forward run didn't happen: backing up would only lose the tag
+                    drive_rows.append(dict(cmd=c, dir=direction, error='skipped (no forward run)'))
+                    continue
+                before, _ = self.ref_fix(3.0)
                 if before is None:
                     drive_rows.append(dict(cmd=c, dir=direction, error='tag not visible before'))
                     continue
-                fixes, t0, t1, rates = self.raw_run(direction * c, direction * c, 2.5)
-                v, n = run_speed(fixes, t0, t1, before[2])
-                if v is None:
-                    after, _ = self.ref_fix(2.0)      # fallback: at-rest displacement over the run time
+                # forward: about RUN_DIST, using the current model's speed guess (1.2-2.5 s)
+                # back up for as long as it drove forward, so it ends where this command level started
+                guess = abs(self.kin.from_wheels(c, c)[0])
+                run_time = min(2.5, max(1.2, RUN_DIST / guess)) if guess > 0.02 else 2.5
+                seconds = run_time if direction > 0 else forward_time
+                fixes, t0, t1, rates = self.raw_run(direction * c, direction * c, seconds)
+                if direction > 0:
+                    forward_time = t1 - t0
+                # direction of travel from the fixes themselves (not the tag's unreliable orientation)
+                travel = math.atan2(fixes[-1][2] - before[1], fixes[-1][1] - before[0]) if fixes else 0.0
+                v, n = run_speed(fixes, t0, t1, travel)
+                if v is not None:
+                    v *= direction
+                else:
+                    after, _ = self.ref_fix(3.0)      # fallback: at-rest displacement over the run time
                     if after is None:
                         drive_rows.append(dict(cmd=c, dir=direction, error='tag lost'))
                         continue
-                    dx, dy = after[0] - before[0], after[1] - before[1]
-                    v = (dx * math.cos(before[2]) + dy * math.sin(before[2])) / max(t1 - t0 - 0.2, 0.1)
+                    moved = math.hypot(after[0] - before[0], after[1] - before[1])
+                    v = direction * moved / max(t1 - t0 - 0.2, 0.1)
                 w = st.fmean(rates) if rates else 0.0
                 row = dict(cmd=c, dir=direction, v=v, omega=w,
                            v_left=v - w * b / 2, v_right=v + w * b / 2, n_fixes=n)
@@ -509,7 +534,7 @@ class Calibrator(Node):
             stalled_turn=[r['cmd'] for r in turn_rows if abs(r['omega']) <= 0.1],
         )
 
-    def realign(self, tol=math.radians(17)):
+    def realign(self, tol=math.radians(10)):
         """
         Get the tag back in view. The robot cannot turn finer than ~10-15 deg (the turn
         overshoots), so the goal is only 'roughly facing the tag', not an exact heading:
@@ -520,7 +545,7 @@ class Calibrator(Node):
             if fx is None:
                 err = utils.wrap_to_pi(self.gyro_ref - self.yaw_int)   # tag lost: go by the gyro
             else:
-                err = utils.wrap_to_pi(self.heading_ref - fx[2])
+                err = bearing_to_tag(fx)
                 if abs(err) < tol:
                     return True
             self.spin(err)
@@ -544,7 +569,7 @@ class Calibrator(Node):
             if time.time() - last_msg > 5.0:
                 last_msg = time.time()
                 self.get_logger().info(
-                    f'Waiting to see tag {self.tag_id}: face the camera at it, 1.5-2 m away, tag square-on '
+                    f'Waiting to see tag {self.tag_id}: face the camera at it, 1.1-1.4 m away, tag square-on '
                     f'({n}/3 fixes)')
             time.sleep(0.05)
         return False
@@ -556,15 +581,17 @@ class Calibrator(Node):
         if before is None:
             rep['C'] = dict(error='tag not visible')
             return
-        dist = min(1.0, before[3] - 0.45)
-        if dist < 0.5:
-            rep['C'] = dict(error=f'too close to the tag (range {before[3]:.2f} m); start >= 1.5 m away')
+        dist = min(RUN_DIST, before[3] - 0.45)
+        if dist < 0.25:
+            rep['C'] = dict(error=f'too close to the tag (range {before[3]:.2f} m); start >= 0.8 m away')
             return
         # The real run slows to V_MIN near each goal, so the low speeds matter most.
         speeds = [0.12, 0.35] if self.quick else [0.12, 0.2, 0.28, 0.35]
         for v in speeds:
             for name, d in (('fwd', dist), ('back', -dist)):
-                b, _ = self.ref_fix(2.5)
+                if name == 'fwd':
+                    self.realign()
+                b, _ = self.ref_fix(3.0)
                 if b is None:
                     out[f'{name}_{v}'] = dict(error='tag lost before')
                     continue
