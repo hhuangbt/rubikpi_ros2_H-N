@@ -28,7 +28,7 @@ TAG_FILTER_ALPHA = 1.0                  # how much to smooth
 TAG_DISTANCE_LIMIT = 2.0                # m, ignore tags farther than this
 MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
 
-MAX_TAG_BEARING = math.radians(15)     # ignore tags further than this off the camera axis
+MAX_TAG_BEARING = math.radians(15.0)     # ignore tags further than this off the camera axis
 MAX_TURN_RATE_FOR_TAG = 0.3            # rad/s, ignore tag fixes while turning faster
 SPEED_GAIN = ((0.12, 1.0), (0.35, 1.0))  # commanded v -> true/believed distance
 
@@ -72,7 +72,7 @@ TURN_TIMEOUT = 8.0      # s
 # ---------------------------------------------------------------
 RHO_TOLERANCE = 0.03        # m
 YAW_FINAL_TOLERANCE = 0.15  # rad
-POSE_TIMEOUT = 12.0         # s
+POSE_TIMEOUT = 100.0         # s
 
 K_RHO = 0.75
 K_ALPHA = 1.4
@@ -93,7 +93,7 @@ MAX_CONTROL_LOOPS = 3
 # Estimators
 # ---------------------------------------------------------------
 ESTIMATOR = "ekfslam"
-TAG_IDS = [0, 1, 2, 3, 4, 5, 6, 7]
+TAG_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
 # ---------------------------------------------------------------
 # Kalman estimator
@@ -111,7 +111,7 @@ EKF_GATE = 9.21                 # chi-square threshold, 3 dof, 99%
 # ---------------------------------------------------------------
 # Wheel model 
 # ---------------------------------------------------------------
-WHEEL_MODEL = "deadzone"
+WHEEL_MODEL = "ratio"
 WHEEL_BASE = 0.127                  # m, real wheel base (no skid multiplier)
 
 # (deadzone, slope): command = deadzone + |wheel speed| / slope
@@ -122,3 +122,4 @@ WHEEL_TURN_LEFT = (0.188, 0.848)
 WHEEL_TURN_RIGHT = (0.188, 0.848)
 
 TURN_RATE = 1.2                    # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)
+WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (skid steer); HW2's ratio model used 0.60

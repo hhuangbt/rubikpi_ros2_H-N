@@ -16,7 +16,7 @@ from waypoint_follower.core import config as cfg, kinematics, utils
 from waypoint_follower.estimation import localization
 from waypoint_follower.control.drive import Drive
 # from waypoint_follower.control.trajectories import TrajectoriesHW2
-from waypoint_follower.control.trajectories import TrajectoriesHW3
+from waypoint_follower.control.trajectories import TrajectoriesHW3, TrajectoriesHW2
 from waypoint_follower.estimation.tag_localization import TagLocalization
 
 
@@ -45,7 +45,7 @@ class HW2WaypointFollower(Node):
         self.drive = Drive(self, self.kinematics)
         self.pose = localization.Pose()
         # self.traj = TrajectoriesHW2(self)
-        self.traj = TrajectoriesHW3(self)
+        self.traj = TrajectoriesHW2(self)
 
         # Initialize pose from first waypoint.
         node_x, node_y, node_theta = self.waypoints[0]

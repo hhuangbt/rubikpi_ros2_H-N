@@ -12,9 +12,11 @@ class WheelModel:
       motor commands -> wheel speeds -> body (v, omega)      (from_wheels, FK)
     """
 
-    def __init__(self, width):
+    def __init__(self, width, drive_width=None):
         self.motor_cmd_max = 0.5
         self.width = width          # m, track width the body/wheel split uses
+        # m, track width for steering while driving (skid steer: much wider than the real one)
+        self.drive_width = width if drive_width is None else drive_width
         self.turn_cmd = 0.35        # motor command for in-place turns (subclasses may override)
 
     # information to send to the motors controlling wheels
@@ -25,8 +27,9 @@ class WheelModel:
         # v_L = v - omega * (w/2)
         # v_r = v + omega * (w/2)
         # w is track width, v is velocity, omega is angular velocity
-        v_left = v - omega * (self.width / 2)
-        v_right = v + omega * (self.width / 2)
+        width = self.width if v == 0.0 else self.drive_width
+        v_left = v - omega * (width / 2)
+        v_right = v + omega * (width / 2)
         return self._speeds_to_cmds(v_left, v_right, turning=(v == 0.0))
 
     # information received from the motors controlling wheels
@@ -35,9 +38,16 @@ class WheelModel:
         # using diff drive model
         # from cmds calculate wheel v and omega
         v_left, v_right = self._cmds_to_speeds(left_cmd, right_cmd)
+        width = self.width if self._is_turn(left_cmd, right_cmd) else self.drive_width
         v = (v_right + v_left) / 2
-        omega = (v_right - v_left) / self.width
+        omega = (v_right - v_left) / width
         return v, omega
+
+    @staticmethod
+    def _is_turn(left_cmd, right_cmd):
+        # an in-place turn sends equal and opposite commands (to_wheels with v = 0);
+        # a hard steer while driving can also have opposite signs, but not equal sizes
+        return left_cmd * right_cmd < 0.0 and abs(left_cmd + right_cmd) < 1e-6
 
     def _speeds_to_cmds(self, v_left, v_right, turning):
         raise NotImplementedError
@@ -89,13 +99,15 @@ class DeadzoneKinematics(WheelModel):
 
     each wheel needs "deadzone" of command before it moves
     speeds up by "slope" m/s per unit of command:
+
         command = sign(v_wheel) * (deadzone + |v_wheel| / slope)
 
-    Separate (deadzone, slope) per wheel for driving, and another pair for turning in place.
+    Separate (deadzone, slope) per wheel for driving, and another pair for turning in
+    place.
     """
 
     def __init__(self):
-        super().__init__(width=cfg.WHEEL_BASE)
+        super().__init__(width=cfg.WHEEL_BASE, drive_width=cfg.WHEEL_BASE_DRIVE)
 
         self.drive_left = cfg.WHEEL_DRIVE_LEFT      # (deadzone, slope)
         self.drive_right = cfg.WHEEL_DRIVE_RIGHT
@@ -122,8 +134,8 @@ class DeadzoneKinematics(WheelModel):
         return self._speed_to_cmd(v_left, *left), self._speed_to_cmd(v_right, *right)
 
     def _cmds_to_speeds(self, left_cmd, right_cmd):
-        # which fit applies: wheels turning opposite ways = turning in place
-        turning = left_cmd * right_cmd < 0.0
+        # which fit applies: equal and opposite commands = turning in place
+        turning = self._is_turn(left_cmd, right_cmd)
         left, right = (self.turn_left, self.turn_right) if turning else (self.drive_left, self.drive_right)
         return self._cmd_to_speed(left_cmd, *left), self._cmd_to_speed(right_cmd, *right)
 
