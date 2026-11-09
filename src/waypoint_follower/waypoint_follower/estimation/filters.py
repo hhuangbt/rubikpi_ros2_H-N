@@ -46,6 +46,18 @@ class Estimator:
         # correct if apriltag given measurement
         raise NotImplementedError
 
+    def observe(self, tag_id, z, R) -> Correction:
+        # SLAM: one tag seen at z (robot frame, [forward, left]) with noise R
+        raise NotImplementedError
+
+    def _measurement_noise(self, rng):
+        # R for a tag at distance rng (m)
+        raise NotImplementedError
+
+    def landmark_map(self):
+        # SLAM only: {tag_id: (position (2,), covariance (2, 2))}; empty for non-SLAM estimators
+        return {}
+
 
 # estimator classes live in their own files (imported here, after the shared types above)
 from filter_classes import current_estimator, ekf_estimator, ekf_slam

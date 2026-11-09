@@ -50,7 +50,7 @@ class TrajectoriesHW2:
         rclpy.spin_once(self.node, timeout_sec=0.01)
         if self.node.pose.fuse_tags(self.node.tag_localizer, self.node.get_logger()):
             self.vision_applied = True
-        self.node.log_pose(self.node.pose.last_vis)
+        self.node.log_pose()
 
     # def turn_to_heading(self, target_heading):
     #     """
@@ -141,7 +141,7 @@ class TrajectoriesHW2:
         start_time = last_time
 
         node.get_logger().info(
-            f'[HW2] HW1-style turning to heading {target_heading:.3f} rad'
+            f'turning to heading {target_heading:.3f} rad'
         )
 
         while rclpy.ok():
@@ -193,7 +193,7 @@ class TrajectoriesHW2:
                 f'moving={moving}, '
                 f'cmd={turn_cmd:.3f}, '
                 f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
-                f'tags={getattr(node, "tags_seen", 0)}, '
+                # f'tags={getattr(node, "tags_seen", 0)}, '
                 f'loop_dt={dt*1000:.0f}ms, '
                 f'imu_age={(now - node.pose.last_wall)*1000:.0f}ms, '
                 f'dropped={node.pose.dropped}'
@@ -334,8 +334,7 @@ class TrajectoriesHW2:
                 f'yaw={node.pose.yaw:.2f}, rho={rho:.3f}, '
                 f'alpha={alpha:.3f}, beta={beta:.3f}, '
                 f'v={v_cmd:.3f}, w={omega_cmd:.3f}, '
-                f'L={left_cmd:.3f}, R={right_cmd:.3f}, '
-                f'tags={getattr(node, "tags_seen", 0)}'
+                f'L={left_cmd:.3f}, R={right_cmd:.3f}'
             )
 
         node.drive.stop_robot(cfg.PAUSE_TIME)

@@ -8,6 +8,17 @@ from waypoint_follower.core import config as cfg
 from waypoint_follower.core.utils import wrap_to_pi
 
 from geometry_msgs.msg import PoseStamped
+from dataclasses import dataclass
+
+import numpy as np
+
+
+@dataclass
+class TagObservation:
+    tag_id: int
+    z: np.ndarray        # (2, 1): tag position from the robot centre, [forward, left] (m)
+    range: float         # m, camera to tag
+    bearing: float       # rad, left of the camera axis is positive
 
 # nz must be below this for a tag to count as seen from the front (see pose_from_tag).
 MAX_FACING = -math.cos(cfg.MAX_VIEW_ANGLE)
@@ -113,75 +124,77 @@ class TagLocalization:
         self.last_range = None    # distance to the tag used (m)
         self._last_key = None
 
-    def measure_pose(self, robot_yaw=None):
-        """
-        Return (x, y, yaw, 1) from the nearest valid tag, or None if none is usable.
-        Check self.fresh to know whether it is a new measurement.
+        self._last_stamp = {}     # tag_id -> stamp of the detection already handed out
 
-        Should be called whenever a tag is visible
-        """
-        candidates = []  # (range, tag_id, (x, y, yaw), stamp_key)
+    # def measure_pose(self, robot_yaw=None):
+    #     """
+    #     Return (x, y, yaw, 1) from the nearest valid tag, or None if none is usable.
+    #     Check self.fresh to know whether it is a new measurement.
 
-        # iterate over our possible tags
-        for tag_id, tag_world_pose in cfg.TAG_MAP.items():
-            tag_frame = f"{cfg.TAG_FRAME_PREFIX}{tag_id}"
-            try:
-                tf_msg = self.tf_buffer.lookup_transform(
-                    cfg.CAMERA_FRAME, tag_frame, rclpy.time.Time()  # type: ignore
-                )
-            except Exception:
-                continue
+    #     Should be called whenever a tag is visible
+    #     """
+    #     candidates = []  # (range, tag_id, (x, y, yaw), stamp_key)
 
-            stamp = tf_msg.header.stamp
-            age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(stamp)).nanoseconds * 1e-9  # type: ignore
-            if age > cfg.MAX_TAG_AGE:
-                continue
+    #     # iterate over our possible tags
+    #     for tag_id, tag_world_pose in cfg.GROUND_TRUTH_MAP.items():
+    #         tag_frame = f"{cfg.TAG_FRAME_PREFIX}{tag_id}"
+    #         try:
+    #             tf_msg = self.tf_buffer.lookup_transform(
+    #                 cfg.CAMERA_FRAME, tag_frame, rclpy.time.Time()  # type: ignore
+    #             )
+    #         except Exception:
+    #             continue
 
-            # estimate robot pose from tag
-            est = pose_from_tag(tf_msg, tag_world_pose, robot_yaw)
-            if est is None:
-                continue
+    #         stamp = tf_msg.header.stamp
+    #         age = (self.node.get_clock().now() - rclpy.time.Time.from_msg(stamp)).nanoseconds * 1e-9  # type: ignore
+    #         if age > cfg.MAX_TAG_AGE:
+    #             continue
 
-            # collect all candidate positions
-            candidates.append(
-                (tf_msg.transform.translation.z, tag_id, est, (stamp.sec, stamp.nanosec))
-            )
+    #         # estimate robot pose from tag
+    #         est = pose_from_tag(tf_msg, tag_world_pose, robot_yaw)
+    #         if est is None:
+    #             continue
 
-        self.last_ids = []
-        if not candidates:
-            self.fresh = False
-            return None
+    #         # collect all candidate positions
+    #         candidates.append(
+    #             (tf_msg.transform.translation.z, tag_id, est, (stamp.sec, stamp.nanosec))
+    #         )
+
+    #     self.last_ids = []
+    #     if not candidates:
+    #         self.fresh = False
+    #         return None
 
 
-        rng, tag_id, raw_pose, stamp_key = min(candidates, key=lambda c: c[0])
-        self.last_ids = [tag_id]
-        self.last_range = rng
+    #     rng, tag_id, raw_pose, stamp_key = min(candidates, key=lambda c: c[0])
+    #     self.last_ids = [tag_id]
+    #     self.last_range = rng
 
-        key = (tag_id, stamp_key)
-        self.fresh = key != self._last_key
-        self._last_key = key
-        if not self.fresh and self.filtered_pose is not None:
-            fx, fy, fyaw = self.filtered_pose
-            return fx, fy, fyaw, 1
+    #     key = (tag_id, stamp_key)
+    #     self.fresh = key != self._last_key
+    #     self._last_key = key
+    #     if not self.fresh and self.filtered_pose is not None:
+    #         fx, fy, fyaw = self.filtered_pose
+    #         return fx, fy, fyaw, 1
 
-        gap = self.last_visual_time is None or time.time() - self.last_visual_time > cfg.MAX_TAG_AGE
-        # TAG_FILTER_ALPHA >= 1.0 means no smoothing (use the raw measurement).
-        if self.filtered_pose is None or gap or cfg.TAG_FILTER_ALPHA >= 1.0:
-            self.filtered_pose = raw_pose
-        else:
-            old_x, old_y, old_yaw = self.filtered_pose
-            a = cfg.TAG_FILTER_ALPHA
-            x, y, yaw = raw_pose
-            self.filtered_pose = (
-                (1.0 - a) * old_x + a * x,
-                (1.0 - a) * old_y + a * y,
-                wrap_to_pi(old_yaw + a * wrap_to_pi(yaw - old_yaw)),
-            )
+    #     gap = self.last_visual_time is None or time.time() - self.last_visual_time > cfg.MAX_TAG_AGE
+    #     # TAG_FILTER_ALPHA >= 1.0 means no smoothing (use the raw measurement).
+    #     if self.filtered_pose is None or gap or cfg.TAG_FILTER_ALPHA >= 1.0:
+    #         self.filtered_pose = raw_pose
+    #     else:
+    #         old_x, old_y, old_yaw = self.filtered_pose
+    #         a = cfg.TAG_FILTER_ALPHA
+    #         x, y, yaw = raw_pose
+    #         self.filtered_pose = (
+    #             (1.0 - a) * old_x + a * x,
+    #             (1.0 - a) * old_y + a * y,
+    #             wrap_to_pi(old_yaw + a * wrap_to_pi(yaw - old_yaw)),
+    #         )
 
-        self.last_visual_time = time.time()
-        fx, fy, fyaw = self.filtered_pose
-        self._publish_pose(fx, fy, fyaw)
-        return fx, fy, fyaw, 1
+    #     self.last_visual_time = time.time()
+    #     fx, fy, fyaw = self.filtered_pose
+    #     self._publish_pose(fx, fy, fyaw)
+    #     return fx, fy, fyaw, 1
 
     def _publish_pose(self, x, y, yaw):
         msg = PoseStamped()
@@ -197,3 +210,59 @@ class TagLocalization:
         msg.pose.orientation.w = math.cos(yaw / 2.0)
 
         self.pose_pub.publish(msg)
+
+    def measure_tags(self):
+        """
+        Every tag that has been newly detected since last call
+        DOES NOT BASE OFF OF HARDCODED TAG LOCATIONS OR ASSUMES ANY NUMBER OF TAGS
+            does assume the tags will have ids that could be between 1-7, however
+        """
+        observations = []
+        now = self.node.get_clock().now()
+
+        for tag_id in cfg.TAG_IDS:
+            try:
+                tf_msg = self.tf_buffer.lookup_transform(
+                    cfg.CAMERA_FRAME, 
+                    f"{cfg.TAG_FRAME_PREFIX}{tag_id}", 
+                    rclpy.time.Time()  # type: ignore
+                )
+            except Exception:
+                continue
+
+            # only new detections, and not stale ones left in buffer
+            stamp = tf_msg.header.stamp
+            stamp_key = (stamp.sec, stamp.nanosec)
+            if self._last_stamp.get(tag_id) == stamp_key:
+                continue
+            age = (now - rclpy.time.Time.from_msg(stamp)).nanoseconds * 1e-9  # type: ignore
+            if age > cfg.MAX_TAG_AGE:
+                continue
+            self._last_stamp[tag_id] = stamp_key
+
+            # does tag loc make sense?
+            tx = tf_msg.transform.translation.x
+            tz = tf_msg.transform.translation.z
+            if tz <= 0.0 or tz > cfg.TAG_DISTANCE_LIMIT:
+                continue
+
+            # does tag bearing make sense?
+            bearing = math.atan2(-tx, tz)
+            if abs(bearing) > cfg.MAX_TAG_BEARING:
+                continue
+
+            q = tf_msg.transform.rotation
+            nz = 1.0 - 2.0 * (q.x * q.x + q.y * q.y)
+            if nz > MAX_FACING:            # seen from behind or too edge-on
+                continue
+
+            # tag position from the camera, then from the robot center
+            tag_range = math.hypot(tx, tz)
+            cam_forward = tag_range * math.cos(bearing)
+            cam_left = tag_range * math.sin(bearing)
+            z = np.array([[cam_forward  + cfg.CAMERA_X_IN_BASE],
+                          [cam_left     + cfg.CAMERA_Y_IN_BASE]])
+
+            observations.append(TagObservation(tag_id, z, tag_range, bearing))
+
+        return observations

@@ -1,9 +1,9 @@
 import math
 
 # ---------------------------------------------------------------
-# AprilTag world map: tag_id -> (x_world, y_world, yaw_world)
+# AprilTag world map (NOT USED, ONLY FOR ERROR CHECKING IN REPORTS)
 # ---------------------------------------------------------------
-TAG_MAP = {
+GROUND_TRUTH_MAP = {
     0: (1.6,  0.0,  math.pi),
     1: (1.0,  2.6, -0.5 * math.pi),
     2: (0.0, -0.45,  0.5 * math.pi),
@@ -92,7 +92,8 @@ MAX_CONTROL_LOOPS = 3
 # ---------------------------------------------------------------
 # Estimators
 # ---------------------------------------------------------------
-ESTIMATOR = "ekf"   # filter fuses IMU, dead reckoning and tags
+ESTIMATOR = "ekfslam"
+TAG_IDS = [0, 1, 2, 3, 4, 5, 6, 7]
 
 # ---------------------------------------------------------------
 # Kalman estimator
@@ -105,4 +106,4 @@ EKF_R_POS_BASE = 0.01           # m,   tag position std dev at range 0    (measu
 EKF_R_POS_PER_M = 0.03          # m per m of range
 EKF_R_YAW_BASE = 0.02           # rad, tag yaw std dev at range 0
 EKF_R_YAW_PER_M = 0.04          # rad per m of range
-EKF_GATE = 9.21                # chi-square threshold, 3 dof, 99%
+EKF_GATE = 9.21                 # chi-square threshold, 3 dof, 99%

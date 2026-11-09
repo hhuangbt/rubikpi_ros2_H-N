@@ -15,7 +15,7 @@ from collections.abc import Callable
 from waypoint_follower.core import config as cfg, kinematics, utils
 from waypoint_follower.estimation import localization
 from waypoint_follower.control.drive import Drive
-from waypoint_follower.control.trajectories_hw2 import TrajectoriesHW2
+from waypoint_follower.control.trajectories import TrajectoriesHW2
 from waypoint_follower.estimation.tag_localization import TagLocalization
 
 
@@ -62,10 +62,6 @@ class HW2WaypointFollower(Node):
             "x",
             "y",
             "yaw",
-            "x_vis",
-            "y_vis",
-            "yaw_vis",
-            "tags_used",
             "target_x",
             "target_y",
             "target_yaw",
@@ -73,6 +69,13 @@ class HW2WaypointFollower(Node):
         self.start_time = time.time()
         self.current_target = (0.0, 0.0, 0.0)
         self.last_log_time = 0.0
+
+        # landmark map snapshots (one row per tag per snapshot), for the SLAM report
+        self.map_path = os.path.join(os.getcwd(), f"hw3_landmarks_{stamp}.csv")
+        self.map_file = open(self.map_path, "w", newline="")
+        self.map_writer = csv.writer(self.map_file)
+        self.map_writer.writerow(["time", "lap", "tag_id", "x", "y", "var_x", "cov_xy", "var_y"])
+        self.lap = 0
 
         # ----------------------------
         # ROS interfaces
@@ -88,18 +91,14 @@ class HW2WaypointFollower(Node):
         self.get_logger().info('Subscribing to: imu_data')
         self.get_logger().info('Publishing to: motor_commands')
         self.get_logger().info(f'Logging trajectory to: {self.log_path}')
+        self.get_logger().info(f'Logging landmark map to: {self.map_path}')
 
     def imu_callback(self, msg):
         raw = msg.angular_velocity.z
         t = msg.header.stamp.sec + (msg.header.stamp.nanosec * 1e-9)
         return self.pose.imu_update(raw, t)
 
-    @property
-    def tags_seen(self):
-        # 1 if the last tag lookup produced a usable pose, else 0 (read by the controllers' logs).
-        return 0 if self.pose.last_vis is None else 1
-
-    def log_pose(self, visual_result):
+    def log_pose(self):
         now = time.time()
         t = now - self.start_time
 
@@ -108,14 +107,6 @@ class HW2WaypointFollower(Node):
 
         self.last_log_time = t
 
-        if visual_result is None:
-            x_vis = ""
-            y_vis = ""
-            yaw_vis = ""
-            tags_used = 0
-        else:
-            x_vis, y_vis, yaw_vis, tags_used = visual_result
-
         tx, ty, tyaw = self.current_target
 
         self.csv_writer.writerow([
@@ -123,15 +114,32 @@ class HW2WaypointFollower(Node):
             f"{self.pose.x:.4f}",
             f"{self.pose.y:.4f}",
             f"{self.pose.yaw:.4f}",
-            x_vis if x_vis == "" else f"{x_vis:.4f}",
-            y_vis if y_vis == "" else f"{y_vis:.4f}",
-            yaw_vis if yaw_vis == "" else f"{yaw_vis:.4f}",
-            tags_used,
             f"{tx:.4f}",
             f"{ty:.4f}",
             f"{tyaw:.4f}",
         ])
         self.log_file.flush()
+
+    def log_landmarks(self):
+        """Write the current landmark map (position + 2x2 covariance per tag), tagged with the lap."""
+        landmarks = self.pose.estimator.landmark_map()
+        if not landmarks:
+            return
+
+        t = time.time() - self.start_time
+        for tag_id, (pos, cov) in sorted(landmarks.items()):
+            self.map_writer.writerow([
+                f"{t:.3f}",
+                self.lap,
+                tag_id,
+                f"{pos[0]:.4f}",
+                f"{pos[1]:.4f}",
+                f"{cov[0, 0]:.6f}",
+                f"{cov[0, 1]:.6f}",
+                f"{cov[1, 1]:.6f}",
+            ])
+        self.map_file.flush()
+        self.get_logger().info(f'Landmark map saved: lap {self.lap}, {len(landmarks)} tags')
 
     def wait_for_imu(self):
         self.get_logger().info('Waiting for IMU data...')
@@ -202,12 +210,25 @@ class HW2WaypointFollower(Node):
                 f'rotation={rot_err:.3f} rad'
             )
 
+            # back at the start point: one lap done, save the map
+            x_start, y_start, _ = self.waypoints[0]
+            if math.hypot(x1 - x_start, y1 - y_start) < 1e-6:
+                self.lap += 1
+                self.log_landmarks()
+
+        # final map (if the run did not end exactly on a lap)
+        x_start, y_start, _ = self.waypoints[0]
+        x_last, y_last, _ = self.waypoints[-1]
+        if math.hypot(x_last - x_start, y_last - y_start) >= 1e-6:
+            self.log_landmarks()
+
         self.drive.stop_robot(1.0)
         self.get_logger().info('All HW2 waypoints completed.')
 
     def destroy_node(self):
         try:
             self.log_file.close()
+            self.map_file.close()
         except Exception:
             pass
         super().destroy_node()

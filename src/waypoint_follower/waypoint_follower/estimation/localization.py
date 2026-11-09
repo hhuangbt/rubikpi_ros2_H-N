@@ -2,7 +2,7 @@ import math
 import time
 
 from waypoint_follower.core import utils, config as cfg
-from waypoint_follower.estimation.filter_classes import Measurement, make_estimator
+from waypoint_follower.estimation.filters import make_estimator
 
 def _speed_gain(speed):
     pts = cfg.SPEED_GAIN
@@ -15,9 +15,9 @@ def _speed_gain(speed):
 
 class Pose:
     """
-    The robot's pose. Owns the IMU bookkeeping (timing, stale checks, gyro bias);
-    the actual state math (predict / correct) is delegated to self.estimator,
-    selected by cfg.ESTIMATOR. x, y, yaw are read and written through it.
+    robot pose
+    contains IMU bookkeeping,
+    the actual state math is in estimator/filters
     """
 
     def __init__(self):
@@ -34,33 +34,23 @@ class Pose:
         self.last_wall = time.time()
 
         self.calib_samples = None
-        self.last_visual_pose = None
-        self.last_vis = None        # latest raw tag measurement, for CSV logging
+        # self.last_visual_pose = None
 
     # x, y, yaw live in the estimator
     @property
-    def x(self):
-        return self.estimator.x
-
+    def x(self): return self.estimator.x
     @x.setter
-    def x(self, value):
-        self.estimator.x = value
+    def x(self, value): self.estimator.x = value
 
     @property
-    def y(self):
-        return self.estimator.y
-
+    def y(self): return self.estimator.y
     @y.setter
-    def y(self, value):
-        self.estimator.y = value
+    def y(self, value): self.estimator.y = value
 
     @property
-    def yaw(self):
-        return self.estimator.yaw
-
+    def yaw(self): return self.estimator.yaw
     @yaw.setter
-    def yaw(self, value):
-        self.estimator.yaw = value
+    def yaw(self, value): self.estimator.yaw = value
 
     def imu_update(self, raw_deg, timestamp):
         if self.calib_samples is not None:
@@ -108,39 +98,35 @@ class Pose:
 
     def fuse_tags(self, tag_localizer, logger):
         """
-        give latest tag measurement to estimator
-        return true if a new fix was accepted.
+        give every newly seen tag to the estimator
+        return true if at least one tag was used.
         """
 
-        result = tag_localizer.measure_pose(self.yaw)
-        self.last_vis = result # for CSV logging; None if no usable tag
-        if result is None or not tag_localizer.fresh:
+        observations = tag_localizer.measure_tags()
+        self.last_vis = None # for CSV logging; (nan, nan, nan, n) when tags were used
+        if not observations:
             return False
 
         if abs(self.yaw_rate) > cfg.MAX_TURN_RATE_FOR_TAG:
             return False
 
-        x_vis, y_vis, yaw_vis, _ = result
-        ids, rng = tag_localizer.last_ids, tag_localizer.last_range
+        used = 0
+        for obs in observations:
+            R = self.estimator._measurement_noise(obs.range)
+            c = self.estimator.observe(obs.tag_id, obs.z, R)
 
-        # convert result to estimator measurement
-        m = Measurement(x_vis, y_vis, yaw_vis, range=rng, tag_id=ids[0])
-        # get correction
-        c = self.estimator.correct(m)
+            if c.status == "rejected":
+                logger.warn(
+                    f'Rejecting tag {obs.tag_id}: rng={obs.range:.2f}, '
+                    f'brg={math.degrees(obs.bearing):+.0f}, jump={c.pos_jump:.2f}, '
+                    f'z=({obs.z[0, 0]:.2f},{obs.z[1, 0]:.2f}), '
+                    f'pose=({self.x:.2f},{self.y:.2f},{self.yaw:.2f})')
+                continue
 
-        if c.status == "rejected":
-            logger.warn(
-                f'Rejecting visual outlier: tags={ids}, rng={rng:.2f}, '
-                f'pos_jump={c.pos_jump:.2f}, yaw_jump={c.yaw_jump:.2f}, '
-                f'vis=({x_vis:.2f},{y_vis:.2f},{yaw_vis:.2f}), '
-                f'pose=({self.x:.2f},{self.y:.2f},{self.yaw:.2f})')
-            return False
-        if c.status == "forced":
-            logger.warn('Two consecutive vision fixes agree but differ from pose; trusting vision.')
+            used += 1
+            logger.info(
+                f'TAG {c.status} id={obs.tag_id}, rng={obs.range:.2f}, '
+                f'brg={math.degrees(obs.bearing):+.0f}, z=({obs.z[0, 0]:.2f}, {obs.z[1, 0]:.2f}), '
+                f'pose=({self.x:.2f}, {self.y:.2f}, {self.yaw:.2f})')
 
-        self.last_visual_pose = (x_vis, y_vis, yaw_vis)
-        logger.info(
-            f'VISION ids={ids}, rng={rng:.2f}, vis=({x_vis:.2f}, {y_vis:.2f}, {yaw_vis:.2f}), '
-            f'fused=({self.x:.2f}, {self.y:.2f}, {self.yaw:.2f})')
-        
-        return True
+        return used > 0
