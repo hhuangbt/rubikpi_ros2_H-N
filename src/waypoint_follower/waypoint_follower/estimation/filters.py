@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 from waypoint_follower.core import utils, config as cfg
 
+from filterpy.kalman import ExtendedKalmanFilter
 
 @dataclass
 class Measurement:
@@ -260,9 +261,62 @@ class EKFEstimator(Estimator):
         """Position uncertainty (m), for the later 'lost, go search' trigger."""
         return float(np.sqrt(max(self.P[0, 0] + self.P[1, 1], 0.0)))
 
+class EKFSlam(Estimator):
+    """
+    Extended Kalman Filter w SLAM
+    """
+
+    def __init__(self):
+        # just reassign to larger np arr when we get more landmarks?
+        self.s = np.zeros(3)                        # [x, y, yaw]
+        self.P = np.diag([cfg.EKF_P0_POS ** 2,      # initial variances
+                          cfg.EKF_P0_POS ** 2,
+                          cfg.EKF_P0_YAW ** 2])
+
+    @property
+    def x(self): return self.s[0]
+    @x.setter
+    def x(self, v): self.s[0] = v
+    
+    @property
+    def y(self): return self.s[1]
+    @y.setter
+    def y(self, v): self.s[1] = v
+    
+    @property
+    def yaw(self): return self.s[2]
+    @yaw.setter
+    def yaw(self, v): self.s[2] = v
+
+    # gyro is around 25 hz
+    def predict_yaw(self, rate, dt):
+        
+
+    # position is around 50 hz
+    def predict_position(self, v, dt):
+        
+    def correct(self, m: Measurement) -> Correction:
+
+    def observe(tag_id, z, R):
+        
+
+    def _measurement_noise(self, rng):
+        # R for a tag at distance rng (m)
+        sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng
+        sigma_yaw = cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * rng
+        # return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
+        return np.diag([sigma_pos ** 2, sigma_pos ** 2])
+
+    @property
+    def pos_std(self):
+        """Position uncertainty (m), for the later 'lost, go search' trigger."""
+        return float(np.sqrt(max(self.P[0, 0] + self.P[1, 1], 0.0)))
+
+
 ESTIMATORS = {
     "current": CurrentEstimator,
     "ekf": EKFEstimator,
+    "ekfslam": EKFSlam,
 }
 
 def make_estimator(name=None) -> Estimator:
