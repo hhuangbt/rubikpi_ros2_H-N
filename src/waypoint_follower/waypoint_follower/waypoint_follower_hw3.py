@@ -15,7 +15,8 @@ from collections.abc import Callable
 from waypoint_follower.core import config as cfg, kinematics, utils
 from waypoint_follower.estimation import localization
 from waypoint_follower.control.drive import Drive
-from waypoint_follower.control.trajectories import TrajectoriesHW2
+# from waypoint_follower.control.trajectories import TrajectoriesHW2
+from waypoint_follower.control.trajectories import TrajectoriesHW3
 from waypoint_follower.estimation.tag_localization import TagLocalization
 
 
@@ -23,6 +24,9 @@ Trajectory = Callable[[float, float, float], None]
 
 WAYPOINT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'waypoints')
 
+
+
+#Maybe we should change the name here
 class HW2WaypointFollower(Node):
     def __init__(self, waypoints: list[tuple[float, float, float]] | None = None):
         super().__init__('hw2_waypoint_follower')
@@ -40,7 +44,8 @@ class HW2WaypointFollower(Node):
         self.kinematics = kinematics.make_kinematics()
         self.drive = Drive(self, self.kinematics)
         self.pose = localization.Pose()
-        self.traj = TrajectoriesHW2(self)
+        # self.traj = TrajectoriesHW2(self)
+        self.traj = TrajectoriesHW3(self)
 
         # Initialize pose from first waypoint.
         node_x, node_y, node_theta = self.waypoints[0]
