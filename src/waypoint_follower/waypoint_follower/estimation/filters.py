@@ -60,7 +60,7 @@ class Estimator:
 
 
 # estimator classes live in their own files (imported here, after the shared types above)
-from filter_classes import current_estimator, ekf_estimator, ekf_slam
+from waypoint_follower.estimation.filter_classes import current_estimator, ekf_estimator, ekf_slam
 
 ESTIMATORS = {
     "current": current_estimator.CurrentEstimator,

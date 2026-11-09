@@ -144,12 +144,12 @@ class EKFSlam(Estimator):
         return Correction("fused", pos_jump, 0.0)
         
 
-    # def _measurement_noise(self, rng):
-    #     # R for a tag at distance rng (m)
-    #     sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng
-    #     sigma_yaw = cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * rng
-    #     # return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
-    #     return np.diag([sigma_pos ** 2, sigma_pos ** 2])
+    def _measurement_noise(self, rng):
+        # R for a tag at distance rng (m)
+        sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng
+        sigma_yaw = cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * rng
+        # return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
+        return np.diag([sigma_pos ** 2, sigma_pos ** 2])
 
     @property
     def pos_std(self):
