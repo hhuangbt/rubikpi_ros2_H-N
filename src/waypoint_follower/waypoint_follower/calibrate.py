@@ -16,6 +16,16 @@ Stages:
   A  stationary   gyro bias + noise, tag-fix noise at this range   (-> EKF_Q_YAW, EKF_R_*)
   B  spins        gyro scale vs tag, turn-rate model, L/R asymmetry (-> gyro scale, tw_multiplier)
   C  straight     speed scale, veer, lateral drift                  (-> forward_speed_mps, right_forward_scale, EKF_Q_POS)
+  D  view angle   tag accuracy vs how far off the camera axis it is
+  F  wheel fit    raw motor commands -> measured wheel speeds; fits the deadzone wheel model
+                  (-> WHEEL_DRIVE_LEFT/RIGHT, WHEEL_TURN_LEFT/RIGHT). Drives ~0.5 m forward/back per
+                  command level toward/away from the tag, then spins in place both ways.
+
+Choose stages (stage A always runs first) and the wheel model used for B/C/D motions:
+  python3 -m waypoint_follower.calibrate --ros-args -p stages:=F -p model:=ratio
+  python3 -m waypoint_follower.calibrate --ros-args -p stages:=CB          # check the fitted model
+Use model:=ratio for the first stage F run: the deadzone values are not fitted yet, and
+realign() needs turns that actually move the robot.
 """
 import json
 import math
@@ -33,11 +43,12 @@ from std_msgs.msg import Float32MultiArray
 
 from waypoint_follower.core import config as cfg
 from waypoint_follower.core import utils
-from waypoint_follower.core.kinematics import Kinematics
+from waypoint_follower.core.kinematics import make_kinematics, RatioKinematics
 from waypoint_follower.estimation.tag_localization import pose_from_tag
 
 TWO_PI = 2.0 * math.pi
 COAST = 0.10          # s, same idea as cfg.COAST_TIME
+SETTLE = 0.6          # s, ignore the first part of a raw-command run (motors spinning up)
 
 
 # ---------------------------------------------------------------- pure analysis
@@ -63,6 +74,42 @@ def spin_scale(gyro_total, yaw_before, yaw_after):
     k = round((gyro_total - d) / TWO_PI)
     true_total = d + TWO_PI * k
     return true_total, true_total / gyro_total
+
+
+def fit_deadzone(points):
+    """
+    points: [(command, wheel speed m/s)] for runs where the wheel moved.
+    Fits speed = slope * (command - deadzone). Returns (deadzone, slope) or None.
+    """
+    if len(points) < 2 or len({round(c, 4) for c, _ in points}) < 2:
+        return None
+    cs = [c for c, _ in points]
+    vs = [v for _, v in points]
+    mc, mv = st.fmean(cs), st.fmean(vs)
+    slope = sum((c - mc) * (v - mv) for c, v in points) / sum((c - mc) ** 2 for c in cs)
+    if slope <= 0:
+        return None
+    deadzone = mc - mv / slope
+    return deadzone, slope
+
+
+def run_speed(fixes, t0, t1, heading):
+    """
+    Robot speed along `heading` during a raw-command run, from the tag fixes taken while it
+    moved at steady speed. A line fit over time: camera latency shifts the line, not its slope.
+    fixes: [(t_stamp, x, y, yaw, rng)]. Returns (speed m/s, n fixes used) or (None, n).
+    """
+    steady = [f for f in fixes if t0 + SETTLE <= f[0] <= t1]
+    if len(steady) < 3:
+        return None, len(steady)
+    c, s = math.cos(heading), math.sin(heading)
+    ts = [f[0] for f in steady]
+    along = [f[1] * c + f[2] * s for f in steady]
+    mt, ma = st.fmean(ts), st.fmean(along)
+    den = sum((t - mt) ** 2 for t in ts)
+    if den <= 0:
+        return None, len(steady)
+    return sum((t - mt) * (a - ma) for t, a in zip(ts, along)) / den, len(steady)
 
 
 def _interp(tl, t, idx):
@@ -116,12 +163,20 @@ class Calibrator(Node):
         self.declare_parameter('tag', 0)
         self.declare_parameter('quick', False)          # fewer repeats
         self.declare_parameter('stationary_s', 20.0)
+        self.declare_parameter('stages', 'DCB')         # stages to run after A, e.g. 'F' or 'CB'
+        self.declare_parameter('model', '')             # wheel model for motions; '' = cfg.WHEEL_MODEL
         self.tag_id = int(self.get_parameter('tag').value)          # type: ignore
         self.quick = bool(self.get_parameter('quick').value)
         self.stationary_s = float(self.get_parameter('stationary_s').value)  # type: ignore
+        self.stages = str(self.get_parameter('stages').value).upper()
+        model = str(self.get_parameter('model').value) or None
 
-        self.kin = Kinematics()
-        self.tag_world = cfg.TAG_MAP[self.tag_id]
+        self.kin = make_kinematics(model)
+        # Every result here is a before/after comparison, so any fixed frame works for the
+        # tag: put it at the origin, facing the robot. (No dependency on the tag map.)
+        self.tag_world = (0.0, 0.0, math.pi)
+        # stage D needs the off-axis fixes that the run-time bearing gate would drop
+        cfg.MAX_TAG_BEARING = math.radians(60)
 
         self.tf_buffer = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
@@ -374,6 +429,86 @@ class Calibrator(Node):
         self.spin(g0 - self.yaw_int)
         rep['D'] = dict(rows=sorted(rows, key=lambda r: r['gyro_deg']))
 
+    def raw_run(self, left, right, seconds, min_range=0.6):
+        """
+        Hold raw motor commands for `seconds` (no wheel model involved). Records tag fixes and the
+        gyro rate after the motors have spun up. Stops early if driving too close to the tag.
+        Returns (fixes, t_start, t_stop, rates).
+        """
+        fixes, seen, rates = [], set(), []
+        t0 = time.time()
+        while time.time() - t0 < seconds:
+            self.motor(left, right)
+            f = self.poll_fix()
+            if f is not None and f[0] not in seen:
+                seen.add(f[0])
+                fixes.append((f[0][0] + f[0][1] * 1e-9,) + f[1:])
+                if left > 0 and right > 0 and f[4] < min_range:
+                    break
+            if time.time() - t0 >= SETTLE:
+                rates.append(self.rate)
+            time.sleep(0.02)
+        t1 = time.time()
+        self.stop(1.0)
+        return fixes, t0, t1, rates
+
+    def stage_f(self, rep):
+        """
+        Fit the deadzone wheel model from raw commands.
+        Driving: both wheels get the same command c. Tag fixes give the robot speed v, the gyro
+        gives the turn rate w it drifts with, and together they split into wheel speeds:
+            v_left = v - w * b / 2,   v_right = v + w * b / 2
+        Turning: wheels get -c / +c. The gyro rate w gives the wheel speed w * b / 2.
+        Each wheel's (command, speed) points are fitted with speed = slope * (command - deadzone).
+        """
+        b = cfg.WHEEL_BASE
+        drive_cmds = [0.12, 0.24] if self.quick else [0.10, 0.14, 0.18, 0.24, 0.30]
+        turn_cmds = [0.25, 0.35] if self.quick else [0.15, 0.20, 0.25, 0.30, 0.35, 0.40]
+        drive_rows, turn_rows = [], []
+
+        for c in drive_cmds:
+            for direction in (1.0, -1.0):
+                if direction > 0:
+                    self.realign()
+                before, _ = self.ref_fix(2.0)
+                if before is None:
+                    drive_rows.append(dict(cmd=c, dir=direction, error='tag not visible before'))
+                    continue
+                fixes, t0, t1, rates = self.raw_run(direction * c, direction * c, 2.5)
+                v, n = run_speed(fixes, t0, t1, before[2])
+                if v is None:
+                    after, _ = self.ref_fix(2.0)      # fallback: at-rest displacement over the run time
+                    if after is None:
+                        drive_rows.append(dict(cmd=c, dir=direction, error='tag lost'))
+                        continue
+                    dx, dy = after[0] - before[0], after[1] - before[1]
+                    v = (dx * math.cos(before[2]) + dy * math.sin(before[2])) / max(t1 - t0 - 0.2, 0.1)
+                w = st.fmean(rates) if rates else 0.0
+                row = dict(cmd=c, dir=direction, v=v, omega=w,
+                           v_left=v - w * b / 2, v_right=v + w * b / 2, n_fixes=n)
+                drive_rows.append(row)
+                self.get_logger().info(f'[F] drive cmd {direction * c:+.2f}: v {v:+.3f} m/s, w {w:+.3f} rad/s ({n} fixes)')
+
+        self.realign()
+        for c in turn_cmds:
+            for direction in (1.0, -1.0):           # left then right, so it ends near the start heading
+                _, t0, t1, rates = self.raw_run(-direction * c, direction * c, 1.5)
+                w = st.fmean(rates) if rates else 0.0
+                turn_rows.append(dict(cmd=c, dir=direction, omega=w, wheel_speed=abs(w) * b / 2))
+                self.get_logger().info(f'[F] turn cmd {direction * c:+.2f}: w {w:+.3f} rad/s')
+        self.realign()
+
+        moved = [r for r in drive_rows if 'v' in r and abs(r['v']) > 0.02]
+        turned = [r for r in turn_rows if abs(r['omega']) > 0.1]
+        rep['F'] = dict(
+            drive=drive_rows, turn=turn_rows,
+            drive_left=fit_deadzone([(r['cmd'], abs(r['v_left'])) for r in moved]),
+            drive_right=fit_deadzone([(r['cmd'], abs(r['v_right'])) for r in moved]),
+            turn_both=fit_deadzone([(r['cmd'], r['wheel_speed']) for r in turned]),
+            stalled_drive=[r['cmd'] for r in drive_rows if 'v' in r and abs(r['v']) <= 0.02],
+            stalled_turn=[r['cmd'] for r in turn_rows if abs(r['omega']) <= 0.1],
+        )
+
     def realign(self, tol=math.radians(17)):
         """
         Get the tag back in view. The robot cannot turn finer than ~10-15 deg (the turn
@@ -481,7 +616,7 @@ def summarize(rep, kin):
         L.append(f"   -> turning 'in place' moves the robot centre {st.fmean(shifts):.0f} cm on average per test; "
                  f"dead reckoning assumes 0")
         rates = [v['mean_rate_rad_s'] for k, v in B.items() if 'scale' in v and k.endswith('360')]
-        if rates:
+        if rates and isinstance(kin, RatioKinematics):
             cmd = kin.turn_cmd
             model = abs(kin.from_wheels(-cmd, cmd)[1])
             true_rate = st.fmean(rates) * mean_scale
@@ -518,6 +653,23 @@ def summarize(rep, kin):
             L.append(f"        v={sp}: scale {st.fmean(x['scale'] for x in vv):.2f}   "
                      f"veer {math.degrees(st.fmean(x['gyro_yaw_per_m'] for x in vv)):+.1f} deg/m (gyro)")
         L.append("      if the scale changes with speed, one forward_speed_mps cannot be right; DR needs a speed-dependent gain")
+    F = rep.get('F', {})
+    if F:
+        L.append("F  wheel fit (raw commands; speed = slope * (command - deadzone))")
+        for r in F['drive']:
+            if 'error' in r:
+                L.append(f"     drive {r['dir'] * r['cmd']:+.2f}: {r['error']}")
+            else:
+                L.append(f"     drive {r['dir'] * r['cmd']:+.2f}: v {r['v']:+.3f} m/s, w {r['omega']:+.3f} rad/s -> "
+                         f"left {r['v_left']:+.3f}, right {r['v_right']:+.3f} m/s ({r['n_fixes']} fixes)")
+        for r in F['turn']:
+            L.append(f"     turn  {r['dir'] * r['cmd']:+.2f}: w {r['omega']:+.3f} rad/s -> wheel {r['wheel_speed']:.3f} m/s")
+        if F['stalled_drive'] or F['stalled_turn']:
+            L.append(f"     did not move (below the deadzone): drive {F['stalled_drive']}, turn {F['stalled_turn']}")
+        for name, key in (('WHEEL_DRIVE_LEFT', 'drive_left'), ('WHEEL_DRIVE_RIGHT', 'drive_right'),
+                          ('WHEEL_TURN_LEFT', 'turn_both'), ('WHEEL_TURN_RIGHT', 'turn_both')):
+            fit = F[key]
+            L.append(f"   -> {name} = ({fit[0]:.3f}, {fit[1]:.3f})" if fit else f"   -> {name}: not enough data to fit")
     L.append('')
     return '\n'.join(L)
 
@@ -544,9 +696,14 @@ def main(args=None):
         if 'std_x' not in rep.get('A', {}):
             print('Tag not seen enough during stage A; not moving the robot. Re-place it and rerun.')
         else:
-            node.stage_d(rep)   # tag accuracy vs viewing angle
-            node.stage_c(rep)   # straight driving, while the tag is still comfortably ahead
-            node.stage_b(rep)
+            if 'D' in node.stages:
+                node.stage_d(rep)   # tag accuracy vs viewing angle
+            if 'C' in node.stages:
+                node.stage_c(rep)   # straight driving, while the tag is still comfortably ahead
+            if 'B' in node.stages:
+                node.stage_b(rep)
+            if 'F' in node.stages:
+                node.stage_f(rep)   # raw-command wheel fit (drives toward/away from the tag)
     except KeyboardInterrupt:
         pass
     finally:

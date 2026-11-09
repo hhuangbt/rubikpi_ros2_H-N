@@ -115,7 +115,7 @@ WHEEL_MODEL = "deadzone"
 WHEEL_BASE = 0.127                  # m, real wheel base (no skid multiplier)
 
 # (deadzone, slope): command = deadzone + |wheel speed| / slope
-# ROUGH starting values from your old calibration (stage C + spin rate); refit them.
+# starting values from old calibration (stage C + spin rate)
 WHEEL_DRIVE_LEFT = (0.05, 1.42)
 WHEEL_DRIVE_RIGHT = (0.037, 1.89)
 WHEEL_TURN_LEFT = (0.20, 0.93)
