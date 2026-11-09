@@ -107,3 +107,18 @@ EKF_R_POS_PER_M = 0.03          # m per m of range
 EKF_R_YAW_BASE = 0.02           # rad, tag yaw std dev at range 0
 EKF_R_YAW_PER_M = 0.04          # rad per m of range
 EKF_GATE = 9.21                 # chi-square threshold, 3 dof, 99%
+
+# ---------------------------------------------------------------
+# Wheel model 
+# ---------------------------------------------------------------
+WHEEL_MODEL = "deadzone"
+WHEEL_BASE = 0.127                  # m, real wheel base (no skid multiplier)
+
+# (deadzone, slope): command = deadzone + |wheel speed| / slope
+# ROUGH starting values from your old calibration (stage C + spin rate); refit them.
+WHEEL_DRIVE_LEFT = (0.05, 1.42)
+WHEEL_DRIVE_RIGHT = (0.037, 1.89)
+WHEEL_TURN_LEFT = (0.20, 0.93)
+WHEEL_TURN_RIGHT = (0.20, 0.93)
+
+TURN_RATE = 0.8                     # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)

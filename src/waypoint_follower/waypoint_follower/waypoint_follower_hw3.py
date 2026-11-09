@@ -37,7 +37,7 @@ class HW2WaypointFollower(Node):
         else:
             self.waypoints = waypoints
 
-        self.kinematics = kinematics.Kinematics()
+        self.kinematics = kinematics.make_kinematics()
         self.drive = Drive(self, self.kinematics)
         self.pose = localization.Pose()
         self.traj = TrajectoriesHW2(self)
