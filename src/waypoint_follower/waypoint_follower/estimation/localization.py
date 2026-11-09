@@ -2,7 +2,7 @@ import math
 import time
 
 from waypoint_follower.core import utils, config as cfg
-from waypoint_follower.estimation.filters import Measurement, make_estimator
+from waypoint_follower.estimation.filter_classes import Measurement, make_estimator
 
 def _speed_gain(speed):
     pts = cfg.SPEED_GAIN
