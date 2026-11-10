@@ -45,7 +45,7 @@ class HW2WaypointFollower(Node):
         self.drive = Drive(self, self.kinematics)
         self.pose = localization.Pose()
         # self.traj = TrajectoriesHW2(self)
-        self.traj = TrajectoriesHW2(self)
+        self.traj = TrajectoriesHW3(self)
 
         # Initialize pose from first waypoint.
         node_x, node_y, node_theta = self.waypoints[0]
