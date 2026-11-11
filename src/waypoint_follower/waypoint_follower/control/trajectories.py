@@ -557,3 +557,20 @@ class TrajectoriesHW3(TrajectoriesHW2):
             self.update_feedback()
 
         node.drive.reset_smoothing()
+
+    def look_around(self, step_deg=45.0):
+        """
+        Turn a full circle in place in steps, stopping after each step to take clean tag fixes.
+        Tags are not used while turning (turn-rate gate in fuse_tags; they are blurred and late anyway).
+        Ends facing the heading it started at.
+        """
+        node = self.node
+        start_yaw = node.pose.yaw
+        steps = int(round(360.0 / step_deg))
+
+        node.get_logger().info(f'Looking around: {steps} steps of {step_deg:.0f} deg')
+
+        self.stop_and_look()                    # what is in front first
+        for k in range(1, steps + 1):
+            self.turn_to_heading(start_yaw + math.radians(step_deg * k))
+            self.stop_and_look()

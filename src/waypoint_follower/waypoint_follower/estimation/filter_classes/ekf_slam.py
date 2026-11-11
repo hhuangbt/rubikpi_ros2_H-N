@@ -84,6 +84,9 @@ class EKFSlam(Estimator):
         self.ekf.Q = np.zeros((n, n))
         self.ekf.Q[2, 2] = cfg.EKF_Q_YAW ** 2 * dt  # gyro noise
 
+        # turning in place shifts the robot centre a bit
+        self.ekf.Q[0, 0] = self.ekf.Q[1, 1] = cfg.EKF_Q_TURN ** 2 * abs(rate) * dt
+
         # x = f(x), P = F P F^T + Q
         self.ekf.predict()  
 
@@ -106,8 +109,11 @@ class EKFSlam(Estimator):
         F[1, 2] = x_delta
 
         u = np.array([np.cos(yaw), np.sin(yaw)])
+        w = np.array([-np.sin(yaw), np.cos(yaw)])       # sideways
+        dist = abs(v) * dt                              # m driven this step (0 when stopped)
         Q = np.zeros((n, n))
-        Q[:2, :2] = cfg.EKF_Q_POS ** 2 * dt * np.outer(u, u)   # speed error along the heading
+        Q[:2, :2] = (cfg.EKF_Q_ALONG ** 2 * dist * np.outer(u, u) +     # speed / start-stop error 
+                     cfg.EKF_Q_ACROSS ** 2 * dist * np.outer(w, w))     # sideways slip
 
         self.ekf.f, self.ekf.F, self.ekf.Q = f, F, Q
         self.ekf.predict()
@@ -118,8 +124,13 @@ class EKFSlam(Estimator):
         # z: tag position relative to the robot centre, shape (2, 1): [forward, left] (m)
         # R: 2x2 measurement noise for this sighting
 
-        # 1. first time we see this tag: add it to the state, nothing to correct yet
+        # 1. first time we see this tag: add it to the state, nothing to correct yet.
+        #    Only from a close, central sighting: a bad first estimate is never fixed later,
+        #    because better sightings then look like outliers to the gate.
         if tag_id not in self.landmarks:
+            fwd, left = z[0, 0], z[1, 0]
+            if np.hypot(fwd, left) > cfg.NEW_TAG_MAX_RANGE or abs(np.arctan2(left, fwd)) > cfg.NEW_TAG_MAX_BEARING:
+                return Correction("waiting", 0.0, 0.0)      # wait for a better view
             self._add_landmark(tag_id, z, R)
             return Correction("added", 0.0, 0.0)
 
@@ -144,12 +155,15 @@ class EKFSlam(Estimator):
         return Correction("fused", pos_jump, 0.0)
         
 
-    def _measurement_noise(self, rng):
-        # R for a tag at distance rng (m)
-        sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng
-        sigma_yaw = cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * rng
-        # return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
-        return np.diag([sigma_pos ** 2, sigma_pos ** 2])
+    def _measurement_noise(self, rng, bearing=0.0):
+        # R for a tag at distance rng (m) and bearing (rad, left +).
+        # Range error lies along the line of sight, bearing error across it;
+        # rotate that ellipse into the robot's [forward, left] frame.
+        sigma_along = cfg.EKF_R_RANGE_BASE + cfg.EKF_R_RANGE_PER_M * rng
+        sigma_across = cfg.EKF_R_POS_BASE + rng * cfg.EKF_R_BEARING
+        c, s = np.cos(bearing), np.sin(bearing)
+        rot = np.array([[c, -s], [s, c]])
+        return rot @ np.diag([sigma_along ** 2, sigma_across ** 2]) @ rot.T
 
     @property
     def pos_std(self):

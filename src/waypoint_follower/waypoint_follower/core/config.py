@@ -26,7 +26,7 @@ CAMERA_YAW_IN_BASE = 0.0
 # ---------------------------------------------------------------
 MAX_TAG_AGE = 0.5                       # s, ignore TF older than this
 TAG_FILTER_ALPHA = 1.0                  # how much to smooth
-TAG_DISTANCE_LIMIT = 2.0                # m, ignore tags farther than this
+TAG_DISTANCE_LIMIT = 2.5                # m, ignore tags farther than this
 MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
 
 MAX_TAG_BEARING = math.radians(60.0)     # ignore tags further than this off the camera axis
@@ -101,13 +101,22 @@ TAG_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 # ---------------------------------------------------------------
 EKF_P0_POS = 0.03               # m,   initial position std dev (how well you place the robot)
 EKF_P0_YAW = math.radians(3.0)  # rad, initial yaw std dev
-EKF_Q_YAW = 0.01                # rad / sqrt(s)  gyro noise      (measure: startup gyro samples)
-EKF_Q_POS = 0.02                # m   / sqrt(s)  speed/slip error (measure: straight-line runs)
+
+EKF_Q_YAW = 0.015                # rad / sqrt(s)  gyro noise      (measure: startup gyro samples)
+EKF_Q_POS = 0.05                # m   / sqrt(s)  speed/slip error (measure: straight-line runs)
 EKF_R_POS_BASE = 0.01           # m,   tag position std dev at range 0    (measure: tag_pose_monitor)
-EKF_R_POS_PER_M = 0.03          # m per m of range
+EKF_R_POS_PER_M = 0.02          # m per m of range
+
 EKF_R_YAW_BASE = 0.02           # rad, tag yaw std dev at range 0
 EKF_R_YAW_PER_M = 0.04          # rad per m of range
 EKF_GATE = 9.21                 # chi-square threshold, 3 dof, 99%
+
+EKF_Q_ALONG = 0.05              # m per sqrt(m driven), speed / start-stop error along the heading
+EKF_Q_ACROSS = 0.03             # m per sqrt(m driven), sideways slip
+EKF_Q_TURN = 0.03               # m per sqrt(rad turned), centre shift when turning in place
+EKF_R_RANGE_BASE = 0.02         # m, tag range std dev at range 0
+EKF_R_RANGE_PER_M = 0.03        # m per m of range
+EKF_R_BEARING = math.radians(2.5)  # rad, tag bearing std dev (sideways error = range * this)
 
 # ---------------------------------------------------------------
 # Wheel model 
@@ -123,4 +132,12 @@ WHEEL_TURN_LEFT = (0.188, 0.848)
 WHEEL_TURN_RIGHT = (0.188, 0.848)
 
 TURN_RATE = 1.2                    # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)
-WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (skid steer); HW2's ratio model used 0.60
+WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (skid steer); HW2's ratio model used 0.
+
+# ---------------------------------------------------------------
+# SLAM: scanning and new landmarks
+# ---------------------------------------------------------------
+SCAN_STEP_DEG = 45.0                    # deg turned between stops when looking around
+SCAN_AT_WAYPOINTS = False               # also look around at every waypoint (slow), not just the start
+NEW_TAG_MAX_RANGE = 1.8                 # m, only create a landmark from a sighting this close
+NEW_TAG_MAX_BEARING = math.radians(60)  # only create a landmark from a sighting this central

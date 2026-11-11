@@ -243,15 +243,20 @@ class HW2WaypointFollower(Node):
         self.get_logger().info('Starting HW2 waypoint traversal.')
         # for _ in range(cfg.LOOPS):
         for loop_idx in range(cfg.LOOPS):
-            self.get_logger().info(f'========== Loop {loop_idx + 1}/{cfg.LOOPS}: Initial observation ==========')
+            self.get_logger().info(f'========== Loop {loop_idx + 1}/{cfg.LOOPS}: look around at start ==========')
+            self.current_target = self.waypoints[0]
+            self.traj.look_around(cfg.SCAN_STEP_DEG)
 
             # Rotate once before starting this loop to observe the environment.
-            self.current_target = self.waypoints[0]
-            self.observe_environment_once()
+            # self.current_target = self.waypoints[0]
+            # self.observe_environment_once()
 
             # Optional: save landmark map after the observation spin.
             self.log_landmarks()
             for i in range(1, len(self.waypoints)):
+                if cfg.SCAN_AT_WAYPOINTS and i < len(self.waypoints) - 1:
+                    self.traj.look_around(cfg.SCAN_STEP_DEG)
+
                 x0, y0, theta0 = self.waypoints[i - 1]
                 x1, y1, theta1 = self.waypoints[i]
 
