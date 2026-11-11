@@ -333,7 +333,7 @@ def read_waypoints_from_file(file_name: str = "hw3_combined.txt"):
 def main(args=None):
     rclpy.init(args=args)
 
-    waypoints = read_waypoints_from_file("hw3_square.txt")
+    waypoints = read_waypoints_from_file("hw3_octagon.txt")
 
     waypoints = utils.feet_to_meters(waypoints)
 
