@@ -91,6 +91,14 @@ MAX_OMEGA_STEP = 0.08
 MAX_CONTROL_LOOPS = 3
 
 # ---------------------------------------------------------------
+# Controller: drive-and-stop
+# ---------------------------------------------------------------
+
+HOP_DIST = 0.30      # m driven between stops
+STOP_SETTLE = 0.4    # s stopped before using tags, so detections taken while moving age out
+STOP_LOOK = 1.0      # s stopped and using tags after that
+
+# ---------------------------------------------------------------
 # Estimators
 # ---------------------------------------------------------------
 ESTIMATOR = "ekfslam"
@@ -142,7 +150,7 @@ WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (sk
 # ---------------------------------------------------------------
 # SLAM: scanning and new landmarks
 # ---------------------------------------------------------------
-SCAN_STEP_DEG = 45.0                    # deg turned between stops when looking around
+SCAN_STEP_DEG = 90.0                    # deg turned between stops when looking around
 SCAN_AT_WAYPOINTS = False               # also look around at every waypoint (slow), not just the start
 NEW_TAG_MAX_RANGE = 1.8                 # m, only create a landmark from a sighting this close
 NEW_TAG_MAX_BEARING = math.radians(60)  # only create a landmark from a sighting this central

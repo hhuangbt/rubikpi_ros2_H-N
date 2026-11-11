@@ -4,8 +4,6 @@ import time
 from waypoint_follower.core import utils, config as cfg
 from waypoint_follower.estimation.filters import make_estimator
 
-from tag_localization import TagObservation
-
 def _speed_gain(speed):
     pts = cfg.SPEED_GAIN
     if speed <= pts[0][0]:
@@ -104,7 +102,7 @@ class Pose:
         return true if at least one tag was used.
         """
 
-        observations: list[TagObservation] = tag_localizer.measure_tags()
+        observations = tag_localizer.measure_tags()
         self.last_vis = None # for CSV logging; (nan, nan, nan, n) when tags were used
         if not observations:
             return False

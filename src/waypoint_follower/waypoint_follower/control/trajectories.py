@@ -463,15 +463,11 @@ class TrajectoriesHW3(TrajectoriesHW2):
       - while stopped: tag updates (EKF-SLAM observe / add landmark)
     """
 
-    HOP_DIST = 0.30      # m driven between stops
-    STOP_SETTLE = 0.4    # s stopped before using tags, so detections taken while moving age out
-    STOP_LOOK = 1.0      # s stopped and using tags after that
-
     def drive_to_pose(self, goal_x, goal_y, goal_theta):
         node = self.node
 
         start_rho = math.hypot(goal_x - node.pose.x, goal_y - node.pose.y)
-        max_hops = int(2 * start_rho / self.HOP_DIST) + 5
+        max_hops = int(2 * start_rho / cfg.HOP_DIST) + 5
 
         node.get_logger().info(
             f'[HW3] Stop-and-go to ({goal_x:.2f}, {goal_y:.2f}), '
@@ -493,14 +489,14 @@ class TrajectoriesHW3(TrajectoriesHW2):
                 return
 
             # goal is behind and close: a tag fix moved us past it, turning around is not worth it
-            if abs(alpha) > math.pi / 2 and rho < self.HOP_DIST:
+            if abs(alpha) > math.pi / 2 and rho < cfg.HOP_DIST:
                 node.get_logger().info(f'[HW3] Passed the goal, rho={rho:.3f}')
                 return
 
             if abs(alpha) > cfg.PREALIGN_TOLERANCE:
                 self.turn_to_heading(bearing)
 
-            self.drive_hop(goal_x, goal_y, min(self.HOP_DIST, rho))
+            self.drive_hop(goal_x, goal_y, min(cfg.HOP_DIST, rho))
             self.stop_and_look()
 
         node.get_logger().warn(f'[HW3] Hop limit reached, rho={rho:.3f}')
@@ -550,9 +546,9 @@ class TrajectoriesHW3(TrajectoriesHW2):
     def stop_and_look(self):
         """Stop, wait for detections from the moving part to age out, then use tags."""
         node = self.node
-        node.drive.stop_robot(max(self.STOP_SETTLE, cfg.MAX_TAG_AGE))
+        node.drive.stop_robot(max(cfg.STOP_SETTLE, cfg.MAX_TAG_AGE))
 
-        end = time.time() + self.STOP_LOOK
+        end = time.time() + cfg.STOP_LOOK
         while rclpy.ok() and time.time() < end:
             self.update_feedback()
 
