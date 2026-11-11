@@ -29,9 +29,9 @@ TAG_FILTER_ALPHA = 1.0                  # how much to smooth
 TAG_DISTANCE_LIMIT = 2.5                # m, ignore tags farther than this
 MAX_VIEW_ANGLE = math.radians(60.0)     # ignore tags seen past this angle
 
-MAX_TAG_BEARING = math.radians(60.0)     # ignore tags further than this off the camera axis
+MAX_TAG_BEARING = math.radians(40.0)     # ignore tags further than this off the camera axis
 MAX_TURN_RATE_FOR_TAG = 0.3            # rad/s, ignore tag fixes while turning faster
-SPEED_GAIN = ((0.12, 1.0), (0.35, 1.0))  # commanded v -> true/believed distance
+SPEED_GAIN = ((0.12, 0.98), (0.20, 0.90), (0.28, 0.85), (0.35, 0.84))  # commanded v -> true/believed distance
 
 # ---------------------------------------------------------------
 # Vision fusion into the pose (Pose.fuse_vision)
@@ -126,10 +126,15 @@ WHEEL_BASE = 0.127                  # m, real wheel base (no skid multiplier)
 
 # (deadzone, slope): command = deadzone + |wheel speed| / slope
 # starting values from old calibration (stage C + spin rate)
-WHEEL_DRIVE_LEFT = (0.064, 1.777)
-WHEEL_DRIVE_RIGHT = (0.063, 1.842)
-WHEEL_TURN_LEFT = (0.188, 0.848)
-WHEEL_TURN_RIGHT = (0.188, 0.848)
+# WHEEL_DRIVE_LEFT = (0.064, 1.777)
+# WHEEL_DRIVE_RIGHT = (0.063, 1.842)
+# WHEEL_TURN_LEFT = (0.188, 0.848)
+# WHEEL_TURN_RIGHT = (0.188, 0.848)
+
+WHEEL_DRIVE_LEFT = (0.057, 2.115)
+WHEEL_DRIVE_RIGHT = (0.057, 2.189)
+WHEEL_TURN_LEFT = (0.170, 0.905)
+WHEEL_TURN_RIGHT = (0.170, 0.905)
 
 TURN_RATE = 1.2                    # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)
 WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (skid steer); HW2's ratio model used 0.
