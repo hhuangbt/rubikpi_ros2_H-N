@@ -156,6 +156,68 @@ class HW2WaypointFollower(Node):
 
         self.get_logger().info('IMU data received.')
 
+
+    #Runs a rotation before start
+    def observe_environment_once(
+        self,
+        angular_speed: float = 0.5,
+        extra_angle: float = 0.2,
+        timeout: float = 20.0,
+    ):
+        """
+        Rotate in place for approximately one full turn to observe the environment.
+
+        angular_speed:
+            commanded angular velocity in rad/s.
+            Positive means CCW if your Drive convention follows standard yaw.
+        extra_angle:
+            rotate a little more than 2*pi to ensure full coverage.
+        timeout:
+            safety timeout in seconds.
+        """
+        self.get_logger().info(
+            f'Observing environment: rotating one full turn at {angular_speed:.2f} rad/s...'
+        )
+
+        # Let callbacks settle.
+        start_time = time.time()
+        start_yaw = self.pose.yaw
+        accumulated_yaw = 0.0
+        last_yaw = start_yaw
+
+        target_angle = 2.0 * math.pi + extra_angle
+
+        while rclpy.ok() and accumulated_yaw < target_angle:
+            now = time.time()
+            if now - start_time > timeout:
+                self.get_logger().warn(
+                    f'Environment observation timed out after {timeout:.1f} seconds. '
+                    f'Accumulated yaw={accumulated_yaw:.2f} rad'
+                )
+                break
+
+            # Process IMU / tag localization callbacks.
+            rclpy.spin_once(self, timeout_sec=0.02)
+
+            current_yaw = self.pose.yaw
+            dyaw = utils.wrap_to_pi(current_yaw - last_yaw)
+            accumulated_yaw += abs(dyaw)
+            last_yaw = current_yaw
+
+            # Rotate in place.
+            # If your robot turns the wrong direction, change angular_speed to -angular_speed.
+            self.drive.publish_motor(0.0, angular_speed)
+
+            self.log_pose()
+
+            time.sleep(0.02)
+
+        self.drive.stop_robot(0.5)
+
+        self.get_logger().info(
+            f'Environment observation complete. Accumulated yaw={accumulated_yaw:.2f} rad'
+        )
+
     def calibrate_gyro(self, duration=cfg.GYRO_CAL_SECONDS):
         self.get_logger().info('Calibrating gyro bias, keep the robot still...')
         self.pose.start_calibration()
@@ -179,7 +241,16 @@ class HW2WaypointFollower(Node):
         self.drive.stop_robot(0.5)
 
         self.get_logger().info('Starting HW2 waypoint traversal.')
-        for _ in range(cfg.LOOPS):
+        # for _ in range(cfg.LOOPS):
+        for loop_idx in range(cfg.LOOPS):
+            self.get_logger().info(f'========== Loop {loop_idx + 1}/{cfg.LOOPS}: Initial observation ==========')
+
+            # Rotate once before starting this loop to observe the environment.
+            self.current_target = self.waypoints[0]
+            self.observe_environment_once()
+
+            # Optional: save landmark map after the observation spin.
+            self.log_landmarks()
             for i in range(1, len(self.waypoints)):
                 x0, y0, theta0 = self.waypoints[i - 1]
                 x1, y1, theta1 = self.waypoints[i]
