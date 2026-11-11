@@ -236,6 +236,15 @@ void RobotVisionCamera::prepareRemap() {
   cv::Mat newK = getOptimalNewCameraMatrix(K, D, imageSize, 0.0, imageSize, 0);
   cv::initUndistortRectifyMap(K, D, cv::Mat(), newK, imageSize, CV_16SC2, map1, map2);
 
+  // the published image is now rectified: describe it with newK and no distortion
+  for (auto& d : camera_info_msg_.d) d = 0.0;
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+      camera_info_msg_.k[i * 3 + j] = newK.at<double>(i, j);
+      camera_info_msg_.p[i * 4 + j] = newK.at<double>(i, j);
+    }
+  }
+
   RCLCPP_INFO(this->get_logger(),
     "Rectify ready. size=%dx%d, D=%dx%d, K=(%g,%g,%g | %g,%g,%g | %g,%g,%g)",
     imageSize.width, imageSize.height, D.rows, D.cols,
