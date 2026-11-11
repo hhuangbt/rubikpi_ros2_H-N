@@ -179,56 +179,56 @@ class HW2WaypointFollower(Node):
         self.drive.stop_robot(0.5)
 
         self.get_logger().info('Starting HW2 waypoint traversal.')
+        for _ in range(cfg.LOOPS):
+            for i in range(1, len(self.waypoints)):
+                x0, y0, theta0 = self.waypoints[i - 1]
+                x1, y1, theta1 = self.waypoints[i]
 
-        for i in range(1, len(self.waypoints)):
-            x0, y0, theta0 = self.waypoints[i - 1]
-            x1, y1, theta1 = self.waypoints[i]
+                self.current_target = (x1, y1, theta1)
 
-            self.current_target = (x1, y1, theta1)
+                dx = x1 - x0
+                dy = y1 - y0
+                segment_distance = math.hypot(dx, dy)
+                segment_heading = math.atan2(dy, dx)
 
-            dx = x1 - x0
-            dy = y1 - y0
-            segment_distance = math.hypot(dx, dy)
-            segment_heading = math.atan2(dy, dx)
+                self.get_logger().info(f'========== Segment {i} ==========')
+                self.get_logger().info(
+                    f'From WP {i - 1}: '
+                    f'({x0:.2f}, {y0:.2f}, {theta0:.2f}) '
+                    f'to WP {i}: '
+                    f'({x1:.2f}, {y1:.2f}, {theta1:.2f})'
+                )
+                self.get_logger().info(
+                    f'Segment distance={segment_distance:.3f} m, '
+                    f'segment heading={segment_heading:.3f} rad, '
+                    f'final heading={theta1:.3f} rad'
+                )
 
-            self.get_logger().info(f'========== Segment {i} ==========')
-            self.get_logger().info(
-                f'From WP {i - 1}: '
-                f'({x0:.2f}, {y0:.2f}, {theta0:.2f}) '
-                f'to WP {i}: '
-                f'({x1:.2f}, {y1:.2f}, {theta1:.2f})'
-            )
-            self.get_logger().info(
-                f'Segment distance={segment_distance:.3f} m, '
-                f'segment heading={segment_heading:.3f} rad, '
-                f'final heading={theta1:.3f} rad'
-            )
+                trajectory(x1, y1, theta1)
 
-            trajectory(x1, y1, theta1)
+                # Record waypoint error after stopping.
+                trans_err = math.hypot(self.pose.x - x1, self.pose.y - y1)
+                rot_err = abs(utils.wrap_to_pi(self.pose.yaw - theta1))
+                self.get_logger().info(
+                    f'WAYPOINT {i} ERROR: '
+                    f'translation={trans_err:.3f} m, '
+                    f'rotation={rot_err:.3f} rad'
+                )
 
-            # Record waypoint error after stopping.
-            trans_err = math.hypot(self.pose.x - x1, self.pose.y - y1)
-            rot_err = abs(utils.wrap_to_pi(self.pose.yaw - theta1))
-            self.get_logger().info(
-                f'WAYPOINT {i} ERROR: '
-                f'translation={trans_err:.3f} m, '
-                f'rotation={rot_err:.3f} rad'
-            )
+                # back at the start point: one lap done, save the map
+                x_start, y_start, _ = self.waypoints[0]
+                if math.hypot(x1 - x_start, y1 - y_start) < 1e-6:
+                    self.lap += 1
+                    self.log_landmarks()
 
-            # back at the start point: one lap done, save the map
-            x_start, y_start, _ = self.waypoints[0]
-            if math.hypot(x1 - x_start, y1 - y_start) < 1e-6:
-                self.lap += 1
-                self.log_landmarks()
+                # final map (if the run did not end exactly on a lap)
+                x_start, y_start, _ = self.waypoints[0]
+                x_last, y_last, _ = self.waypoints[-1]
+                if math.hypot(x_last - x_start, y_last - y_start) >= 1e-6:
+                    self.log_landmarks()
 
-        # final map (if the run did not end exactly on a lap)
-        x_start, y_start, _ = self.waypoints[0]
-        x_last, y_last, _ = self.waypoints[-1]
-        if math.hypot(x_last - x_start, y_last - y_start) >= 1e-6:
-            self.log_landmarks()
-
-        self.drive.stop_robot(1.0)
-        self.get_logger().info('All HW2 waypoints completed.')
+                self.drive.stop_robot(1.0)
+                self.get_logger().info('All waypoints completed.')
 
     def destroy_node(self):
         try:
@@ -264,8 +264,7 @@ def main(args=None):
     node = HW2WaypointFollower(waypoints=waypoints)
 
     try:
-        for _ in range(cfg.LOOPS):
-            node.run_waypoints(trajectory=node.traj.drive_to_pose_final_turn)
+        node.run_waypoints(trajectory=node.traj.drive_to_pose_final_turn)
     except KeyboardInterrupt:
         pass
     finally:

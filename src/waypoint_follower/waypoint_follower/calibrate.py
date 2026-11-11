@@ -16,7 +16,10 @@ Stages:
   A  stationary   gyro bias + noise, tag-fix noise at this range   (-> EKF_Q_YAW, EKF_R_*)
   B  spins        gyro scale vs tag, turn-rate model, L/R asymmetry (-> gyro scale, tw_multiplier)
   C  straight     speed scale, veer, lateral drift                  (-> forward_speed_mps, right_forward_scale, EKF_Q_POS)
-  D  view angle   tag accuracy vs how far off the camera axis it is
+  D  view angle   bearing accuracy vs how far off the camera axis a tag is. Two tags (tag, tag2)
+                  stand side by side tag_gap m apart; the robot turns in steps so the pair slides
+                  across the image. The measured gap between them should stay tag_gap everywhere.
+                  python3 -m waypoint_follower.calibrate --ros-args -p stages:=D -p tag2:=1 -p tag_gap:=0.60
   F  wheel fit    raw motor commands -> measured wheel speeds; fits the deadzone wheel model
                   (-> WHEEL_DRIVE_LEFT/RIGHT, WHEEL_TURN_LEFT/RIGHT). Drives ~0.5 m forward/back per
                   command level toward/away from the tag, then spins in place both ways.
@@ -50,6 +53,7 @@ TWO_PI = 2.0 * math.pi
 COAST = 0.10          # s, same idea as cfg.COAST_TIME
 SETTLE = 0.6          # s, ignore the first part of a raw-command run (motors spinning up)
 RUN_DIST = 0.35       # m, how far each stage C / F run drives (then it comes back)
+CONFIG_MAX_TAG_BEARING = cfg.MAX_TAG_BEARING   # before this script widens it for its own tests
 
 
 # ---------------------------------------------------------------- pure analysis
@@ -84,6 +88,33 @@ def bearing_to_tag(fix):
     cancel here, so this is as good as the camera's own bearing to the tag.
     """
     return utils.wrap_to_pi(math.atan2(-fix[1], -fix[0]) - fix[2])
+
+
+def cam_bearing(tx, tz):
+    """Bearing to a tag from the camera (left +), from its camera-frame position."""
+    return math.atan2(-tx, tz)
+
+
+def pair_gap(p0, p1, k=1.0):
+    """
+    Distance between two tags from their camera-frame positions (tx, tz).
+    k: angle correction to try, tan(true bearing) = tan(measured bearing) / k; range kept.
+    """
+    pts = []
+    for tx, tz in (p0, p1):
+        rng = math.hypot(tx, tz)
+        b = math.atan(math.tan(cam_bearing(tx, tz)) / k)
+        pts.append((rng * math.cos(b), rng * math.sin(b)))
+    return math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1])
+
+
+def fit_angle_scale(rows, gap):
+    """k in tan(measured) = k * tan(true) that makes the measured gaps match the real gap."""
+    if not rows:
+        return None
+    ks = [0.70 + 0.001 * i for i in range(601)]
+    cost = lambda k: sum((pair_gap(r['p0'], r['p1'], k) - gap) ** 2 for r in rows)
+    return min(ks, key=cost)
 
 
 def fit_deadzone(points):
@@ -175,11 +206,15 @@ class Calibrator(Node):
         self.declare_parameter('stationary_s', 20.0)
         self.declare_parameter('stages', 'DCB')         # stages to run after A, e.g. 'F' or 'CB'
         self.declare_parameter('model', '')             # wheel model for motions; '' = cfg.WHEEL_MODEL
+        self.declare_parameter('tag2', 1)               # stage D: second tag, next to `tag`
+        self.declare_parameter('tag_gap', 0.60)         # m, stage D: measured distance between the two tag centres
         self.tag_id = int(self.get_parameter('tag').value)          # type: ignore
         self.quick = bool(self.get_parameter('quick').value)
         self.stationary_s = float(self.get_parameter('stationary_s').value)  # type: ignore
         self.stages = str(self.get_parameter('stages').value).upper()
         model = str(self.get_parameter('model').value) or None
+        self.tag2_id = int(self.get_parameter('tag2').value)          # type: ignore
+        self.tag_gap = float(self.get_parameter('tag_gap').value)     # type: ignore
 
         self.kin = make_kinematics(model)
         # Every result here is a before/after comparison, so any fixed frame works for the
@@ -254,6 +289,38 @@ class Calibrator(Node):
         if est is None:
             return None
         return ((stamp.sec, stamp.nanosec),) + tuple(est) + (tf_msg.transform.translation.z,)
+
+    def poll_raw(self, tag_id):
+        """Latest position of a tag in the camera frame as (key, tx, tz), or None. No pose, no gates."""
+        try:
+            tf_msg = self.tf_buffer.lookup_transform(
+                cfg.CAMERA_FRAME, f"{cfg.TAG_FRAME_PREFIX}{tag_id}", rclpy.time.Time())  # type: ignore
+        except Exception:
+            return None
+        stamp = tf_msg.header.stamp
+        age = (self.get_clock().now() - rclpy.time.Time.from_msg(stamp)).nanoseconds * 1e-9  # type: ignore
+        if age > cfg.MAX_TAG_AGE:
+            return None
+        t = tf_msg.transform.translation
+        return (stamp.sec, stamp.nanosec), t.x, t.z
+
+    def pair_ref(self, seconds=3.0):
+        """Mean camera-frame (tx, tz) of both stage D tags over `seconds`, or None if either is missing."""
+        found = {self.tag_id: ([], set()), self.tag2_id: ([], set())}
+        end = time.time() + seconds
+        while time.time() < end:
+            for tag_id, (out, seen) in found.items():
+                f = self.poll_raw(tag_id)
+                if f is not None and f[0] not in seen:
+                    seen.add(f[0])
+                    out.append(f[1:])
+            time.sleep(0.02)
+        means = []
+        for out, _ in found.values():
+            if not out:
+                return None
+            means.append((st.fmean(f[0] for f in out), st.fmean(f[1] for f in out)))
+        return means[0], means[1]
 
     def collect(self, seconds):
         seen, out = set(), []
@@ -399,29 +466,36 @@ class Calibrator(Node):
 
     def stage_d(self, rep):
         """
-        Tag accuracy vs viewing angle. Rotate in place in small steps. The robot centre barely moves
-        (see B), so a correct tag pose keeps x, y fixed and its yaw follows the gyro. Any drift of
-        x, y or any yaw-vs-gyro gap is tag/camera error that grows as the tag leaves the image centre.
+        Bearing accuracy vs viewing angle, with two tags as the ruler. Their real gap (tag_gap) never
+        changes, wherever the robot is, so the robot centre shifting while it turns does not matter.
+        Turn in 10 deg steps each way so the pair slides across the image; at each step compare the
+        measured gap with the real one. A gap that shrinks/grows off-axis means bearings read too small/big.
         """
-        self.realign()
-        base, _ = self.ref_fix()
-        if base is None:
-            rep['D'] = dict(error='tag not visible')
+        pair = self.pair_ref()
+        if pair is None:
+            rep['D'] = dict(error=f'tags {self.tag_id} and {self.tag2_id} not both visible at the start')
             return
+        mid = (cam_bearing(*pair[0]) + cam_bearing(*pair[1])) / 2
+        if abs(mid) > math.radians(5):              # centre the pair in the image first
+            self.spin(mid)
+            time.sleep(0.3)
         g0 = self.yaw_int
         rows = []
 
         def record():
-            fx, _ = self.ref_fix(2.5)
-            if fx is None:
+            pair = self.pair_ref()
+            if pair is None:
                 return False
-            rows.append(dict(
-                gyro_deg=math.degrees(self.yaw_int - g0),
-                tag_yaw_deg=math.degrees(utils.wrap_to_pi(fx[2] - base[2])),
-                dx_cm=100 * (fx[0] - base[0]), dy_cm=100 * (fx[1] - base[1]), rng=fx[3]))
+            b0, b1 = (math.degrees(cam_bearing(*p)) for p in pair)
+            row = dict(gyro_deg=math.degrees(self.yaw_int - g0), p0=pair[0], p1=pair[1],
+                       bearing0_deg=b0, bearing1_deg=b1, outer_deg=max(b0, b1, key=abs),
+                       gap=pair_gap(*pair))
+            rows.append(row)
+            self.get_logger().info(f"[D] turned {row['gyro_deg']:+.1f} deg: tags at {b0:+.1f} / {b1:+.1f} deg, "
+                                   f"gap {row['gap'] * 100:.1f} cm (real {self.tag_gap * 100:.1f})")
             return True
 
-        rows.append(dict(gyro_deg=0.0, tag_yaw_deg=0.0, dx_cm=0.0, dy_cm=0.0, rng=base[3]))
+        record()
         for direction in (-1.0, 1.0):
             if direction > 0:
                 self.spin(g0 - self.yaw_int)          # back to the start heading, by the gyro
@@ -437,7 +511,7 @@ class Calibrator(Node):
                     if misses >= 2:
                         break
         self.spin(g0 - self.yaw_int)
-        rep['D'] = dict(rows=sorted(rows, key=lambda r: r['gyro_deg']))
+        rep['D'] = dict(gap=self.tag_gap, rows=sorted(rows, key=lambda r: r['outer_deg']))
 
     def raw_run(self, left, right, seconds, min_range=0.45):
         """
@@ -655,15 +729,38 @@ def summarize(rep, kin):
     D = rep.get('D', {})
     if 'error' in D:
         L.append(f"D: {D['error']}")
-    elif D:
-        L.append("D  tag accuracy vs viewing angle (robot turned in place; truth: x,y unchanged, yaw = gyro)")
-        L.append("     gyro deg | tag yaw deg | yaw gap | x,y moved (cm)")
+    elif D.get('rows'):
+        gap = D['gap']
+        L.append(f"D  bearing accuracy: two tags {gap * 100:.1f} cm apart, robot turned so they slide across the image")
+        L.append("     outer tag deg | tag bearings (deg) | measured gap (cm) | gap error (cm)")
         for r in D['rows']:
-            L.append(f"     {r['gyro_deg']:8.1f} | {r['tag_yaw_deg']:11.1f} | {r['tag_yaw_deg'] - r['gyro_deg']:+7.1f} | "
-                     f"{r['dx_cm']:+6.1f}, {r['dy_cm']:+6.1f}")
-        worst = max(D['rows'], key=lambda r: abs(r['tag_yaw_deg'] - r['gyro_deg']))
-        L.append(f"   -> worst yaw gap {worst['tag_yaw_deg'] - worst['gyro_deg']:+.1f} deg at {worst['gyro_deg']:.0f} deg off-axis. "
-                 f"A gap that grows with the angle means camera distortion / intrinsics, not the gyro.")
+            L.append(f"     {r['outer_deg']:+13.1f} | {r['bearing0_deg']:+6.1f} / {r['bearing1_deg']:+6.1f}    | "
+                     f"{r['gap'] * 100:17.1f} | {(r['gap'] - gap) * 100:+6.1f}")
+        k_all = fit_angle_scale(D['rows'], gap)
+        k_left = fit_angle_scale([r for r in D['rows'] if r['outer_deg'] > 0], gap)
+        k_right = fit_angle_scale([r for r in D['rows'] if r['outer_deg'] < 0], gap)
+        fmt = lambda k: f"{k:.3f}" if k is not None else "n/a"
+        L.append(f"   -> angle error tan(measured) = k * tan(true): k = {fmt(k_all)} "
+                 f"(left {fmt(k_left)}, right {fmt(k_right)}); 1.000 = bearings already right")
+        # does one k explain the data? gap error left over after correcting with it
+        left_over = [abs(pair_gap(r['p0'], r['p1'], k_all) - gap) for r in D['rows']]
+        L.append(f"   -> gap error after correcting with k = {k_all:.3f}: worst {max(left_over) * 100:.1f} cm "
+                 f"(small = a constant k is the whole story)")
+        # every distance too long/short by one factor (wrong tag size or focal length): bearings fine
+        scale = st.fmean(r['gap'] for r in D['rows']) / gap
+        left_over = [abs(r['gap'] / scale - gap) for r in D['rows']]
+        L.append(f"   -> or: all distances x{scale:.3f} (bearings right): worst gap error after {max(left_over) * 100:.1f} cm. "
+                 f"If this fits better, set the tag size in tags_36h11.yaml to (current size) / {scale:.3f}")
+        # one tag's sideways error without correction, at the range used in this test
+        rng = st.fmean(math.hypot(*p) for r in D['rows'] for p in (r['p0'], r['p1']))
+        limit = 0
+        for deg in range(1, 61):
+            b = math.radians(deg)
+            if rng * abs(b - math.atan(math.tan(b) / k_all)) > 0.03:
+                break
+            limit = deg
+        L.append(f"   -> uncorrected, one tag at {rng:.2f} m is off by under 3 cm sideways up to {limit} deg "
+                 f"(MAX_TAG_BEARING is {math.degrees(CONFIG_MAX_TAG_BEARING):.0f} deg in config)")
     by_speed = {}
     for k, v in C.items():
         if isinstance(v, dict) and 'scale' in v:

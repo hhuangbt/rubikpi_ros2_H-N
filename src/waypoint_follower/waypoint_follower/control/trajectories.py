@@ -463,7 +463,7 @@ class TrajectoriesHW3(TrajectoriesHW2):
       - while stopped: tag updates (EKF-SLAM observe / add landmark)
     """
 
-    HOP_DIST = 0.10      # m driven between stops
+    HOP_DIST = 0.30      # m driven between stops
     STOP_SETTLE = 0.4    # s stopped before using tags, so detections taken while moving age out
     STOP_LOOK = 1.0      # s stopped and using tags after that
 

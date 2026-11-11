@@ -2,7 +2,7 @@
 # x_ft, y_ft, theta_rad (theta = heading of the next leg, so the robot
 # turns at each corner and then drives straight)
 0, 0, 0
-6, 0, 1.570796
-6, 6, 3.141593
-0, 6, -1.570796
+4, 0, 1.570796
+4, 4, 3.141593
+0, 4, -1.570796
 0, 0, 0

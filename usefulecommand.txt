@@ -100,3 +100,6 @@ python3 -m waypoint_follower.tag_pose_monitor
 ssh -L 8765:localhost:8765 ubuntu@192.168.1.56
 # on robot
 ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+
+# generate slam run png from data
+python3 analysis_output/plot_slam_run.py hw2_trajectory_20261111_031634.csv hw3_landmarks_20261111_031634.csv --square-ft 4 --arena-ft 8
