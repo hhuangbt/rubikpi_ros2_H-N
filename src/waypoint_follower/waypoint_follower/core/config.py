@@ -10,6 +10,7 @@ GROUND_TRUTH_MAP = {
     3: (0.0,  2.0,  0.0),
     4: (-0.39, 0.03, 0.25 * math.pi),
 }
+LOOPS = 1
 
 # ---------------------------------------------------------------
 # Camera mounting (relative to robot centre) and TF frame names

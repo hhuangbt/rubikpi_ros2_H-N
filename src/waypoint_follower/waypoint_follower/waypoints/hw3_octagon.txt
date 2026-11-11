@@ -1,14 +1,13 @@
-# HW3 octagon: the 8 x 8 ft square with its corners cut at 8/3 ft, one lap.
-# Start at (8/3, 0) facing +x (the first waypoint is the start pose).
-# x_ft, y_ft, theta_rad (theta = heading of the next leg, so the robot
-# turns at each corner and then drives straight)
-2, 0, 0
-4, 0, 0.785398
-6, 2, 1.570796
-6, 4, 2.356194
-4, 6, 3.141593
-2, 6, -2.356194
-0, 4, -1.570796
-0, 2, -0.785398
-2, 0, 0
- 
+# HW3 regular octagon inside a 6 x 6 ft square, one lap. All 8 sides = 2.485 ft.
+# Corners cut at c = 6 / (2 + sqrt(2)) = 1.757359 ft.
+# Start at (c, 0) facing +x (the first waypoint is the start pose).
+# x_ft, y_ft, theta_rad (theta = heading of the next leg)
+1.757359, 0, 0
+4.242641, 0, 0.785398
+6, 1.757359, 1.570796
+6, 4.242641, 2.356194
+4.242641, 6, 3.141593
+1.757359, 6, -2.356194
+0, 4.242641, -1.570796
+0, 1.757359, -0.785398
+1.757359, 0, 0

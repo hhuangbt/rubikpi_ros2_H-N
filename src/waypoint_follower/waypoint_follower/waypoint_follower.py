@@ -264,7 +264,8 @@ def main(args=None):
     node = HW2WaypointFollower(waypoints=waypoints)
 
     try:
-        node.run_waypoints(trajectory=node.traj.drive_to_pose_final_turn)
+        for _ in range(cfg.LOOPS):
+            node.run_waypoints(trajectory=node.traj.drive_to_pose_final_turn)
     except KeyboardInterrupt:
         pass
     finally:
