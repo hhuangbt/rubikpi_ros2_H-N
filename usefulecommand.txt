@@ -103,3 +103,17 @@ ros2 launch foxglove_bridge foxglove_bridge_launch.xml
 
 # generate slam run png from data
 python3 analysis_output/plot_slam_run.py hw2_trajectory_20261111_031634.csv hw3_landmarks_20261111_031634.csv --square-ft 4 --arena-ft 8
+
+python3 analysis_output/plot_slam_run.py \
+    hw2_trajectory_square.csv \
+    hw3_landmarks_square.csv \
+    --square-ft 4 \
+    --arena-ft 8 \
+    --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_square.txt
+
+python3 analysis_output/plot_slam_run.py \
+    hw2_trajectory_20261111_224556.csv \
+    hw3_landmarks_20261111_224556.csv \
+    --square-ft 4 \
+    --arena-ft 8 \
+    --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_octagon.txt
