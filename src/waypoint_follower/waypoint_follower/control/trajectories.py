@@ -464,6 +464,10 @@ class TrajectoriesHW3(TrajectoriesHW2):
     """
 
     def drive_to_pose(self, goal_x, goal_y, goal_theta):
+        if not cfg.STOP_AND_GO:
+            # continuous HW2 drive: tags used while moving, beta steering, POSE_TIMEOUT
+            return super().drive_to_pose(goal_x, goal_y, goal_theta)
+
         node = self.node
 
         start_rho = math.hypot(goal_x - node.pose.x, goal_y - node.pose.y)
@@ -489,7 +493,7 @@ class TrajectoriesHW3(TrajectoriesHW2):
                 return
 
             # goal is behind and close: a tag fix moved us past it, turning around is not worth it
-            if abs(alpha) > math.pi / 2 and rho < cfg.HOP_DIST:
+            if abs(alpha) > math.pi / 2 and rho < 0.01:
                 node.get_logger().info(f'[HW3] Passed the goal, rho={rho:.3f}')
                 return
 

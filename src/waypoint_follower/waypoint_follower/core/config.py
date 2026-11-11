@@ -65,7 +65,7 @@ YAW_TOLERANCE = 0.175   # rad
 
 PAUSE_TIME = 0.2        # s
 SETTLE_TIME = 0.25      # s
-COAST_TIME = 0.10       # s
+COAST_TIME = 0.20       # s
 TURN_TIMEOUT = 8.0      # s
 
 # ---------------------------------------------------------------
@@ -94,9 +94,32 @@ MAX_CONTROL_LOOPS = 3
 # Controller: drive-and-stop
 # ---------------------------------------------------------------
 
+STOP_AND_GO = True
 HOP_DIST = 0.30      # m driven between stops
 STOP_SETTLE = 0.4    # s stopped before using tags, so detections taken while moving age out
 STOP_LOOK = 1.0      # s stopped and using tags after that
+
+# ---------------------------------------------------------------
+# Wheel model 
+# ---------------------------------------------------------------
+WHEEL_MODEL = "ratio"
+WHEEL_BASE = 0.127                  # m, real wheel base (no skid multiplier)
+
+# (deadzone, slope): command = deadzone + |wheel speed| / slope
+# starting values from old calibration (stage C + spin rate)
+# WHEEL_DRIVE_LEFT = (0.064, 1.777)
+# WHEEL_DRIVE_RIGHT = (0.063, 1.842)
+# WHEEL_TURN_LEFT = (0.188, 0.848)
+# WHEEL_TURN_RIGHT = (0.188, 0.848)
+
+WHEEL_DRIVE_LEFT = (0.057, 2.115)
+WHEEL_DRIVE_RIGHT = (0.057, 2.189)
+WHEEL_TURN_LEFT = (0.170, 0.905)
+WHEEL_TURN_RIGHT = (0.170, 0.905)
+
+TURN_RATE = 1.1                    # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)
+WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (skid steer); HW2's ratio model used 0.
+
 
 # ---------------------------------------------------------------
 # Estimators
@@ -127,30 +150,9 @@ EKF_R_RANGE_PER_M = 0.03        # m per m of range
 EKF_R_BEARING = math.radians(2.5)  # rad, tag bearing std dev (sideways error = range * this)
 
 # ---------------------------------------------------------------
-# Wheel model 
-# ---------------------------------------------------------------
-WHEEL_MODEL = "deadzone"
-WHEEL_BASE = 0.127                  # m, real wheel base (no skid multiplier)
-
-# (deadzone, slope): command = deadzone + |wheel speed| / slope
-# starting values from old calibration (stage C + spin rate)
-# WHEEL_DRIVE_LEFT = (0.064, 1.777)
-# WHEEL_DRIVE_RIGHT = (0.063, 1.842)
-# WHEEL_TURN_LEFT = (0.188, 0.848)
-# WHEEL_TURN_RIGHT = (0.188, 0.848)
-
-WHEEL_DRIVE_LEFT = (0.057, 2.115)
-WHEEL_DRIVE_RIGHT = (0.057, 2.189)
-WHEEL_TURN_LEFT = (0.170, 0.905)
-WHEEL_TURN_RIGHT = (0.170, 0.905)
-
-TURN_RATE = 1.2                    # rad/s, in-place turn speed (was ~2.1 with turn_cmd 0.35)
-WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (skid steer); HW2's ratio model used 0.
-
-# ---------------------------------------------------------------
 # SLAM: scanning and new landmarks
 # ---------------------------------------------------------------
-SCAN_STEP_DEG = 90.0                    # deg turned between stops when looking around
+SCAN_STEP_DEG = 45.0                    # deg turned between stops when looking around
 SCAN_AT_WAYPOINTS = False               # also look around at every waypoint (slow), not just the start
-NEW_TAG_MAX_RANGE = 1.8                 # m, only create a landmark from a sighting this close
+NEW_TAG_MAX_RANGE = 2.5                 # m, only create a landmark from a sighting this close
 NEW_TAG_MAX_BEARING = math.radians(60)  # only create a landmark from a sighting this central
