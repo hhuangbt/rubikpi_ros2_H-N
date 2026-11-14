@@ -105,15 +105,17 @@ ros2 launch foxglove_bridge foxglove_bridge_launch.xml
 python3 analysis_output/plot_slam_run.py hw2_trajectory_20261111_031634.csv hw3_landmarks_20261111_031634.csv --square-ft 4 --arena-ft 8
 
 python3 analysis_output/plot_slam_run.py \
-    hw2_trajectory_square.csv \
-    hw3_landmarks_square.csv \
+    testing_logs/hw3/hw2_trajectory_square.csv \
+    testing_logs/hw3/hw3_landmarks_square.csv \
     --square-ft 4 \
     --arena-ft 8 \
-    --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_square.txt
+    --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_square.txt \
+    --out analysis_output/plots/square_run.png
 
 python3 analysis_output/plot_slam_run.py \
-    hw2_trajectory_octagon_30.csv \
-    hw3_landmarks_octagon_30.csv \
+    testing_logs/hw3/hw2_trajectory_octagon_30.csv \
+    testing_logs/hw3/hw3_landmarks_octagon_30.csv \
     --square-ft 4 \
     --arena-ft 8 \
-    --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_octagon.txt
+    --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_octagon.txt \
+    --out analysis_output/plots/octagon_run.png
