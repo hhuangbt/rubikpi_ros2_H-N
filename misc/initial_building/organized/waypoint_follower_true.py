@@ -12,8 +12,8 @@ from std_msgs.msg import Float32MultiArray
 import os
 from collections.abc import Callable
 
-import organized.utils as utils, organized.localization as localization, organized.kinematics as kinematics
-from organized.trajectories import Trajectories
+import misc.initial_building.organized.utils as utils, misc.initial_building.organized.localization as localization, misc.initial_building.organized.kinematics as kinematics
+from misc.initial_building.organized.trajectories import Trajectories
 
 Trajectory = Callable[[float, float, float], None]
 
