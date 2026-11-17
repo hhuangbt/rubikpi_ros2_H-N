@@ -7,10 +7,9 @@ import math
 
 import core.world_map as map
 
-EPS = 1e-9
-
-
 class Representation:
+    start_goal_links = None
+
     def __init__(self, arena=map.ARENA, obstacles=map.OBSTACLES, robot_radius=map.ROBOT_RADIUS):
         # arena: (x_min, y_min, x_max, y_max)
 
@@ -18,14 +17,12 @@ class Representation:
 
         # robot_radius: m, robot size + safety margin; obstacles grow by this, the arena shrinks by it
 
-        self.arena = self.shrunk_arena()
-        self.obstacles = self.grown_obstacles()
+        self.arena = arena
+        self.obstacles = obstacles
         self.robot_radius = robot_radius
 
         self.free_arena = self.shrunk_arena()
         self.grown = self.grown_obstacles()
-
-        self.start_goal_links = None
 
         self.nodes = [] # [(x, y)], index = node id
         self.edges = {} # node id -> [(neighbour id, length)]
@@ -76,7 +73,7 @@ class Representation:
                 if self.segment_is_free(point, self.nodes[node_idx]):
                     reachable.append(node_idx)
             # sort by smallest distances
-            sorted(reachable, key=lambda x: math.dist(point, x))
+            reachable.sort(key=lambda i: math.dist(point, self.nodes[i]))
 
             # add an edge to the closest nodes under links
             for other in reachable[:self.start_goal_links]:
@@ -209,9 +206,6 @@ class Representation:
 
 class VisibilityGraph(Representation):
     def build(self):
-        self.nodes = []
-        self.edges = {}
-
         for poly in self.grown:
             for corner in poly:
                 self.add_node(corner)
@@ -226,7 +220,67 @@ class VisibilityGraph(Representation):
 
 
 class VoronoiGraph(Representation):
+    # grid, then for each cell check the nearest source (i.e. edge)
+    
+    start_goal_links = 1
+    cell = 0.05 # m, grid resolution
+
+    @staticmethod
+    def dist_to_edge(p, a, b):
+        # project p onto segment ab, clamp to the ends, measure to that closest point
+        (px, py), (ax, ay), (bx, by) = p, a, b
+
+        dx, dy = bx - ax, by - ay
+        dist2 = dx**2 + dy**2
+        t = ((px - ax) * dx + (py - ay) * dy) / dist2
+        t = max(0.0, min(1.0, t))
+        return math.dist(p, (ax + t * dx, ay + t * dy))
+
+    def nearest_source(self, x, y):
+        # sources numbered 0-3 are walls
+        # sources numbered 4+, 1 per obstacle
+        # in our case just 1 obstacle, whole thing is treated as 1 big voronoi cell
+        x_min, y_min, x_max, y_max = self.arena
+        dists = [x - x_min, x_max - x, y - y_min, y_max - y]
+
+        for obstacle in self.obstacles:
+            edges = zip(obstacle, obstacle[1:] + obstacle[:1])
+            dists.append(min(self.dist_to_edge((x, y), a, b) for a, b in edges))
+        return dists.index(min(dists))
+
+    
+
     def build(self):
-        # TODO: sample points along the obstacle and arena edges, compute their Voronoi diagram,
-        #       keep the vertices and edges that lie in free space
-        raise NotImplementedError
+        x_min, y_min, x_max, y_max = self.arena
+        cols = int((x_max - x_min) / self.cell)
+        rows = int((y_max - y_min) / self.cell)
+
+        def center(i, j):
+            return (x_min + (i + 0.5) * self.cell, y_min + (j + 0.5) * self.cell)
+
+        # for each grid elt, whats the nearest source
+        label = {}
+        for i in range(cols):
+            for j in range(rows):
+                label[(i, j)] = self.nearest_source(*center(i, j))
+
+        # where is there an edge/ridge between sources
+        cell_to_node = {}
+        for (i, j), lab in label.items():
+            right_differs   = label.get((i + 1, j), lab) != lab
+            up_differs      = label.get((i, j + 1), lab) != lab
+
+            on_ridge = up_differs or right_differs
+            if on_ridge and self.point_is_free(center(i, j)):
+                cell_to_node[(i, j)] = self.add_node(center(i, j))
+
+        # for nodes marked ridge, connect them with edges
+        for (i, j), a in cell_to_node.items():
+            # check up, right, top right, and bottom right
+            for di, dj in ((1, 0), (0, 1), (1, 1), (1, -1)):
+                # see if its a ridge node
+                b = cell_to_node.get((i + di, j + dj))
+                if b is not None:
+                    self.add_edge(a, b)
+
+        return self
