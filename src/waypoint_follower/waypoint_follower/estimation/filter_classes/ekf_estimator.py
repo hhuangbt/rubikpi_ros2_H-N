@@ -3,6 +3,19 @@ import numpy as np
 from waypoint_follower.core import utils, config as cfg
 from waypoint_follower.estimation.filters import Estimator, Measurement, Correction
 
+from filterpy.kalman import ExtendedKalmanFilter
+
+
+class _MotionEKF(ExtendedKalmanFilter):
+    # override predict_x so the motion model f can be set before each predict()
+
+    def __init__(self, dim_x, dim_z):
+        super().__init__(dim_x, dim_z)
+        self.f = lambda x: x
+
+    def predict_x(self, u=0):
+        self.x = self.f(self.x)
+
 
 class EKFEstimator(Estimator):
     """
@@ -13,41 +26,36 @@ class EKFEstimator(Estimator):
     """
 
     def __init__(self):
-        self.s = np.zeros(3)                        # [x, y, yaw]
-        self.P = np.diag([cfg.EKF_P0_POS ** 2,      # initial variances
-                          cfg.EKF_P0_POS ** 2,
-                          cfg.EKF_P0_YAW ** 2])
+        self.ekf = _MotionEKF(dim_x=3, dim_z=2)
+        self.ekf.x = np.zeros((3, 1))                   # [x, y, yaw]
+        self.ekf.P = np.diag([cfg.EKF_P0_POS ** 2,      # initial variances
+                              cfg.EKF_P0_POS ** 2,
+                              cfg.EKF_P0_YAW ** 2])
 
     # Pose / controllers read and write these like plain attributes.
     @property
-    def x(self): 
-        return self.s[0]
-    
+    def x(self): return self.ekf.x[0, 0]
     @x.setter
-    def x(self, v): 
-        self.s[0] = v
+    def x(self, v): self.ekf.x[0, 0] = v
 
     @property
-    def y(self): 
-        return self.s[1]
-    
+    def y(self): return self.ekf.x[1, 0]
     @y.setter
-    def y(self, v): 
-        self.s[1] = v
+    def y(self, v): self.ekf.x[1, 0] = v
 
     @property
-    def yaw(self): 
-        return self.s[2]
-    
+    def yaw(self): return self.ekf.x[2, 0]
     @yaw.setter
-    def yaw(self, v): 
-        self.s[2] = v
+    def yaw(self, v): self.ekf.x[2, 0] = v
 
     # gyro is around 25 hz
     def predict_yaw(self, rate, dt):
         # s update (update after 1 gyro step)
         # only yaw changes; it's a gyro step
-        self.s[2] = utils.wrap_to_pi(self.s[2] + rate * dt)
+        def f(x):
+            x = x.copy()
+            x[2, 0] = utils.wrap_to_pi(x[2, 0] + rate * dt)
+            return x
             
         # F (jacobian, how much new state changes if current state is believed)
         # new yaw = old yaw + (constant), d(new_yaw)/d(old_yaw) = 1.
@@ -61,17 +69,21 @@ class EKFEstimator(Estimator):
         Q = np.diag([0.0, 0.0, cfg.EKF_Q_YAW ** 2 * dt])
 
         # Pred = FPF^T + Q
-        self.P = F @ self.P @ F.T + Q
+        self.ekf.f, self.ekf.F, self.ekf.Q = f, F, Q
+        self.ekf.predict()
 
     # position is around 50 hz
     def predict_position(self, v, dt):
         # s update (uses current yaw)
-        yaw = self.s[2]
+        yaw = self.ekf.x[2, 0]
         x_delta = v * np.cos(yaw) * dt
         y_delta = v * np.sin(yaw) * dt
 
-        self.s[0] = self.s[0] + x_delta
-        self.s[1] = self.s[1] + y_delta
+        def f(x):
+            x = x.copy()
+            x[0, 0] += x_delta
+            x[1, 0] += y_delta
+            return x
         # self.s[2] = yaw
 
         # F = Jacobian of the motion model w.r.t. [x, y, yaw]
@@ -105,45 +117,42 @@ class EKFEstimator(Estimator):
         Q[:2, :2] = q2dt * np.outer(u, u)
 
         # Pred = FPF^T + Q
-        self.P = F @ self.P @ F.T + Q
+        self.ekf.f, self.ekf.F, self.ekf.Q = f, F, Q
+        self.ekf.predict()
 
 
     def correct(self, m: Measurement) -> Correction:
-        z = np.array([m.x, m.y])
+        z = np.array([[m.x], [m.y]])
         R = self._measurement_noise(m.range)
 
         # H (sensor state, should just reflect x, y, yaw)
         H = np.eye(3)[:2]
 
         # nu (distance between tag reading and expected loc)
-        nu = z - H @ self.s
+        nu = z - H @ self.ekf.x
         # nu[2] = utils.wrap_to_pi(nu[2]) 
 
-        pos_jump = float(np.hypot(nu[0], nu[1]))
+        pos_jump = float(np.hypot(nu[0, 0], nu[1, 0]))
         # yaw_jump = float(abs(nu[2]))
-        yaw_jump = float(abs(utils.wrap_to_pi(m.yaw - self.s[2])))
+        yaw_jump = float(abs(utils.wrap_to_pi(m.yaw - self.ekf.x[2, 0])))
 
         # S (how big of an error do we expect given expected noise and uncertainty)
-        S = H @ self.P @ H.T + R
+        S = H @ self.ekf.P @ H.T + R
 
         # mahalonobis gate (error in expected errors)
         # consistency of tag
-        d2 = float(nu @ np.linalg.solve(S, nu))
+        d2 = (nu.T @ np.linalg.solve(S, nu)).item()
         if d2 > cfg.EKF_GATE: # if incosistent, reject
             return Correction("rejected", pos_jump, yaw_jump)
         
         # K (gain, how much we trust error)
         # big P -> large cov, unsure
         # small R -> good tag
-        K = self.P @ H.T @ np.linalg.inv(S)
-
         # s (update state)
-        self.s = self.s + K @ nu
-        self.s[2] = utils.wrap_to_pi(self.s[2])
-
         # P (update uncertainty (should decrease since we got more info))
-        self.P = (np.eye(3) - K @ H) @ self.P
-        self.P = 0.5 * (self.P + self.P.T) # symmetrize
+        # FilterPy does K, x and P (Joseph form)
+        self.ekf.update(z, lambda x: H, lambda x: H @ x, R=R)
+        self.ekf.x[2, 0] = utils.wrap_to_pi(self.ekf.x[2, 0])
 
         return Correction("fused", pos_jump, yaw_jump)
 
@@ -157,4 +166,4 @@ class EKFEstimator(Estimator):
     @property
     def pos_std(self):
         """Position uncertainty (m), for the later 'lost, go search' trigger."""
-        return float(np.sqrt(max(self.P[0, 0] + self.P[1, 1], 0.0)))
+        return float(np.sqrt(max(self.ekf.P[0, 0] + self.ekf.P[1, 1], 0.0)))
