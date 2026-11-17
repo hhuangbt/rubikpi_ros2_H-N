@@ -4,6 +4,7 @@ import math
 import time
 import os
 import csv
+import json
 
 import rclpy
 from rclpy.node import Node
@@ -12,17 +13,19 @@ from sensor_msgs.msg import Imu
 
 from collections.abc import Callable
 
-from waypoint_follower.core import config as cfg, kinematics, utils
+from waypoint_follower.core import config as cfg, kinematics, utils, world_map as wm
 from waypoint_follower.estimation import localization
 from waypoint_follower.control.drive import Drive
 # from waypoint_follower.control.trajectories import TrajectoriesHW2
 from waypoint_follower.control.trajectories import TrajectoriesHW3, TrajectoriesHW2
 from waypoint_follower.estimation.tag_localization import TagLocalization
 
+from waypoint_follower.path_planning.representation import make_representation
+from waypoint_follower.path_planning.search import Search, make_search
 
 Trajectory = Callable[[float, float, float], None]
 
-WAYPOINT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'waypoints')
+# WAYPOINT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'waypoints')
 
 
 
@@ -75,12 +78,12 @@ class HW2WaypointFollower(Node):
         self.current_target = (0.0, 0.0, 0.0)
         self.last_log_time = 0.0
 
-        # landmark map snapshots (one row per tag per snapshot), for the SLAM report
-        self.map_path = os.path.join(os.getcwd(), f"hw3_landmarks_{stamp}.csv")
-        self.map_file = open(self.map_path, "w", newline="")
-        self.map_writer = csv.writer(self.map_file)
-        self.map_writer.writerow(["time", "lap", "tag_id", "x", "y", "var_x", "cov_xy", "var_y"])
-        self.lap = 0
+        # # landmark map snapshots (one row per tag per snapshot), for the SLAM report
+        # self.map_path = os.path.join(os.getcwd(), f"hw3_landmarks_{stamp}.csv")
+        # self.map_file = open(self.map_path, "w", newline="")
+        # self.map_writer = csv.writer(self.map_file)
+        # self.map_writer.writerow(["time", "lap", "tag_id", "x", "y", "var_x", "cov_xy", "var_y"])
+        # self.lap = 0
 
         # ----------------------------
         # ROS interfaces
@@ -96,7 +99,7 @@ class HW2WaypointFollower(Node):
         self.get_logger().info('Subscribing to: imu_data')
         self.get_logger().info('Publishing to: motor_commands')
         self.get_logger().info(f'Logging trajectory to: {self.log_path}')
-        self.get_logger().info(f'Logging landmark map to: {self.map_path}')
+        # self.get_logger().info(f'Logging landmark map to: {self.map_path}')
 
     def imu_callback(self, msg):
         raw = msg.angular_velocity.z
@@ -125,26 +128,26 @@ class HW2WaypointFollower(Node):
         ])
         self.log_file.flush()
 
-    def log_landmarks(self):
-        """Write the current landmark map (position + 2x2 covariance per tag), tagged with the lap."""
-        landmarks = self.pose.estimator.landmark_map()
-        if not landmarks:
-            return
+    # def log_landmarks(self):
+        # """Write the current landmark map (position + 2x2 covariance per tag), tagged with the lap."""
+        # landmarks = self.pose.estimator.landmark_map()
+        # if not landmarks:
+            # return
 
-        t = time.time() - self.start_time
-        for tag_id, (pos, cov) in sorted(landmarks.items()):
-            self.map_writer.writerow([
-                f"{t:.3f}",
-                self.lap,
-                tag_id,
-                f"{pos[0]:.4f}",
-                f"{pos[1]:.4f}",
-                f"{cov[0, 0]:.6f}",
-                f"{cov[0, 1]:.6f}",
-                f"{cov[1, 1]:.6f}",
-            ])
-        self.map_file.flush()
-        self.get_logger().info(f'Landmark map saved: lap {self.lap}, {len(landmarks)} tags')
+        # t = time.time() - self.start_time
+        # for tag_id, (pos, cov) in sorted(landmarks.items()):
+            # self.map_writer.writerow([
+                # f"{t:.3f}",
+                # self.lap,
+                # tag_id,
+                # f"{pos[0]:.4f}",
+                # f"{pos[1]:.4f}",
+                # f"{cov[0, 0]:.6f}",
+                # f"{cov[0, 1]:.6f}",
+                # f"{cov[1, 1]:.6f}",
+            # ])
+        # self.map_file.flush()
+        # self.get_logger().info(f'Landmark map saved: lap {self.lap}, {len(landmarks)} tags')
 
     def wait_for_imu(self):
         self.get_logger().info('Waiting for IMU data...')
@@ -157,66 +160,66 @@ class HW2WaypointFollower(Node):
         self.get_logger().info('IMU data received.')
 
 
-    #Runs a rotation before start
-    def observe_environment_once(
-        self,
-        angular_speed: float = 0.5,
-        extra_angle: float = 0.2,
-        timeout: float = 20.0,
-    ):
-        """
-        Rotate in place for approximately one full turn to observe the environment.
+    # #Runs a rotation before start
+    # def observe_environment_once(
+        # self,
+        # angular_speed: float = 0.5,
+        # extra_angle: float = 0.2,
+        # timeout: float = 20.0,
+    # ):
+        # """
+        # Rotate in place for approximately one full turn to observe the environment.
 
-        angular_speed:
-            commanded angular velocity in rad/s.
-            Positive means CCW if your Drive convention follows standard yaw.
-        extra_angle:
-            rotate a little more than 2*pi to ensure full coverage.
-        timeout:
-            safety timeout in seconds.
-        """
-        self.get_logger().info(
-            f'Observing environment: rotating one full turn at {angular_speed:.2f} rad/s...'
-        )
+        # angular_speed:
+            # commanded angular velocity in rad/s.
+            # Positive means CCW if your Drive convention follows standard yaw.
+        # extra_angle:
+            # rotate a little more than 2*pi to ensure full coverage.
+        # timeout:
+            # safety timeout in seconds.
+        # """
+        # self.get_logger().info(
+            # f'Observing environment: rotating one full turn at {angular_speed:.2f} rad/s...'
+        # )
 
-        # Let callbacks settle.
-        start_time = time.time()
-        start_yaw = self.pose.yaw
-        accumulated_yaw = 0.0
-        last_yaw = start_yaw
+        # # Let callbacks settle.
+        # start_time = time.time()
+        # start_yaw = self.pose.yaw
+        # accumulated_yaw = 0.0
+        # last_yaw = start_yaw
 
-        target_angle = 2.0 * math.pi + extra_angle
+        # target_angle = 2.0 * math.pi + extra_angle
 
-        while rclpy.ok() and accumulated_yaw < target_angle:
-            now = time.time()
-            if now - start_time > timeout:
-                self.get_logger().warn(
-                    f'Environment observation timed out after {timeout:.1f} seconds. '
-                    f'Accumulated yaw={accumulated_yaw:.2f} rad'
-                )
-                break
+        # while rclpy.ok() and accumulated_yaw < target_angle:
+            # now = time.time()
+            # if now - start_time > timeout:
+                # self.get_logger().warn(
+                    # f'Environment observation timed out after {timeout:.1f} seconds. '
+                    # f'Accumulated yaw={accumulated_yaw:.2f} rad'
+                # )
+                # break
 
-            # Process IMU / tag localization callbacks.
-            rclpy.spin_once(self, timeout_sec=0.02)
+            # # Process IMU / tag localization callbacks.
+            # rclpy.spin_once(self, timeout_sec=0.02)
 
-            current_yaw = self.pose.yaw
-            dyaw = utils.wrap_to_pi(current_yaw - last_yaw)
-            accumulated_yaw += abs(dyaw)
-            last_yaw = current_yaw
+            # current_yaw = self.pose.yaw
+            # dyaw = utils.wrap_to_pi(current_yaw - last_yaw)
+            # accumulated_yaw += abs(dyaw)
+            # last_yaw = current_yaw
 
-            # Rotate in place.
-            # If your robot turns the wrong direction, change angular_speed to -angular_speed.
-            self.drive.publish_motor(0.0, angular_speed)
+            # # Rotate in place.
+            # # If your robot turns the wrong direction, change angular_speed to -angular_speed.
+            # self.drive.publish_motor(0.0, angular_speed)
 
-            self.log_pose()
+            # self.log_pose()
 
-            time.sleep(0.02)
+            # time.sleep(0.02)
 
-        self.drive.stop_robot(0.5)
+        # self.drive.stop_robot(0.5)
 
-        self.get_logger().info(
-            f'Environment observation complete. Accumulated yaw={accumulated_yaw:.2f} rad'
-        )
+        # self.get_logger().info(
+            # f'Environment observation complete. Accumulated yaw={accumulated_yaw:.2f} rad'
+        # )
 
     def calibrate_gyro(self, duration=cfg.GYRO_CAL_SECONDS):
         self.get_logger().info('Calibrating gyro bias, keep the robot still...')
@@ -251,8 +254,8 @@ class HW2WaypointFollower(Node):
             # self.current_target = self.waypoints[0]
             # self.observe_environment_once()
 
-            # Optional: save landmark map after the observation spin.
-            self.log_landmarks()
+            # # Optional: save landmark map after the observation spin.
+            # self.log_landmarks()
             for i in range(1, len(self.waypoints)):
                 if cfg.SCAN_AT_WAYPOINTS and i < len(self.waypoints) - 1:
                     self.traj.look_around(cfg.SCAN_STEP_DEG)
@@ -291,17 +294,17 @@ class HW2WaypointFollower(Node):
                     f'rotation={rot_err:.3f} rad'
                 )
 
-                # back at the start point: one lap done, save the map
-                x_start, y_start, _ = self.waypoints[0]
-                if math.hypot(x1 - x_start, y1 - y_start) < 1e-6:
-                    self.lap += 1
-                    self.log_landmarks()
+                # # back at the start point: one lap done, save the map
+                # x_start, y_start, _ = self.waypoints[0]
+                # if math.hypot(x1 - x_start, y1 - y_start) < 1e-6:
+                    # self.lap += 1
+                    # self.log_landmarks()
 
-                # final map (if the run did not end exactly on a lap)
-                x_start, y_start, _ = self.waypoints[0]
-                x_last, y_last, _ = self.waypoints[-1]
-                if math.hypot(x_last - x_start, y_last - y_start) >= 1e-6:
-                    self.log_landmarks()
+                # # final map (if the run did not end exactly on a lap)
+                # x_start, y_start, _ = self.waypoints[0]
+                # x_last, y_last, _ = self.waypoints[-1]
+                # if math.hypot(x_last - x_start, y_last - y_start) >= 1e-6:
+                    # self.log_landmarks()
 
                 self.drive.stop_robot(1.0)
                 self.get_logger().info('All waypoints completed.')
@@ -309,33 +312,65 @@ class HW2WaypointFollower(Node):
     def destroy_node(self):
         try:
             self.log_file.close()
-            self.map_file.close()
+            # self.map_file.close()
         except Exception:
             pass
         super().destroy_node()
 
+def plan_waypoints(start=wm.START, goal=wm.GOAL):
+    # plan from start to goal
 
-def read_waypoints_from_file(file_name: str = "hw3_combined.txt"):
-    path = file_name if os.path.isabs(file_name) else os.path.join(WAYPOINT_DIR, file_name)
-    waypoints = []
+    # get map rep
+    rep = make_representation(cfg.REPRESENTATION).build()
+    start_id, goal_id = rep.connect_start_goal(start[:2], goal[:2])
 
-    with open(path) as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith('#'):
-                continue
-            x, y, theta = (float(v) for v in line.split(','))
-            waypoints.append((x, y, theta))
+    # search map
+    ids = make_search(cfg.SEARCH).search(rep, start_id, goal_id)
+    if ids is None:
+        raise RuntimeError(f"No path from {start} to {goal} with {cfg.REPRESENTATION}")
 
-    return waypoints
+    # convert path to waypoints
+    points = [rep.nodes[i] for i in ids]
+    is_free = rep.segment_is_free if cfg.SMOOTH_PATH else None
+    waypoints = Search.path_to_waypoints(points, start[2], goal[2], is_free)
+
+    # save planned waypoints and representation
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    prefix = os.path.join(os.getcwd(), f"hw4_{cfg.REPRESENTATION}_{stamp}")
+
+    with open(prefix + "_waypoints.csv", "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["x", "y", "theta"])
+        writer.writerows(waypoints)
+
+    # store edges
+    edges = [(a, b) for a, neighbours in rep.edges.items() for b, _ in neighbours if a < b]
+    with open(prefix + "_graph.json", "w") as f:
+        json.dump({"nodes": rep.nodes, "edges": edges}, f)
+
+
+# def read_waypoints_from_file(file_name: str = "hw3_combined.txt"):
+    # path = file_name if os.path.isabs(file_name) else os.path.join(WAYPOINT_DIR, file_name)
+    # waypoints = []
+
+    # with open(path) as f:
+        # for line in f:
+            # line = line.strip()
+            # if not line or line.startswith('#'):
+                # continue
+            # x, y, theta = (float(v) for v in line.split(','))
+            # waypoints.append((x, y, theta))
+
+    # return waypoints
 
 
 def main(args=None):
     rclpy.init(args=args)
 
-    waypoints = read_waypoints_from_file("hw3_octagon.txt")
+    # waypoints = read_waypoints_from_file("hw3_octagon.txt")
+    waypoints = plan_waypoints()
 
-    waypoints = utils.feet_to_meters(waypoints)
+    # waypoints = utils.feet_to_meters(waypoints)
 
     node = HW2WaypointFollower(waypoints=waypoints)
 

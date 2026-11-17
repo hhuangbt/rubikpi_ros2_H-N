@@ -1,6 +1,13 @@
 import math
 
-LOOPS = 3
+LOOPS = 1
+
+# ---------------------------------------------------------------
+# Path planning
+# ---------------------------------------------------------------
+REPRESENTATION = "voronoi"      # "voronoi" (safest) | "visibility" (shortest)
+SEARCH = "astar"
+SMOOTH_PATH = True              # line-of-sight smoothing of the planned path
 
 # ---------------------------------------------------------------
 # Camera mounting (relative to robot centre) and TF frame names

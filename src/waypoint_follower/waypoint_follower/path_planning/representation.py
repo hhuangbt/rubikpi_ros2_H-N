@@ -11,15 +11,10 @@ class Representation:
     start_goal_links = None
 
     def __init__(self, arena=map.ARENA, obstacles=map.OBSTACLES, robot_radius=map.ROBOT_RADIUS):
-        # arena: (x_min, y_min, x_max, y_max)
-
-        # obstacles: list of polygons, each a list of (x, y) corners in order
-
-        # robot_radius: m, robot size + safety margin; obstacles grow by this, the arena shrinks by it
-
-        self.arena = arena
-        self.obstacles = obstacles
-        self.robot_radius = robot_radius
+        self.arena = arena                  # (x_min, y_min, x_max, y_max)
+        # just a square
+        self.obstacles = obstacles          # list of polygons, each a list of (x, y) corners in order
+        self.robot_radius = robot_radius    # m, robot size + margin
 
         self.free_arena = self.shrunk_arena()
         self.grown = self.grown_obstacles()
@@ -284,3 +279,15 @@ class VoronoiGraph(Representation):
                     self.add_edge(a, b)
 
         return self
+
+
+
+REPRESENTATIONS = {
+    "visibility": VisibilityGraph,
+    "voronoi": VoronoiGraph,
+}
+
+def make_representation(name):
+    if name not in REPRESENTATIONS:
+        raise ValueError(f"Unknown representation '{name}'. Options: {sorted(REPRESENTATIONS)}")
+    return REPRESENTATIONS[name]()
