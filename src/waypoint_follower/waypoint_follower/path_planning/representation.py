@@ -18,12 +18,19 @@ class Representation:
 
         # robot_radius: m, robot size + safety margin; obstacles grow by this, the arena shrinks by it
 
-        self.arena = arena
-        self.obstacles = obstacles
+        self.arena = self.shrunk_arena()
+        self.obstacles = self.grown_obstacles()
         self.robot_radius = robot_radius
+
+        self.free_arena = self.shrunk_arena()
+        self.grown = self.grown_obstacles()
+
+        self.start_goal_links = None
 
         self.nodes = [] # [(x, y)], index = node id
         self.edges = {} # node id -> [(neighbour id, length)]
+
+        self.SEGMENT_STEP = 0.01 # m, how finely to check for intersecting lines
 
     #  graph
     def add_node(self, point):
@@ -50,228 +57,155 @@ class Representation:
         raise NotImplementedError
 
     def connect_start_goal(self, start, goal):
-        start_xy = (start[0], start[1])
-        goal_xy = (goal[0], goal[1])
+        """
+        Add start and goal as nodes and connect each to every node it can reach in a straight line.
+        Returns (start id, goal id).
+        """
 
-        if not self.point_is_free(start_xy):
-            raise ValueError(f"Start point is not in free space: {start_xy}")
+        for point in (start, goal):
+            if not self.point_is_free(point):
+                raise ValueError(f"{point} is inside a grown obstacle or too close to a wall")
 
-        if not self.point_is_free(goal_xy):
-            raise ValueError(f"Goal point is not in free space: {goal_xy}")
+        ids = []
+        for point in (start, goal):
+            new_id = self.add_node(point)
 
-        existing_nodes = list(range(len(self.nodes)))
+            # reachable nodes, nearest first (start can link to goal when the goal is added)
+            reachable = []
+            for node_idx in range(new_id):
+                if self.segment_is_free(point, self.nodes[node_idx]):
+                    reachable.append(node_idx)
+            # sort by smallest distances
+            sorted(reachable, key=lambda x: math.dist(point, x))
 
-        start_id = self.add_node(start_xy)
-        goal_id = self.add_node(goal_xy)
+            # add an edge to the closest nodes under links
+            for other in reachable[:self.start_goal_links]:
+                self.add_edge(new_id, other)
 
-        def visible(a, b):
-            if hasattr(self, "_visibility_segment_is_free"):
-                return self._visibility_segment_is_free(a, b)
-            return self.segment_is_free(a, b)
-
-        if visible(start_xy, goal_xy):
-            self.add_edge(start_id, goal_id)
-
-        for node_id in existing_nodes:
-            p = self.nodes[node_id]
-
-            if visible(start_xy, p):
-                self.add_edge(start_id, node_id)
-
-            if visible(goal_xy, p):
-                self.add_edge(goal_id, node_id)
-
-        return start_id, goal_id
+            ids.append(new_id)
+        return tuple(ids)
 
     #  geometry
     def grown_obstacles(self):
-        """The obstacles grown by robot_radius (the configuration-space obstacles)."""
-        # TODO
+        def unit_normal(edge):
+            p1, p2 = edge
+            x, y = p1
+            nx, ny = p2
+
+            dx, dy = (nx - x, ny - y)
+            length = math.sqrt(dx**2 + dy**2)
+
+            return (-dy / length, dx / length)
+
+        # The obstacles grown by robot_radius (the configuration-space obstacles).
+        # assuming that the polygons are listed in clockwise order for building
+        
         grown = []
-        r = self.robot_radius
+        for obstacle in self.obstacles:
+            edges = list(zip(obstacle, obstacle[1:] + obstacle[:1]))
+            corners = []
+            # new corners are at the intersection of edge lines after being normaled out
+            # each corner is shared by the edge coming into it and the edge leaving it
+            for edge_in, edge_out in zip(edges, edges[1:] + edges[:1]):
+                corner_x, corner_y = edge_in[1]
+                n1x, n1y = unit_normal(edge_in)
+                n2x, n2y = unit_normal(edge_out)
 
-        for poly in self.obstacles:
-            xs = [p[0] for p in poly]
-            ys = [p[1] for p in poly]
+                # push the corner out halfway between the two normals
+                bisector_x, bisector_y = n1x + n2x, n1y + n2y
 
-            xmin = min(xs) - r
-            xmax = max(xs) + r
-            ymin = min(ys) - r
-            ymax = max(ys) + r
+                # dot product of two unit vectors = cos of the angle between them
+                # (1 for a straight edge, 0 for a square corner, near -1 for a very sharp one)
+                cos_between = n1x * n2x + n1y * n2y
 
-            grown.append([
-                (xmin, ymin),
-                (xmax, ymin),
-                (xmax, ymax),
-                (xmin, ymax),
-            ])
+                # moving `scale` along the bisector takes the corner this far from each edge line:
+                #   scale * (bisector . n1) = scale * (n1.n1 + n2.n1) = scale * (1 + cos_between)
+                # and we need that to be exactly robot_radius
+                scale = self.robot_radius / (1 + cos_between)
 
+                corners.append((corner_x + scale * bisector_x, corner_y + scale * bisector_y))
+            grown.append(corners)
         return grown
 
+
     def shrunk_arena(self):
-        """The arena shrunk by robot_radius: the robot centre must stay inside it."""
-        # TODO
+        # adjust for robot radius at edges of arena
         x_min, y_min, x_max, y_max = self.arena
-        r = self.robot_radius
+        return (x_min + self.robot_radius, 
+                y_min + self.robot_radius, 
+                x_max - self.robot_radius, 
+                y_max - self.robot_radius)
 
-        return (
-            x_min + r,
-            y_min + r,
-            x_max - r,
-            y_max - r,
-        )
+    def point_is_free(self, point: tuple):
+        # return true if robot can be at point 
+        # i.e. not in obstacle or close to wall
 
-    def point_is_free(self, point):
-        """True if the robot centre can be at point: inside the shrunk arena, outside every grown obstacle."""
-        # TODO
-        x, y = point
-        x_min, y_min, x_max, y_max = self.shrunk_arena()
-
-        if x < x_min - EPS or x > x_max + EPS:
-            return False
-
-        if y < y_min - EPS or y > y_max + EPS:
-            return False
-
-        for obs in self.grown_obstacles():
-            if self._point_in_or_on_polygon(point, obs):
-                return False
-
-        return True
-
-    def segment_is_free(self, p, q):
-        """True if the straight line p -> q never enters a grown obstacle or leaves the shrunk arena."""
-        # TODO
-        if not self.point_is_free(p):
-            return False
-
-        if not self.point_is_free(q):
-            return False
-
-        for obs in self.grown_obstacles():
-            if self._segment_intersects_polygon(p, q, obs):
-                return False
-
-        return True
-
-    # low-level geometry
-
-    @staticmethod
-    def _orientation(a, b, c):
-        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-
-    @staticmethod
-    def _point_on_segment(p, a, b):
-        cross = Representation._orientation(a, b, p)
-
-        if abs(cross) > EPS:
-            return False
-
-        return (
-            min(a[0], b[0]) - EPS <= p[0] <= max(a[0], b[0]) + EPS and
-            min(a[1], b[1]) - EPS <= p[1] <= max(a[1], b[1]) + EPS
-        )
-
-    @staticmethod
-    def _segments_intersect(a, b, c, d):
-        o1 = Representation._orientation(a, b, c)
-        o2 = Representation._orientation(a, b, d)
-        o3 = Representation._orientation(c, d, a)
-        o4 = Representation._orientation(c, d, b)
-
-        if o1 * o2 < -EPS and o3 * o4 < -EPS:
-            return True
-
-        if abs(o1) <= EPS and Representation._point_on_segment(c, a, b):
-            return True
-        if abs(o2) <= EPS and Representation._point_on_segment(d, a, b):
-            return True
-        if abs(o3) <= EPS and Representation._point_on_segment(a, c, d):
-            return True
-        if abs(o4) <= EPS and Representation._point_on_segment(b, c, d):
-            return True
-
-        return False
-
-    @staticmethod
-    def _point_in_or_on_polygon(point, poly):
+        eps = 1e-9
         x, y = point
 
-        for i in range(len(poly)):
-            a = poly[i]
-            b = poly[(i + 1) % len(poly)]
-
-            if Representation._point_on_segment(point, a, b):
-                return True
-
-        inside = False
-        j = len(poly) - 1
-
-        for i in range(len(poly)):
-            xi, yi = poly[i]
-            xj, yj = poly[j]
-
-            if (yi > y) != (yj > y):
-                x_cross = (xj - xi) * (y - yi) / ((yj - yi) + EPS) + xi
-                if x < x_cross:
-                    inside = not inside
-
-            j = i
-
-        return inside
-
-    @staticmethod
-    def _point_strictly_inside_polygon(point, poly):
-        if not Representation._point_in_or_on_polygon(point, poly):
+        # check arena bounds
+        x_min, y_min, x_max, y_max = self.free_arena
+        if not (x_min <= x <= x_max and y_min <= y <= y_max):
             return False
 
-        for i in range(len(poly)):
-            a = poly[i]
-            b = poly[(i + 1) % len(poly)]
+        # check obstacles bounds
+        # just shoot a ray from the point to the right and count the edges it crosses;
+        # if no obstacles, will not hit any edge
+        # if inside obstacle, will hit 1 edge
+        # if outside, and obstacle is to the right, will hit 2 edges
+        # repeat -> is inside obstacle on map only if it hits an odd number of edges
+        for obstacle in self.grown:
+            crossings = 0
+            on_outline = False
+            
+            # check if point is on an edge for a given point, or on the interior of an obstacle
+            for (x1, y1), (x2, y2) in zip(obstacle, obstacle[1:] + obstacle[:1]):
+                # vectors from the edge's start to its end, and to the point
+                edge_x, edge_y = x2 - x1, y2 - y1
+                to_point_x, to_point_y = x - x1, y - y1
 
-            if Representation._point_on_segment(point, a, b):
+                # cross product is 0 when the point lies on the edge's (infinite) line
+                cross = edge_x * to_point_y - edge_y * to_point_x
+                on_line = abs(cross) < eps
+
+                # and it must also lie between the edge's ends
+                within_x = min(x1, x2) - eps <= x <= max(x1, x2) + eps
+                within_y = min(y1, y2) - eps <= y <= max(y1, y2) + eps
+
+                if on_line and within_x and within_y:
+                    on_outline = True
+                    break
+
+                # count edges the ray (going right from the point) crosses
+                if (y1 > y) != (y2 > y):
+                    x_cross = x1 + (y - y1) * (x2 - x1) / (y2 - y1)
+                    if x_cross > x:
+                        crossings += 1
+
+            # odd number of crossings: the point is inside this obstacle
+            if not on_outline and crossings % 2 == 1:
                 return False
 
         return True
 
-    @staticmethod
-    def _segment_intersects_polygon(p, q, poly):
-        if Representation._point_in_or_on_polygon(p, poly):
-            return True
-
-        if Representation._point_in_or_on_polygon(q, poly):
-            return True
-
-        for i in range(len(poly)):
-            a = poly[i]
-            b = poly[(i + 1) % len(poly)]
-
-            if Representation._segments_intersect(p, q, a, b):
-                return True
-
-        return False
-
-    @staticmethod
-    def _segment_intersects_polygon_interior(p, q, poly):
-        """
-        True if segment enters polygon interior.
-        Boundary touching is allowed. Used by VisibilityGraph.
-        """
-        samples = 80
-
-        for k in range(1, samples):
-            t = k / samples
-            point = (
-                p[0] + t * (q[0] - p[0]),
-                p[1] + t * (q[1] - p[1]),
-            )
-
-            if Representation._point_strictly_inside_polygon(point, poly):
-                return True
-
-        return False
-
-
+    def segment_is_free(self, p: tuple, q: tuple):
+        # does the segment go through or hit an obstacle
+        segments = math.ceil(math.dist(p, q) / self.SEGMENT_STEP)
+        steps = max(1, segments)
+        
+        # check for each point on the line segment
+        # if any are inside 
+        px, py = p
+        qx, qy = q
+        dx = qx - px
+        dy = qy - py
+        for i in range(steps + 1):
+            t = i / steps       # fraction up line segment
+            x = px + t * dx 
+            y = py + t * dy
+            if not self.point_is_free((x, y)):
+                return False
+        return True
 
 class VisibilityGraph(Representation):
     def build(self):
