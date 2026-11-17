@@ -4,6 +4,7 @@ Search over a representation graph, and turning the result into waypoints for th
 import math
 
 from representation import Representation
+import core.world_map as map
 
 class Search:
 
@@ -24,7 +25,7 @@ class AStar(Search):
         """Estimated remaining cost from node to goal."""
         return math.dist(representation.nodes[node], representation.nodes[goal])
 
-    def search(self, representation: Representation, start, goal):
+    def search(self, representation: Representation, start=map.START, goal=map.GOAL):
         # TODO
         raise NotImplementedError
 

@@ -5,9 +5,11 @@ Every representation produces a graph of nodes (x, y) and edges (w/ lengths)
 """
 import math
 
+import core.world_map as map
+
 
 class Representation:
-    def __init__(self, arena, obstacles, robot_radius):
+    def __init__(self, arena=map.ARENA, obstacles=map.OBSTACLES, robot_radius=map.ROBOT_RADIUS):
         # arena: (x_min, y_min, x_max, y_max)
 
         # obstacles: list of polygons, each a list of (x, y) corners in order
