@@ -212,44 +212,17 @@ class VisibilityGraph(Representation):
         self.nodes = []
         self.edges = {}
 
-        for poly in self.grown_obstacles():
+        for poly in self.grown:
             for corner in poly:
                 self.add_node(corner)
 
         n = len(self.nodes)
-
         for i in range(n):
             for j in range(i + 1, n):
-                if self._visibility_segment_is_free(self.nodes[i], self.nodes[j]):
+                if self.segment_is_free(self.nodes[i], self.nodes[j]):
                     self.add_edge(i, j)
 
         return self
-
-    def _point_inside_shrunk_arena(self, point):
-        x, y = point
-        x_min, y_min, x_max, y_max = self.shrunk_arena()
-
-        return (
-            x_min - EPS <= x <= x_max + EPS and
-            y_min - EPS <= y <= y_max + EPS
-        )
-
-    def _visibility_segment_is_free(self, p, q):
-        """
-        VisibilityGraph allows endpoints on grown-obstacle boundaries,
-        but the segment cannot pass through obstacle interior.
-        """
-        if not self._point_inside_shrunk_arena(p):
-            return False
-
-        if not self._point_inside_shrunk_arena(q):
-            return False
-
-        for obs in self.grown_obstacles():
-            if self._segment_intersects_polygon_interior(p, q, obs):
-                return False
-
-        return True
 
 
 class VoronoiGraph(Representation):

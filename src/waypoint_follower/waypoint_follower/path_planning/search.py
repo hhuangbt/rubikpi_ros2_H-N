@@ -4,19 +4,18 @@ Search over a representation graph, and turning the result into waypoints for th
 import math
 
 from .representation import Representation
-import core.world_map as map
+import heapq
 
 class Search:
 
-    def search(self, representation: Representation, start, goal):
+    def search(self, representation: Representation, start_id, goal_id):
         raise NotImplementedError
 
     @staticmethod
-    def path_to_waypoints(points, merge_angle=math.radians(10), final_theta=None):
+    def path_to_waypoints(points, start_theta, final_theta=None, is_free=None):
         """
         Turn any path [(x, y)] from any search into waypoints [(x, y, theta)] for the waypoint follower.
         """
-        # TODO
         if points is None:
             return []
 
@@ -24,17 +23,19 @@ class Search:
             return []
 
         if len(points) == 1:
-            theta = final_theta if final_theta is not None else 0.0
+            theta = final_theta if final_theta is not None else start_theta
             return [(points[0][0], points[0][1], theta)]
 
-        simplified = Search._merge_collinear(points, merge_angle=merge_angle)
+        simplified = Search._smooth(points, is_free) if is_free else list(points)
 
         waypoints = []
 
         for i in range(len(simplified)):
             x, y = simplified[i]
 
-            if i < len(simplified) - 1:
+            if i == 0:
+                theta = start_theta
+            elif i < len(simplified) - 1:
                 nx, ny = simplified[i + 1]
                 theta = math.atan2(ny - y, nx - x)
             else:
@@ -50,31 +51,22 @@ class Search:
 
 
     @staticmethod
-    def _merge_collinear(points, merge_angle=math.radians(10)):
+    def _smooth(points, is_free):
         """
-        Remove intermediate points where the direction change is smaller than merge_angle.
+        Line-of-sight smoothing: from the last kept point, jump to the furthest later point
+        that is directly reachable (is_free), keep it, repeat.
         """
-        if len(points) <= 2:
-            return list(points)
+        kept = [points[0]]
+        i = 0
 
-        merged = [points[0]]
+        while i < len(points) - 1:
+            j = len(points) - 1
+            while j > i + 1 and not is_free(points[i], points[j]):
+                j -= 1
+            kept.append(points[j])
+            i = j
 
-        for i in range(1, len(points) - 1):
-            prev_pt = merged[-1]
-            curr_pt = points[i]
-            next_pt = points[i + 1]
-
-            a1 = math.atan2(curr_pt[1] - prev_pt[1], curr_pt[0] - prev_pt[0])
-            a2 = math.atan2(next_pt[1] - curr_pt[1], next_pt[0] - curr_pt[0])
-
-            diff = abs(Search._angle_diff(a2, a1))
-
-            if diff >= merge_angle:
-                merged.append(curr_pt)
-
-        merged.append(points[-1])
-
-        return merged
+        return kept
 
     @staticmethod
     def _angle_diff(a, b):
@@ -92,13 +84,7 @@ class AStar(Search):
         """Estimated remaining cost from node to goal."""
         return math.dist(representation.nodes[node], representation.nodes[goal])
 
-    def search(self, representation: Representation, start=map.START, goal=map.GOAL):
-        # TODO
-        if len(representation.nodes) == 0:
-            representation.build()
-
-        start_id, goal_id = representation.connect_start_goal(start, goal)
-
+    def search(self, representation: Representation, start_id, goal_id):
         open_heap = []
         heapq.heappush(open_heap, (0.0, start_id))
 
@@ -110,11 +96,11 @@ class AStar(Search):
         }
         g_score[start_id] = 0.0
 
-        f_score = {
-            node_id: math.inf
-            for node_id in range(len(representation.nodes))
-        }
-        f_score[start_id] = self.heuristic(representation, start_id, goal_id)
+        # f_score = {
+        #     node_id: math.inf
+        #     for node_id in range(len(representation.nodes))
+        # }
+        # f_score[start_id] = self.heuristic(representation, start_id, goal_id)
 
         closed = set()
 
@@ -125,13 +111,7 @@ class AStar(Search):
                 continue
 
             if current == goal_id:
-                path_points = self._reconstruct_path(representation, came_from, current)
-
-                final_theta = None
-                if len(goal) >= 3:
-                    final_theta = goal[2]
-
-                return self.path_to_waypoints(path_points, final_theta=final_theta)
+                return self._reconstruct_path(came_from, current)
 
             closed.add(current)
 
@@ -146,14 +126,13 @@ class AStar(Search):
                     g_score[neighbor] = tentative_g
 
                     f = tentative_g + self.heuristic(representation, neighbor, goal_id)
-                    f_score[neighbor] = f
 
                     heapq.heappush(open_heap, (f, neighbor))
 
-        raise RuntimeError("A* failed to find a path from start to goal.")
+        return None
 
-
-    def _reconstruct_path(representation, came_from, current):
+    @staticmethod
+    def _reconstruct_path(came_from, current):
         node_ids = [current]
 
         while current in came_from:
@@ -162,7 +141,7 @@ class AStar(Search):
 
         node_ids.reverse()
 
-        return [representation.nodes[node_id] for node_id in node_ids]
+        return node_ids
 
 
 
