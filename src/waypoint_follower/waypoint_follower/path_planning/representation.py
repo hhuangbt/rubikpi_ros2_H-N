@@ -265,14 +265,23 @@ class VoronoiGraph(Representation):
             for j in range(rows):
                 label[(i, j)] = self.nearest_source(*center(i, j))
 
-        # where is there an edge/ridge between sources
-        cell_to_node = {}
+        # mark is there an edge/ridge between sources
+        # boundaries between a cell and the one above it, marked on the lower cell
+        up_marked = set()
         for (i, j), lab in label.items():
-            right_differs   = label.get((i + 1, j), lab) != lab
-            up_differs      = label.get((i, j + 1), lab) != lab
+            if label.get((i, j + 1), lab) != lab:
+                up_marked.add((i, j))
 
-            on_ridge = up_differs or right_differs
-            if on_ridge and self.point_is_free(center(i, j)):
+        # boundaries between a cell and the one to its right, marked on the left cell,
+        # unless the cell across the boundary was already marked in the up marking
+        right_marked = set()
+        for (i, j), lab in label.items():
+            if label.get((i + 1, j), lab) != lab and (i + 1, j) not in up_marked:
+                right_marked.add((i, j))
+
+        cell_to_node = {}
+        for (i, j) in sorted(up_marked | right_marked):
+            if self.point_is_free(center(i, j)):
                 cell_to_node[(i, j)] = self.add_node(center(i, j))
 
         # for nodes marked ridge, connect them with edges

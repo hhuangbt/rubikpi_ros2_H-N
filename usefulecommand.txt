@@ -121,11 +121,13 @@ python3 analysis_output/plot_slam_run.py \
     --out analysis_output/plots/octagon_run.png
 
 python3 misc/analysis_output/plot_plan.py \
-    --graph hw4_voronoi_20261118_084206_graph.json \
-    --waypoints hw4_voronoi_20261118_084206_waypoints.csv \
+    --graph hw4_voronoi_20261118_084847_graph.json \
+    --waypoints hw4_voronoi_20261118_084847_waypoints.csv \
+    --units ft \
     --out misc/analysis_output/plot.png
 
 python3 misc/analysis_output/plot_plan.py \
-  --graph hw4_visibility_20261118_012451_graph.json \
-  --waypoints hw4_visibility_20261118_012451_waypoints.csv\
+  --graph hw4_visibility_final_nodes.json \
+  --waypoints hw4_visibility_final.csv \
+  --units ft \
   --out misc/analysis_output/plot2.png
