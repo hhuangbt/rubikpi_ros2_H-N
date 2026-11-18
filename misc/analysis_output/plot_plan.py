@@ -31,10 +31,10 @@ from waypoint_follower.core import world_map as wm
 from waypoint_follower.path_planning.representation import Representation
 
 FT = 0.3048
-PLAN_COLOUR = "#c0392b"
-DRIVEN_COLOUR = "#1f5bd6"
-GRAPH_COLOUR = "#5b8fd6"
-HEADING_COLOUR = "#1a9e4a"
+PLAN_COLOR = "#c0392b"
+DRIVEN_COLOR = "#1f5bd6"
+GRAPH_COLOR = "#5b8fd6"
+HEADING_COLOR = "#1a9e4a"
 
 
 def read_csv_xy(path, theta=False):
@@ -66,7 +66,7 @@ def scaled(xs_ys, k):
 
 
 def tags_m():
-    """Tag id -> (x, y) in metres, from world_map (TAGS in m, or TAGS_FT in ft)."""
+    """Tag id -> (x, y) in meters, from world_map (TAGS in m, or TAGS_FT in ft)."""
     if hasattr(wm, "TAGS"):
         return {t: (v[0], v[1]) for t, v in wm.TAGS.items()}
     if hasattr(wm, "TAGS_FT"):
@@ -82,7 +82,7 @@ def dist_to_segment(p, a, b):
 
 
 def min_clearance(wx, wy, step=0.01):
-    """Closest the robot centre gets to an obstacle edge or wall along the waypoint legs (m)."""
+    """Closest the robot center gets to an obstacle edge or wall along the waypoint legs (m)."""
     x_min, y_min, x_max, y_max = wm.ARENA
     edges = [(poly[k], poly[(k + 1) % len(poly)]) for poly in wm.OBSTACLES for k in range(len(poly))]
     best = math.inf
@@ -108,7 +108,7 @@ def main():
     ap.add_argument("--units", choices=["m", "ft"], default="m", help="units to plot in (default m)")
     args = ap.parse_args()
 
-    # everything is computed in metres; k converts to the plotting unit
+    # everything is computed in meters; k converts to the plotting unit
     k = 1.0 if args.units == "m" else 1.0 / FT
     unit = args.units
     small_unit, small_k = ("cm", 100.0) if unit == "m" else ("in", 1.0 / FT * 12.0)
@@ -126,7 +126,7 @@ def main():
 
     rep = Representation()  # only for the grown obstacles / shrunk arena, no build
     x_min, y_min, x_max, y_max = wm.ARENA
-    centre = ((x_min + x_max) / 2, (y_min + y_max) / 2)
+    center = ((x_min + x_max) / 2, (y_min + y_max) / 2)
 
     fig = plt.figure(figsize=(12.5, 8.5))
     grid = fig.add_gridspec(1, 2, width_ratios=[3.0, 1.15], wspace=0.04)
@@ -153,12 +153,12 @@ def main():
         on_wall = min(abs(gx - x_min), abs(gx - x_max), abs(gy - y_min), abs(gy - y_max)) < 1e-6
         if on_wall:
             # wall tag: black, label outside the arena
-            colour, ux, uy = "k", gx - centre[0], gy - centre[1]
+            color, ux, uy = "k", gx - center[0], gy - center[1]
         else:
-            # obstacle tag: white so it shows on the obstacle, label towards the obstacle's middle
+            # obstacle tag: white so it shows on the obstacle, label toward the obstacle's middle
             cx, cy = min(centroids, key=lambda c: math.dist(c, (gx, gy)))
-            colour, ux, uy = "white", cx - gx, cy - gy
-        ax.plot(gx * k, gy * k, "x", color=colour, ms=8, mew=2, zorder=6)
+            color, ux, uy = "white", cx - gx, cy - gy
+        ax.plot(gx * k, gy * k, "x", color=color, ms=8, mew=2, zorder=6)
         ax.annotate(f"{tag_id}", (gx * k, gy * k), xytext=(9 * math.copysign(1, ux) if abs(ux) > 0.05 else 0,
                                                     9 * math.copysign(1, uy) if abs(uy) > 0.05 else 0),
                     textcoords="offset points", ha="center", va="center", fontsize=8,
@@ -169,39 +169,39 @@ def main():
     # ---- representation graph: thin edges carry the shape, tiny nodes on top
     for a, b in edges:
         (x1, y1), (x2, y2) = nodes[a], nodes[b]
-        ax.plot([x1 * k, x2 * k], [y1 * k, y2 * k], "-", color=GRAPH_COLOUR, lw=1.0, alpha=0.6, zorder=1)
-    ax.scatter([p[0] * k for p in nodes], [p[1] * k for p in nodes], s=2, color=GRAPH_COLOUR, zorder=1)
-    graph_handles.append(Line2D([], [], color=GRAPH_COLOUR, lw=1.0, alpha=0.8, marker="o", ms=2,
+        ax.plot([x1 * k, x2 * k], [y1 * k, y2 * k], "-", color=GRAPH_COLOR, lw=1.0, alpha=0.6, zorder=1)
+    ax.scatter([p[0] * k for p in nodes], [p[1] * k for p in nodes], s=2, color=GRAPH_COLOR, zorder=1)
+    graph_handles.append(Line2D([], [], color=GRAPH_COLOR, lw=1.0, alpha=0.8, marker="o", ms=2,
                                 label=f"{len(nodes)} nodes, {len(edges)} edges"))
 
     # ---- driven path (estimated pose from the run)
     if args.traj:
         tx, ty = read_csv_xy(args.traj)  # type: ignore
-        ax.plot(*scaled((tx, ty), k), "-", color=DRIVEN_COLOUR, lw=2.0, alpha=0.9, zorder=4)
-        path_handles.append(Line2D([], [], color=DRIVEN_COLOUR, lw=2.0, label="driven (estimated)"))
+        ax.plot(*scaled((tx, ty), k), "-", color=DRIVEN_COLOR, lw=2.0, alpha=0.9, zorder=4)
+        path_handles.append(Line2D([], [], color=DRIVEN_COLOR, lw=2.0, label="driven (estimated)"))
 
     # ---- planned path: legs, waypoints with heading ticks, start / goal
     px, py = scaled((wx, wy), k)
-    ax.plot(px, py, ls="-", color=PLAN_COLOUR, lw=1.3, zorder=5)
-    ax.plot(px[1:-1], py[1:-1], "o", mfc="white", mec=PLAN_COLOUR, mew=1.5, ms=6, zorder=6)
+    ax.plot(px, py, ls="-", color=PLAN_COLOR, lw=1.3, zorder=5)
+    ax.plot(px[1:-1], py[1:-1], "o", mfc="white", mec=PLAN_COLOR, mew=1.5, ms=6, zorder=6)
     arrow = 0.11 * k
     for x, y, th in zip(px, py, wth):
         ax.annotate("", xy=(x + arrow * math.cos(th), y + arrow * math.sin(th)), xytext=(x, y),
-                    arrowprops=dict(arrowstyle="-|>", color=HEADING_COLOUR, lw=1.4, mutation_scale=10), zorder=8)
-    # waypoint numbers: black with a white halo, drawn on top of everything, pushed away from the arena centre
+                    arrowprops=dict(arrowstyle="-|>", color=HEADING_COLOR, lw=1.4, mutation_scale=10), zorder=8)
+    # waypoint numbers: black with a white halo, drawn on top of everything, pushed away from the arena center
     halo = [pe.withStroke(linewidth=3, foreground="white")]
     for n_wp, (x, y) in enumerate(zip(wx, wy)):
         if n_wp in (0, len(wx) - 1):
             continue
-        ux, uy = x - centre[0], y - centre[1]
+        ux, uy = x - center[0], y - center[1]
         n = math.hypot(ux, uy) or 1.0
         ax.annotate(f"{n_wp}", (x * k, y * k), xytext=(12 * ux / n, 12 * uy / n), textcoords="offset points",
                     ha="center", va="center", fontsize=9, fontweight="bold", color="black",
                     path_effects=halo, zorder=20)
-    path_handles.append(Line2D([], [], ls="-", color=PLAN_COLOUR, lw=1.3,
+    path_handles.append(Line2D([], [], ls="-", color=PLAN_COLOR, lw=1.3,
                                marker="o", mfc="white",
-                               mec=PLAN_COLOUR, ms=6, label="planned path, waypoints"))
-    path_handles.append(Line2D([], [], color=HEADING_COLOUR, marker=r"$\rightarrow$", ls="", ms=10,
+                               mec=PLAN_COLOR, ms=6, label="planned path, waypoints"))
+    path_handles.append(Line2D([], [], color=HEADING_COLOR, marker=r"$\rightarrow$", ls="", ms=10,
                                label="waypoint heading"))
 
     ax.plot(px[0], py[0], "ko", ms=8, zorder=7)
@@ -216,7 +216,7 @@ def main():
     summary = (f"path length        {length * k:.2f} {unit}\n"
                f"waypoints          {len(wx)}\n"
                f"min clearance      {clearance * small_k:.1f} {small_unit}\n"
-               f"  (robot centre to nearest\n   obstacle / wall)\n\n"
+               f"  (robot center to nearest\n   obstacle / wall)\n\n"
                f"{'':<5s}{f'x, y ({unit})':<14s}{'θ (deg)'}\n{table}")
 
     pad = 0.15
