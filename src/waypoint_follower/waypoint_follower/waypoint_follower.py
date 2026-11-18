@@ -371,9 +371,9 @@ def main(args=None):
 
     # waypoints = read_waypoints_from_file("hw3_octagon.txt")
     waypoints = plan_waypoints()
-    for wp in waypoints:
-        print(wp)
-    return 
+    # for wp in waypoints:
+    #     print(wp)
+    # return 
 
     # waypoints = utils.feet_to_meters(waypoints)
 
