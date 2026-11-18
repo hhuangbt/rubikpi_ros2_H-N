@@ -5,7 +5,7 @@ LOOPS = 1
 # ---------------------------------------------------------------
 # Path planning
 # ---------------------------------------------------------------
-REPRESENTATION = "visibility"      # "voronoi" (safest) | "visibility" (shortest)
+REPRESENTATION = "voronoi"      # "voronoi" (safest) | "visibility" (shortest)
 SEARCH = "astar"
 SMOOTH_PATH = True              # line-of-sight smoothing of the planned path
 

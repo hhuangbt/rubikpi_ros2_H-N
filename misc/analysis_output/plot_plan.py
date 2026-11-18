@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-Plot a planned path: the representation graph (nodes + edges), the map, and the waypoints.
+Plot a planned path: the representation graph (nodes + edges), the map, and the waypoints,
+in the same style as plot_slam_run.py (map on the left, grouped legends + summary on the right).
 
 Inputs are the files written by plan_waypoints():
     hw4_<rep>_<stamp>_graph.json      {"nodes": [[x, y], ...], "edges": [[a, b], ...]}
     hw4_<rep>_<stamp>_waypoints.csv   x, y, theta
 
-The arena, obstacles and robot radius come from world_map, and the grown obstacles /
+The arena, obstacles, tags and robot radius come from world_map, and the grown obstacles /
 shrunk arena from Representation (same code the planner used).
 
 Run from the folder that contains waypoint_follower/:
     python3 plot_plan.py --graph hw4_voronoi_..._graph.json --waypoints hw4_voronoi_..._waypoints.csv
-    python3 plot_plan.py ... --traj hw4_voronoi_trajectory_....csv --out plots/voronoi.png
+    python3 plot_plan.py ... --traj hw4_voronoi_trajectory_....csv -o plots/voronoi.png
 """
 import argparse
 import csv
@@ -19,10 +20,18 @@ import json
 import math
 import os
 
+import matplotlib
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 from waypoint_follower.core import world_map as wm
 from waypoint_follower.path_planning.representation import Representation
+
+FT = 0.3048
+PLAN_COLOUR = "#c0392b"
+DRIVEN_COLOUR = "#1f5bd6"
+GRAPH_COLOUR = "#5b8fd6"
 
 
 def read_csv_xy(path, theta=False):
@@ -47,6 +56,39 @@ def rect(box):
             [y_min, y_min, y_max, y_max, y_min])
 
 
+def tags_m():
+    """Tag id -> (x, y) in metres, from world_map (TAGS in m, or TAGS_FT in ft)."""
+    if hasattr(wm, "TAGS"):
+        return {t: (v[0], v[1]) for t, v in wm.TAGS.items()}
+    if hasattr(wm, "TAGS_FT"):
+        return {t: (v[0] * FT, v[1] * FT) for t, v in wm.TAGS_FT.items()}
+    return {}
+
+
+def dist_to_segment(p, a, b):
+    (px, py), (ax, ay), (bx, by) = p, a, b
+    dx, dy = bx - ax, by - ay
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.dist(p, (ax + t * dx, ay + t * dy))
+
+
+def min_clearance(wx, wy, step=0.01):
+    """Closest the robot centre gets to an obstacle edge or wall along the waypoint legs (m)."""
+    x_min, y_min, x_max, y_max = wm.ARENA
+    edges = [(poly[k], poly[(k + 1) % len(poly)]) for poly in wm.OBSTACLES for k in range(len(poly))]
+    best = math.inf
+    for k in range(len(wx) - 1):
+        a, b = (wx[k], wy[k]), (wx[k + 1], wy[k + 1])
+        n = max(1, math.ceil(math.dist(a, b) / step))
+        for i in range(n + 1):
+            t = i / n
+            p = (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+            walls = min(p[0] - x_min, x_max - p[0], p[1] - y_min, y_max - p[1])
+            obst = min((dist_to_segment(p, e0, e1) for e0, e1 in edges), default=math.inf)
+            best = min(best, walls, obst)
+    return best
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--graph", required=True, help="*_graph.json from plan_waypoints")
@@ -55,63 +97,132 @@ def main():
     ap.add_argument("--title", help="plot title (default: from the file name)")
     ap.add_argument("-o", "--out", help="save to this file instead of showing")
     args = ap.parse_args()
+    if args.out:
+        matplotlib.use("Agg")
 
     with open(args.graph) as f:
         graph = json.load(f)
     nodes = graph["nodes"]
     edges = graph["edges"]
 
-    wx, wy, wth = read_csv_xy(args.waypoints, theta=True)
+    wx, wy, wth = read_csv_xy(args.waypoints, theta=True)  # type: ignore
     length = sum(math.dist((wx[k], wy[k]), (wx[k + 1], wy[k + 1])) for k in range(len(wx) - 1))
+    clearance = min_clearance(wx, wy)
 
     rep = Representation()  # only for the grown obstacles / shrunk arena, no build
+    x_min, y_min, x_max, y_max = wm.ARENA
+    centre = ((x_min + x_max) / 2, (y_min + y_max) / 2)
 
-    fig, ax = plt.subplots(figsize=(7, 7))
+    fig = plt.figure(figsize=(12.5, 8.5))
+    grid = fig.add_gridspec(1, 2, width_ratios=[3.0, 1.15], wspace=0.04)
+    ax = fig.add_subplot(grid[0])
+    panel = fig.add_subplot(grid[1])
+    panel.axis("off")
+    map_handles, graph_handles, path_handles = [], [], []
 
-    # map
-    ax.plot(*rect(wm.ARENA), color="black", lw=2, label="arena")
-    ax.plot(*rect(rep.free_arena), color="0.5", lw=1, ls="--", label="free space boundary (grown by robot radius)")
-    for k, poly in enumerate(wm.OBSTACLES):
-        ax.fill(*closed(poly), color="0.3", label="obstacle" if k == 0 else None)
-    for k, poly in enumerate(rep.grown):
-        ax.plot(*closed(poly), color="0.5", lw=1, ls="--")
+    # ---- map: arena, free-space boundary, obstacles and their grown (C-space) outlines
+    ax.plot(*rect(wm.ARENA), ":", color="0.55", lw=1.4)
+    map_handles.append(Line2D([], [], ls=":", color="0.55", lw=1.4, label="arena"))
+    ax.plot(*rect(rep.free_arena), "--", color="0.6", lw=1.0)
+    for poly in rep.grown:
+        ax.plot(*closed(poly), "--", color="0.6", lw=1.0)
+    map_handles.append(Line2D([], [], ls="--", color="0.6", lw=1.0,
+                              label=f"C-space limit (robot radius {rep.robot_radius * 100:.0f} cm)"))
+    for poly in wm.OBSTACLES:
+        ax.fill(*closed(poly), color="0.35", zorder=2)
+    map_handles.append(Patch(color="0.35", label="obstacle"))
 
-    # representation graph
+    tags = tags_m()
+    centroids = [(sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly)) for poly in wm.OBSTACLES]
+    for tag_id, (gx, gy) in tags.items():
+        on_wall = min(abs(gx - x_min), abs(gx - x_max), abs(gy - y_min), abs(gy - y_max)) < 1e-6
+        if on_wall:
+            # wall tag: black, label outside the arena
+            colour, ux, uy = "k", gx - centre[0], gy - centre[1]
+        else:
+            # obstacle tag: white so it shows on the obstacle, label towards the obstacle's middle
+            cx, cy = min(centroids, key=lambda c: math.dist(c, (gx, gy)))
+            colour, ux, uy = "white", cx - gx, cy - gy
+        ax.plot(gx, gy, "x", color=colour, ms=8, mew=2, zorder=6)
+        ax.annotate(f"{tag_id}", (gx, gy), xytext=(9 * math.copysign(1, ux) if abs(ux) > 0.05 else 0,
+                                                    9 * math.copysign(1, uy) if abs(uy) > 0.05 else 0),
+                    textcoords="offset points", ha="center", va="center", fontsize=8,
+                    color="0.3" if on_wall else "white", zorder=6)
+    if tags:
+        map_handles.append(Line2D([], [], marker="x", color="k", ls="", ms=8, mew=2, label="tag (known position)"))
+
+    # ---- representation graph: thin edges carry the shape, tiny nodes on top
     for a, b in edges:
         (x1, y1), (x2, y2) = nodes[a], nodes[b]
-        ax.plot([x1, x2], [y1, y2], color="tab:blue", lw=0.6, alpha=0.35)
-    ax.scatter([p[0] for p in nodes], [p[1] for p in nodes], s=4, color="tab:blue",
-               label=f"graph ({len(nodes)} nodes, {len(edges)} edges)")
+        ax.plot([x1, x2], [y1, y2], "-", color=GRAPH_COLOUR, lw=1.0, alpha=0.6, zorder=1)
+    ax.scatter([p[0] for p in nodes], [p[1] for p in nodes], s=2, color=GRAPH_COLOUR, zorder=1)
+    graph_handles.append(Line2D([], [], color=GRAPH_COLOUR, lw=1.0, alpha=0.8, marker="o", ms=2,
+                                label=f"{len(nodes)} nodes, {len(edges)} edges"))
 
-    # driven path
+    # ---- driven path (estimated pose from the run)
     if args.traj:
-        tx, ty = read_csv_xy(args.traj)
-        ax.plot(tx, ty, color="tab:green", lw=1.5, label="driven (estimated)")
+        tx, ty = read_csv_xy(args.traj)  # type: ignore
+        ax.plot(tx, ty, "-", color=DRIVEN_COLOUR, lw=2.0, alpha=0.9, zorder=4)
+        path_handles.append(Line2D([], [], color=DRIVEN_COLOUR, lw=2.0, label="driven (estimated)"))
 
-    # planned path + headings
-    ax.plot(wx, wy, color="tab:red", lw=2.5, marker="o", ms=5, label=f"planned path ({length:.2f} m)")
-    arrow = 0.12
+    # ---- planned path: legs, waypoints with heading ticks, start / goal
+    ax.plot(wx, wy, "--", color=PLAN_COLOUR, lw=1.8, zorder=5)
+    ax.plot(wx[1:-1], wy[1:-1], "o", mfc="white", mec=PLAN_COLOUR, mew=1.5, ms=6, zorder=6)
     for x, y, th in zip(wx, wy, wth):
-        ax.arrow(x, y, arrow * math.cos(th), arrow * math.sin(th),
-                 head_width=0.04, color="tab:red", length_includes_head=True)
+        ax.annotate("", xy=(x + 0.11 * math.cos(th), y + 0.11 * math.sin(th)), xytext=(x, y),
+                    arrowprops=dict(arrowstyle="-|>", color=PLAN_COLOUR, lw=1.2, mutation_scale=9), zorder=6)
     for k, (x, y) in enumerate(zip(wx, wy)):
-        ax.annotate(f"WP{k}", (x, y), textcoords="offset points", xytext=(6, 6), fontsize=8)
+        if k in (0, len(wx) - 1):
+            continue
+        ux, uy = x - centre[0], y - centre[1]
+        n = math.hypot(ux, uy) or 1.0
+        ax.annotate(f"{k}", (x, y), xytext=(11 * ux / n, 11 * uy / n), textcoords="offset points",
+                    ha="center", va="center", fontsize=8.5, fontweight="bold", color=PLAN_COLOUR, zorder=7)
+    path_handles.append(Line2D([], [], ls="--", color=PLAN_COLOUR, lw=1.8, marker="o", mfc="white",
+                               mec=PLAN_COLOUR, ms=6, label="planned path, waypoints"))
+    path_handles.append(Line2D([], [], color=PLAN_COLOUR, marker=r"$\rightarrow$", ls="", ms=10,
+                               label="waypoint heading"))
 
-    ax.plot(wx[0], wy[0], marker="s", ms=10, color="tab:orange", ls="none", label="start")
-    ax.plot(wx[-1], wy[-1], marker="*", ms=14, color="tab:purple", ls="none", label="goal")
+    ax.plot(wx[0], wy[0], "ko", ms=8, zorder=7)
+    ax.plot(wx[-1], wy[-1], "*", color="k", ms=14, zorder=7)
+    path_handles.append(Line2D([], [], marker="o", color="k", ls="", ms=8, label="start"))
+    path_handles.append(Line2D([], [], marker="*", color="k", ls="", ms=13, label="goal"))
 
-    title = args.title or os.path.basename(args.graph).replace("_graph.json", "")
-    ax.set_title(title)
-    ax.set_xlabel("x (m)")
-    ax.set_ylabel("y (m)")
+    # ---- summary
+    rows = [(f"WP{k}", f"({x:.2f}, {y:.2f})", f"{math.degrees(th):6.0f}") for k, (x, y, th) in enumerate(zip(wx, wy, wth))]
+    table = "\n".join(f"{a:<5s}{b:<14s}{c}" for a, b, c in rows)
+    summary = (f"path length        {length:.2f} m\n"
+               f"waypoints          {len(wx)}\n"
+               f"min clearance      {clearance * 100:.1f} cm\n"
+               f"  (robot centre to nearest\n   obstacle / wall)\n\n"
+               f"{'':<5s}{'x, y (m)':<14s}{'θ (deg)'}\n{table}")
+
+    pad = 0.15
+    ax.set_xlim(x_min - pad, x_max + pad)
+    ax.set_ylim(y_min - pad, y_max + pad)
     ax.set_aspect("equal")
     ax.grid(alpha=0.3)
-    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1), fontsize=8)
-    fig.tight_layout()
+    ax.set_xlabel("x (m)")
+    ax.set_ylabel("y (m)")
+    ax.set_title(args.title or os.path.basename(args.graph).replace("_graph.json", ""))
+
+    # legends grouped in the side panel, stacked top to bottom, then the summary under them
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer() # type: ignore
+    y = 1.0
+    for title, handles in (("Map", map_handles), ("Graph", graph_handles), ("Path", path_handles)):
+        leg = panel.legend(handles=handles, title=title, loc="upper left", bbox_to_anchor=(0.0, y),
+                           fontsize=9.5, title_fontproperties={"weight": "bold", "size": 10},
+                           alignment="left", frameon=False, borderaxespad=0.0)
+        panel.add_artist(leg)
+        fig.canvas.draw()
+        y = leg.get_window_extent(renderer).transformed(panel.transAxes.inverted()).y0 - 0.03
+    panel.text(0.0, y, summary, transform=panel.transAxes, fontsize=9.5, va="top", family="monospace",
+               bbox=dict(boxstyle="round", fc="white", ec="0.7"))
 
     if args.out:
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-        fig.savefig(args.out, dpi=200, bbox_inches="tight")
+        fig.savefig(args.out, dpi=150, bbox_inches="tight")
         print(f"saved {args.out}")
     else:
         plt.show()
