@@ -1,0 +1,1028 @@
+[INFO] [1795044434.154706028] [hw2_waypoint_follower]: HW2 waypoint follower started.
+[INFO] [1795044434.155386889] [hw2_waypoint_follower]: Subscribing to: imu_data
+[INFO] [1795044434.155962181] [hw2_waypoint_follower]: Publishing to: motor_commands
+[INFO] [1795044434.156521068] [hw2_waypoint_follower]: Logging trajectory to: /home/ubuntu/rubikpi_ros2_H-N/hw2_trajectory_20261118_232714.csv
+[INFO] [1795044434.157022300] [hw2_waypoint_follower]: Waiting for IMU data...
+[INFO] [1795044434.255129562] [hw2_waypoint_follower]: IMU data received.
+[INFO] [1795044434.255720374] [hw2_waypoint_follower]: Calibrating gyro bias, keep the robot still...
+[INFO] [1795044436.315511718] [hw2_waypoint_follower]: Gyro bias = 0.893 deg/s
+[INFO] [1795044436.825261252] [hw2_waypoint_follower]: Starting HW2 waypoint traversal.
+[INFO] [1795044436.830416695] [hw2_waypoint_follower]: ========== Loop 1/1: look around at start ==========
+[INFO] [1795044436.834571236] [hw2_waypoint_follower]: ========== Segment 1 ==========
+[INFO] [1795044436.838304542] [hw2_waypoint_follower]: From WP 0: (0.46, 0.46, 0.79) to WP 1: (1.62, 0.81, 1.27)
+[INFO] [1795044436.841634164] [hw2_waypoint_follower]: Segment distance=1.220 m, segment heading=0.297 rad, final heading=1.274 rad
+[INFO] [1795044436.850265735] [hw2_waypoint_follower]: [HW3] Stop-and-go to (1.62, 0.81), rho=1.220, max hops=9
+[INFO] [1795044436.876222060] [hw2_waypoint_follower]: [HW3 HOP] x=0.46, y=0.46, yaw=0.78, rho=1.220, alpha=-0.480, driven=0.001/0.500, v=0.080, w=-0.080, L=0.095, R=0.039
+[INFO] [1795044436.887723842] [hw2_waypoint_follower]: [HW3 HOP] x=0.46, y=0.46, yaw=0.78, rho=1.220, alpha=-0.480, driven=0.002/0.500, v=0.160, w=-0.160, L=0.191, R=0.077
+[INFO] [1795044436.902894766] [hw2_waypoint_follower]: [HW3 HOP] x=0.46, y=0.46, yaw=0.78, rho=1.218, alpha=-0.480, driven=0.006/0.500, v=0.240, w=-0.240, L=0.286, R=0.116
+[INFO] [1795044436.918539579] [hw2_waypoint_follower]: [HW3 HOP] x=0.46, y=0.46, yaw=0.78, rho=1.215, alpha=-0.482, driven=0.011/0.500, v=0.320, w=-0.320, L=0.382, R=0.154
+[INFO] [1795044436.933630766] [hw2_waypoint_follower]: [HW3 HOP] x=0.47, y=0.47, yaw=0.78, rho=1.212, alpha=-0.483, driven=0.017/0.500, v=0.350, w=-0.400, L=0.431, R=0.158
+[INFO] [1795044436.949619681] [hw2_waypoint_follower]: [HW3 HOP] x=0.47, y=0.47, yaw=0.78, rho=1.208, alpha=-0.485, driven=0.022/0.500, v=0.350, w=-0.480, L=0.453, R=0.142
+[INFO] [1795044436.965501309] [hw2_waypoint_follower]: [HW3 HOP] x=0.47, y=0.47, yaw=0.78, rho=1.204, alpha=-0.487, driven=0.028/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044436.982555187] [hw2_waypoint_follower]: [HW3 HOP] x=0.48, y=0.48, yaw=0.78, rho=1.199, alpha=-0.487, driven=0.033/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044436.994834754] [hw2_waypoint_follower]: [HW3 HOP] x=0.48, y=0.48, yaw=0.78, rho=1.196, alpha=-0.489, driven=0.037/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.001878256] [hw2_waypoint_follower]: [HW3 HOP] x=0.48, y=0.48, yaw=0.78, rho=1.192, alpha=-0.490, driven=0.041/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.016797054] [hw2_waypoint_follower]: [HW3 HOP] x=0.48, y=0.48, yaw=0.78, rho=1.190, alpha=-0.491, driven=0.046/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.031293940] [hw2_waypoint_follower]: [HW3 HOP] x=0.49, y=0.49, yaw=0.78, rho=1.186, alpha=-0.493, driven=0.051/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.046581422] [hw2_waypoint_follower]: [HW3 HOP] x=0.49, y=0.49, yaw=0.78, rho=1.182, alpha=-0.495, driven=0.056/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.062182123] [hw2_waypoint_follower]: [HW3 HOP] x=0.49, y=0.49, yaw=0.78, rho=1.178, alpha=-0.496, driven=0.061/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.077068839] [hw2_waypoint_follower]: [HW3 HOP] x=0.50, y=0.50, yaw=0.78, rho=1.174, alpha=-0.498, driven=0.067/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.083274141] [hw2_waypoint_follower]: [HW3 HOP] x=0.50, y=0.50, yaw=0.75, rho=1.170, alpha=-0.477, driven=0.069/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.089416113] [hw2_waypoint_follower]: [HW3 HOP] x=0.50, y=0.50, yaw=0.75, rho=1.169, alpha=-0.477, driven=0.071/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.104213561] [hw2_waypoint_follower]: [HW3 HOP] x=0.50, y=0.50, yaw=0.75, rho=1.167, alpha=-0.478, driven=0.076/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.119425109] [hw2_waypoint_follower]: [HW3 HOP] x=0.51, y=0.51, yaw=0.75, rho=1.163, alpha=-0.480, driven=0.082/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.134667801] [hw2_waypoint_follower]: [HW3 HOP] x=0.51, y=0.51, yaw=0.75, rho=1.159, alpha=-0.481, driven=0.087/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.151233260] [hw2_waypoint_follower]: [HW3 HOP] x=0.51, y=0.51, yaw=0.75, rho=1.155, alpha=-0.483, driven=0.092/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.166295126] [hw2_waypoint_follower]: [HW3 HOP] x=0.52, y=0.51, yaw=0.75, rho=1.151, alpha=-0.485, driven=0.098/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.187224597] [hw2_waypoint_follower]: [HW3 HOP] x=0.52, y=0.52, yaw=0.68, rho=1.147, alpha=-0.411, driven=0.103/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.196144908] [hw2_waypoint_follower]: [HW3 HOP] x=0.52, y=0.52, yaw=0.67, rho=1.143, alpha=-0.412, driven=0.109/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.204568674] [hw2_waypoint_follower]: [HW3 HOP] x=0.52, y=0.52, yaw=0.67, rho=1.139, alpha=-0.413, driven=0.111/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.219538252] [hw2_waypoint_follower]: [HW3 HOP] x=0.53, y=0.52, yaw=0.67, rho=1.137, alpha=-0.414, driven=0.117/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.234236849] [hw2_waypoint_follower]: [HW3 HOP] x=0.53, y=0.53, yaw=0.67, rho=1.133, alpha=-0.415, driven=0.122/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.250836525] [hw2_waypoint_follower]: [HW3 HOP] x=0.54, y=0.53, yaw=0.67, rho=1.129, alpha=-0.417, driven=0.127/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.265935108] [hw2_waypoint_follower]: [HW3 HOP] x=0.54, y=0.53, yaw=0.67, rho=1.125, alpha=-0.419, driven=0.133/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.280955725] [hw2_waypoint_follower]: [HW3 HOP] x=0.54, y=0.54, yaw=0.67, rho=1.120, alpha=-0.420, driven=0.138/0.500, v=0.350, w=-0.550, L=0.472, R=0.127
+[INFO] [1795044437.286936192] [hw2_waypoint_follower]: [HW3 HOP] x=0.54, y=0.54, yaw=0.57, rho=1.116, alpha=-0.316, driven=0.140/0.500, v=0.350, w=-0.470, L=0.450, R=0.144
+[INFO] [1795044437.294211248] [hw2_waypoint_follower]: [HW3 HOP] x=0.55, y=0.54, yaw=0.57, rho=1.115, alpha=-0.316, driven=0.142/0.500, v=0.350, w=-0.443, L=0.443, R=0.149
+[INFO] [1795044437.309522428] [hw2_waypoint_follower]: [HW3 HOP] x=0.55, y=0.54, yaw=0.57, rho=1.113, alpha=-0.317, driven=0.148/0.500, v=0.350, w=-0.443, L=0.443, R=0.149
+[INFO] [1795044437.324944229] [hw2_waypoint_follower]: [HW3 HOP] x=0.55, y=0.54, yaw=0.57, rho=1.108, alpha=-0.318, driven=0.153/0.500, v=0.350, w=-0.445, L=0.444, R=0.149
+[INFO] [1795044437.339851725] [hw2_waypoint_follower]: [HW3 HOP] x=0.56, y=0.55, yaw=0.57, rho=1.104, alpha=-0.319, driven=0.159/0.500, v=0.350, w=-0.447, L=0.444, R=0.149
+[INFO] [1795044437.355318733] [hw2_waypoint_follower]: [HW3 HOP] x=0.56, y=0.55, yaw=0.57, rho=1.100, alpha=-0.321, driven=0.164/0.500, v=0.350, w=-0.449, L=0.445, R=0.148
+[INFO] [1795044437.371268589] [hw2_waypoint_follower]: [HW3 HOP] x=0.57, y=0.55, yaw=0.57, rho=1.096, alpha=-0.322, driven=0.170/0.500, v=0.350, w=-0.451, L=0.445, R=0.148
+[INFO] [1795044437.385235180] [hw2_waypoint_follower]: [HW3 HOP] x=0.57, y=0.55, yaw=0.45, rho=1.091, alpha=-0.209, driven=0.175/0.500, v=0.350, w=-0.371, L=0.423, R=0.164
+[INFO] [1795044437.390141362] [hw2_waypoint_follower]: [HW3 HOP] x=0.57, y=0.55, yaw=0.45, rho=1.087, alpha=-0.209, driven=0.177/0.500, v=0.350, w=-0.292, L=0.401, R=0.181
+[INFO] [1795044437.404376173] [hw2_waypoint_follower]: [HW3 HOP] x=0.57, y=0.55, yaw=0.45, rho=1.085, alpha=-0.209, driven=0.182/0.500, v=0.350, w=-0.293, L=0.402, R=0.180
+[INFO] [1795044437.419642667] [hw2_waypoint_follower]: [HW3 HOP] x=0.58, y=0.56, yaw=0.45, rho=1.081, alpha=-0.210, driven=0.187/0.500, v=0.350, w=-0.294, L=0.402, R=0.180
+[INFO] [1795044437.434873642] [hw2_waypoint_follower]: [HW3 HOP] x=0.58, y=0.56, yaw=0.45, rho=1.077, alpha=-0.211, driven=0.192/0.500, v=0.350, w=-0.295, L=0.402, R=0.180
+[INFO] [1795044437.450087481] [hw2_waypoint_follower]: [HW3 HOP] x=0.59, y=0.56, yaw=0.45, rho=1.073, alpha=-0.211, driven=0.197/0.500, v=0.350, w=-0.296, L=0.403, R=0.180
+[INFO] [1795044437.466098063] [hw2_waypoint_follower]: [HW3 HOP] x=0.59, y=0.56, yaw=0.45, rho=1.068, alpha=-0.212, driven=0.203/0.500, v=0.350, w=-0.297, L=0.403, R=0.179
+[INFO] [1795044437.481148367] [hw2_waypoint_follower]: [HW3 HOP] x=0.59, y=0.56, yaw=0.45, rho=1.064, alpha=-0.213, driven=0.208/0.500, v=0.350, w=-0.298, L=0.403, R=0.179
+[INFO] [1795044437.486338184] [hw2_waypoint_follower]: [HW3 HOP] x=0.60, y=0.56, yaw=0.35, rho=1.059, alpha=-0.109, driven=0.210/0.500, v=0.350, w=-0.218, L=0.381, R=0.196
+[INFO] [1795044437.491258740] [hw2_waypoint_follower]: [HW3 HOP] x=0.60, y=0.57, yaw=0.35, rho=1.058, alpha=-0.109, driven=0.212/0.500, v=0.350, w=-0.152, L=0.363, R=0.209
+[INFO] [1795044437.496446266] [hw2_waypoint_follower]: [HW3 HOP] x=0.60, y=0.57, yaw=0.35, rho=1.056, alpha=-0.108, driven=0.214/0.500, v=0.350, w=-0.152, L=0.363, R=0.210
+[INFO] [1795044437.511264807] [hw2_waypoint_follower]: [HW3 HOP] x=0.60, y=0.57, yaw=0.35, rho=1.055, alpha=-0.108, driven=0.219/0.500, v=0.350, w=-0.152, L=0.363, R=0.209
+[INFO] [1795044437.526592080] [hw2_waypoint_follower]: [HW3 HOP] x=0.61, y=0.57, yaw=0.35, rho=1.051, alpha=-0.109, driven=0.224/0.500, v=0.350, w=-0.152, L=0.363, R=0.209
+[INFO] [1795044437.541623062] [hw2_waypoint_follower]: [HW3 HOP] x=0.61, y=0.57, yaw=0.35, rho=1.046, alpha=-0.109, driven=0.229/0.500, v=0.350, w=-0.153, L=0.363, R=0.209
+[INFO] [1795044437.556724197] [hw2_waypoint_follower]: [HW3 HOP] x=0.62, y=0.57, yaw=0.35, rho=1.042, alpha=-0.110, driven=0.235/0.500, v=0.350, w=-0.154, L=0.363, R=0.209
+[INFO] [1795044437.571749605] [hw2_waypoint_follower]: [HW3 HOP] x=0.62, y=0.57, yaw=0.35, rho=1.037, alpha=-0.110, driven=0.240/0.500, v=0.350, w=-0.154, L=0.364, R=0.209
+[INFO] [1795044437.586321593] [hw2_waypoint_follower]: [HW3 HOP] x=0.62, y=0.57, yaw=0.35, rho=1.033, alpha=-0.111, driven=0.245/0.500, v=0.350, w=-0.155, L=0.364, R=0.209
+[INFO] [1795044437.592277581] [hw2_waypoint_follower]: [HW3 HOP] x=0.63, y=0.58, yaw=0.29, rho=1.029, alpha=-0.054, driven=0.247/0.500, v=0.350, w=-0.075, L=0.342, R=0.225
+[INFO] [1795044437.597764419] [hw2_waypoint_follower]: [HW3 HOP] x=0.63, y=0.58, yaw=0.29, rho=1.027, alpha=-0.053, driven=0.249/0.500, v=0.350, w=-0.074, L=0.341, R=0.226
+[INFO] [1795044437.612560461] [hw2_waypoint_follower]: [HW3 HOP] x=0.63, y=0.58, yaw=0.29, rho=1.025, alpha=-0.053, driven=0.254/0.500, v=0.350, w=-0.074, L=0.341, R=0.226
+[INFO] [1795044437.627943617] [hw2_waypoint_follower]: [HW3 HOP] x=0.64, y=0.58, yaw=0.29, rho=1.021, alpha=-0.053, driven=0.260/0.500, v=0.350, w=-0.074, L=0.341, R=0.226
+[INFO] [1795044437.642045621] [hw2_waypoint_follower]: [HW3 HOP] x=0.64, y=0.58, yaw=0.29, rho=1.017, alpha=-0.053, driven=0.265/0.500, v=0.350, w=-0.074, L=0.342, R=0.225
+[INFO] [1795044437.658158075] [hw2_waypoint_follower]: [HW3 HOP] x=0.64, y=0.58, yaw=0.29, rho=1.012, alpha=-0.053, driven=0.270/0.500, v=0.350, w=-0.075, L=0.342, R=0.225
+[INFO] [1795044437.676302749] [hw2_waypoint_follower]: [HW3 HOP] x=0.65, y=0.58, yaw=0.29, rho=1.008, alpha=-0.054, driven=0.276/0.500, v=0.350, w=-0.075, L=0.342, R=0.225
+[INFO] [1795044437.691081864] [hw2_waypoint_follower]: [HW3 HOP] x=0.65, y=0.58, yaw=0.29, rho=1.002, alpha=-0.054, driven=0.282/0.500, v=0.350, w=-0.075, L=0.342, R=0.225
+[INFO] [1795044437.696475736] [hw2_waypoint_follower]: [HW3 HOP] x=0.65, y=0.58, yaw=0.26, rho=0.998, alpha=-0.024, driven=0.284/0.500, v=0.350, w=-0.034, L=0.330, R=0.234
+[INFO] [1795044437.701342128] [hw2_waypoint_follower]: [HW3 HOP] x=0.66, y=0.58, yaw=0.26, rho=0.996, alpha=-0.024, driven=0.286/0.500, v=0.350, w=-0.034, L=0.330, R=0.234
+[INFO] [1795044437.706183624] [hw2_waypoint_follower]: [HW3 HOP] x=0.66, y=0.58, yaw=0.26, rho=0.995, alpha=-0.024, driven=0.287/0.500, v=0.350, w=-0.034, L=0.330, R=0.234
+[INFO] [1795044437.721325747] [hw2_waypoint_follower]: [HW3 HOP] x=0.66, y=0.59, yaw=0.26, rho=0.993, alpha=-0.024, driven=0.292/0.500, v=0.350, w=-0.034, L=0.330, R=0.234
+[INFO] [1795044437.736409018] [hw2_waypoint_follower]: [HW3 HOP] x=0.67, y=0.59, yaw=0.26, rho=0.989, alpha=-0.024, driven=0.298/0.500, v=0.350, w=-0.034, L=0.330, R=0.234
+[INFO] [1795044437.751648118] [hw2_waypoint_follower]: [HW3 HOP] x=0.67, y=0.59, yaw=0.26, rho=0.985, alpha=-0.024, driven=0.303/0.500, v=0.350, w=-0.034, L=0.330, R=0.234
+[INFO] [1795044437.766713577] [hw2_waypoint_follower]: [HW3 HOP] x=0.67, y=0.59, yaw=0.26, rho=0.980, alpha=-0.024, driven=0.308/0.500, v=0.350, w=-0.034, L=0.330, R=0.234
+[INFO] [1795044437.781761276] [hw2_waypoint_follower]: [HW3 HOP] x=0.68, y=0.59, yaw=0.26, rho=0.976, alpha=-0.024, driven=0.313/0.500, v=0.350, w=-0.034, L=0.331, R=0.234
+[INFO] [1795044437.795590790] [hw2_waypoint_follower]: [HW3 HOP] x=0.68, y=0.59, yaw=0.24, rho=0.971, alpha=-0.009, driven=0.318/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.801419595] [hw2_waypoint_follower]: [HW3 HOP] x=0.68, y=0.59, yaw=0.24, rho=0.967, alpha=-0.009, driven=0.320/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.807146164] [hw2_waypoint_follower]: [HW3 HOP] x=0.69, y=0.59, yaw=0.24, rho=0.966, alpha=-0.009, driven=0.322/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.822811342] [hw2_waypoint_follower]: [HW3 HOP] x=0.69, y=0.59, yaw=0.24, rho=0.964, alpha=-0.009, driven=0.328/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.838602713] [hw2_waypoint_follower]: [HW3 HOP] x=0.70, y=0.59, yaw=0.24, rho=0.959, alpha=-0.009, driven=0.333/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.854201383] [hw2_waypoint_follower]: [HW3 HOP] x=0.70, y=0.60, yaw=0.24, rho=0.955, alpha=-0.009, driven=0.339/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.869259186] [hw2_waypoint_follower]: [HW3 HOP] x=0.70, y=0.60, yaw=0.24, rho=0.950, alpha=-0.009, driven=0.344/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.884175068] [hw2_waypoint_follower]: [HW3 HOP] x=0.71, y=0.60, yaw=0.24, rho=0.946, alpha=-0.009, driven=0.349/0.500, v=0.350, w=-0.013, L=0.325, R=0.238
+[INFO] [1795044437.897812244] [hw2_waypoint_follower]: [HW3 HOP] x=0.71, y=0.60, yaw=0.23, rho=0.941, alpha=0.001, driven=0.354/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044437.904411751] [hw2_waypoint_follower]: [HW3 HOP] x=0.71, y=0.60, yaw=0.23, rho=0.937, alpha=0.001, driven=0.356/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044437.920315202] [hw2_waypoint_follower]: [HW3 HOP] x=0.72, y=0.60, yaw=0.23, rho=0.935, alpha=0.001, driven=0.362/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044437.935896685] [hw2_waypoint_follower]: [HW3 HOP] x=0.72, y=0.60, yaw=0.23, rho=0.931, alpha=0.001, driven=0.367/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044437.951638006] [hw2_waypoint_follower]: [HW3 HOP] x=0.73, y=0.60, yaw=0.23, rho=0.926, alpha=0.001, driven=0.373/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044437.966670341] [hw2_waypoint_follower]: [HW3 HOP] x=0.73, y=0.60, yaw=0.23, rho=0.921, alpha=0.001, driven=0.378/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044437.981335867] [hw2_waypoint_follower]: [HW3 HOP] x=0.74, y=0.60, yaw=0.23, rho=0.917, alpha=0.001, driven=0.383/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044437.996782198] [hw2_waypoint_follower]: [HW3 HOP] x=0.74, y=0.60, yaw=0.23, rho=0.913, alpha=0.001, driven=0.389/0.500, v=0.350, w=0.002, L=0.321, R=0.241
+[INFO] [1795044438.003139162] [hw2_waypoint_follower]: [HW3 HOP] x=0.74, y=0.61, yaw=0.22, rho=0.908, alpha=0.011, driven=0.391/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.009347017] [hw2_waypoint_follower]: [HW3 HOP] x=0.74, y=0.61, yaw=0.22, rho=0.906, alpha=0.011, driven=0.393/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.024806421] [hw2_waypoint_follower]: [HW3 HOP] x=0.75, y=0.61, yaw=0.22, rho=0.904, alpha=0.011, driven=0.399/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.039668503] [hw2_waypoint_follower]: [HW3 HOP] x=0.75, y=0.61, yaw=0.22, rho=0.900, alpha=0.011, driven=0.404/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.053963470] [hw2_waypoint_follower]: [HW3 HOP] x=0.76, y=0.61, yaw=0.22, rho=0.895, alpha=0.011, driven=0.409/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.069127207] [hw2_waypoint_follower]: [HW3 HOP] x=0.76, y=0.61, yaw=0.22, rho=0.891, alpha=0.011, driven=0.414/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.084240635] [hw2_waypoint_follower]: [HW3 HOP] x=0.77, y=0.61, yaw=0.22, rho=0.887, alpha=0.011, driven=0.419/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.099534732] [hw2_waypoint_follower]: [HW3 HOP] x=0.77, y=0.61, yaw=0.22, rho=0.883, alpha=0.012, driven=0.425/0.500, v=0.350, w=0.016, L=0.317, R=0.244
+[INFO] [1795044438.105546344] [hw2_waypoint_follower]: [HW3 HOP] x=0.77, y=0.61, yaw=0.20, rho=0.878, alpha=0.028, driven=0.427/0.500, v=0.350, w=0.040, L=0.310, R=0.249
+[INFO] [1795044438.111564622] [hw2_waypoint_follower]: [HW3 HOP] x=0.77, y=0.61, yaw=0.20, rho=0.876, alpha=0.028, driven=0.429/0.500, v=0.350, w=0.040, L=0.310, R=0.249
+[INFO] [1795044438.117497799] [hw2_waypoint_follower]: [HW3 HOP] x=0.78, y=0.61, yaw=0.20, rho=0.874, alpha=0.028, driven=0.431/0.500, v=0.350, w=0.040, L=0.310, R=0.249
+[INFO] [1795044438.133147874] [hw2_waypoint_follower]: [HW3 HOP] x=0.78, y=0.61, yaw=0.20, rho=0.873, alpha=0.029, driven=0.436/0.500, v=0.350, w=0.040, L=0.310, R=0.249
+[INFO] [1795044438.148202709] [hw2_waypoint_follower]: [HW3 HOP] x=0.78, y=0.61, yaw=0.20, rho=0.868, alpha=0.029, driven=0.442/0.500, v=0.350, w=0.040, L=0.310, R=0.249
+[INFO] [1795044438.163093332] [hw2_waypoint_follower]: [HW3 HOP] x=0.79, y=0.62, yaw=0.20, rho=0.864, alpha=0.029, driven=0.447/0.500, v=0.350, w=0.040, L=0.310, R=0.249
+[INFO] [1795044438.177601572] [hw2_waypoint_follower]: [HW3 HOP] x=0.79, y=0.62, yaw=0.20, rho=0.859, alpha=0.029, driven=0.452/0.500, v=0.350, w=0.041, L=0.310, R=0.249
+[INFO] [1795044438.193230606] [hw2_waypoint_follower]: [HW3 HOP] x=0.80, y=0.62, yaw=0.20, rho=0.855, alpha=0.029, driven=0.457/0.500, v=0.350, w=0.041, L=0.310, R=0.249
+[INFO] [1795044438.206472953] [hw2_waypoint_follower]: [HW3 HOP] x=0.80, y=0.62, yaw=0.20, rho=0.851, alpha=0.039, driven=0.462/0.500, v=0.350, w=0.054, L=0.306, R=0.252
+[INFO] [1795044438.212996422] [hw2_waypoint_follower]: [HW3 HOP] x=0.80, y=0.62, yaw=0.20, rho=0.846, alpha=0.039, driven=0.464/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044438.228504366] [hw2_waypoint_follower]: [HW3 HOP] x=0.81, y=0.62, yaw=0.20, rho=0.845, alpha=0.039, driven=0.470/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044438.243947365] [hw2_waypoint_follower]: [HW3 HOP] x=0.81, y=0.62, yaw=0.20, rho=0.840, alpha=0.039, driven=0.475/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044438.258854654] [hw2_waypoint_follower]: [HW3 HOP] x=0.82, y=0.62, yaw=0.20, rho=0.836, alpha=0.040, driven=0.480/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044438.273630697] [hw2_waypoint_follower]: [HW3 HOP] x=0.82, y=0.62, yaw=0.20, rho=0.831, alpha=0.040, driven=0.486/0.500, v=0.350, w=0.056, L=0.306, R=0.252
+[INFO] [1795044438.289217701] [hw2_waypoint_follower]: [HW3 HOP] x=0.82, y=0.62, yaw=0.20, rho=0.827, alpha=0.040, driven=0.491/0.500, v=0.350, w=0.056, L=0.306, R=0.252
+[INFO] [1795044438.304317118] [hw2_waypoint_follower]: [HW3 HOP] x=0.83, y=0.62, yaw=0.20, rho=0.822, alpha=0.040, driven=0.496/0.500, v=0.350, w=0.056, L=0.306, R=0.252
+[INFO] [1795044438.310072072] [hw2_waypoint_follower]: [HW3 HOP] x=0.83, y=0.62, yaw=0.19, rho=0.818, alpha=0.045, driven=0.498/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044438.316113735] [hw2_waypoint_follower]: [HW3 HOP] x=0.83, y=0.62, yaw=0.19, rho=0.816, alpha=0.045, driven=0.501/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044438.845552835] [hw2_waypoint_follower]: TAG fused id=3, rng=1.54, brg=-11, z=(1.61, -0.29), pose=(0.82, 0.62, 0.18)
+[INFO] [1795044439.146639760] [hw2_waypoint_follower]: TAG fused id=3, rng=1.54, brg=-11, z=(1.61, -0.29), pose=(0.82, 0.62, 0.17)
+[INFO] [1795044439.866138934] [hw2_waypoint_follower]: [HW3 HOP] x=0.82, y=0.62, yaw=0.17, rho=0.832, alpha=0.072, driven=0.001/0.500, v=0.080, w=0.080, L=0.051, R=0.072
+[INFO] [1795044439.873027182] [hw2_waypoint_follower]: [HW3 HOP] x=0.82, y=0.62, yaw=0.17, rho=0.832, alpha=0.072, driven=0.002/0.500, v=0.160, w=0.101, L=0.119, R=0.131
+[INFO] [1795044439.879135718] [hw2_waypoint_follower]: [HW3 HOP] x=0.82, y=0.62, yaw=0.17, rho=0.831, alpha=0.072, driven=0.003/0.500, v=0.240, w=0.101, L=0.192, R=0.186
+[INFO] [1795044439.893974780] [hw2_waypoint_follower]: [HW3 HOP] x=0.82, y=0.62, yaw=0.17, rho=0.830, alpha=0.072, driven=0.008/0.500, v=0.320, w=0.101, L=0.266, R=0.241
+[INFO] [1795044439.908461303] [hw2_waypoint_follower]: [HW3 HOP] x=0.83, y=0.62, yaw=0.17, rho=0.825, alpha=0.072, driven=0.013/0.500, v=0.350, w=0.101, L=0.293, R=0.262
+[INFO] [1795044439.923866439] [hw2_waypoint_follower]: [HW3 HOP] x=0.83, y=0.62, yaw=0.17, rho=0.821, alpha=0.073, driven=0.018/0.500, v=0.350, w=0.102, L=0.293, R=0.262
+[INFO] [1795044439.939659583] [hw2_waypoint_follower]: [HW3 HOP] x=0.84, y=0.62, yaw=0.17, rho=0.817, alpha=0.073, driven=0.024/0.500, v=0.350, w=0.102, L=0.293, R=0.262
+[INFO] [1795044439.959734347] [hw2_waypoint_follower]: [HW3 HOP] x=0.84, y=0.62, yaw=0.17, rho=0.812, alpha=0.074, driven=0.029/0.500, v=0.350, w=0.103, L=0.293, R=0.262
+[INFO] [1795044439.969493588] [hw2_waypoint_follower]: [HW3 HOP] x=0.84, y=0.62, yaw=0.17, rho=0.808, alpha=0.075, driven=0.034/0.500, v=0.350, w=0.105, L=0.292, R=0.263
+[INFO] [1795044439.978147607] [hw2_waypoint_follower]: [HW3 HOP] x=0.85, y=0.62, yaw=0.17, rho=0.803, alpha=0.076, driven=0.038/0.500, v=0.350, w=0.106, L=0.292, R=0.263
+[INFO] [1795044439.983724182] [hw2_waypoint_follower]: [HW3 HOP] x=0.85, y=0.62, yaw=0.17, rho=0.801, alpha=0.076, driven=0.040/0.500, v=0.350, w=0.106, L=0.292, R=0.263
+[INFO] [1795044439.998755946] [hw2_waypoint_follower]: [HW3 HOP] x=0.85, y=0.62, yaw=0.17, rho=0.799, alpha=0.076, driven=0.045/0.500, v=0.350, w=0.106, L=0.292, R=0.263
+[INFO] [1795044440.013237105] [hw2_waypoint_follower]: [HW3 HOP] x=0.86, y=0.62, yaw=0.17, rho=0.795, alpha=0.076, driven=0.050/0.500, v=0.350, w=0.107, L=0.292, R=0.263
+[INFO] [1795044440.028353555] [hw2_waypoint_follower]: [HW3 HOP] x=0.86, y=0.62, yaw=0.17, rho=0.790, alpha=0.077, driven=0.055/0.500, v=0.350, w=0.108, L=0.292, R=0.263
+[INFO] [1795044440.043400163] [hw2_waypoint_follower]: [HW3 HOP] x=0.87, y=0.63, yaw=0.17, rho=0.786, alpha=0.077, driven=0.060/0.500, v=0.350, w=0.108, L=0.291, R=0.263
+[INFO] [1795044440.062521784] [hw2_waypoint_follower]: [HW3 HOP] x=0.87, y=0.63, yaw=0.17, rho=0.782, alpha=0.078, driven=0.065/0.500, v=0.350, w=0.109, L=0.291, R=0.263
+[INFO] [1795044440.071309966] [hw2_waypoint_follower]: [HW3 HOP] x=0.87, y=0.63, yaw=0.16, rho=0.777, alpha=0.081, driven=0.070/0.500, v=0.350, w=0.113, L=0.290, R=0.264
+[INFO] [1795044440.076859667] [hw2_waypoint_follower]: [HW3 HOP] x=0.88, y=0.63, yaw=0.16, rho=0.773, alpha=0.081, driven=0.072/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044440.092111632] [hw2_waypoint_follower]: [HW3 HOP] x=0.88, y=0.63, yaw=0.16, rho=0.772, alpha=0.081, driven=0.077/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044440.106796066] [hw2_waypoint_follower]: [HW3 HOP] x=0.88, y=0.63, yaw=0.16, rho=0.768, alpha=0.082, driven=0.082/0.500, v=0.350, w=0.115, L=0.290, R=0.264
+[INFO] [1795044440.122326980] [hw2_waypoint_follower]: [HW3 HOP] x=0.89, y=0.63, yaw=0.16, rho=0.763, alpha=0.082, driven=0.088/0.500, v=0.350, w=0.115, L=0.289, R=0.265
+[INFO] [1795044440.137817999] [hw2_waypoint_follower]: [HW3 HOP] x=0.89, y=0.63, yaw=0.16, rho=0.759, alpha=0.083, driven=0.093/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044440.152893460] [hw2_waypoint_follower]: [HW3 HOP] x=0.90, y=0.63, yaw=0.16, rho=0.754, alpha=0.083, driven=0.099/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.168316982] [hw2_waypoint_follower]: [HW3 HOP] x=0.90, y=0.63, yaw=0.16, rho=0.750, alpha=0.084, driven=0.104/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.174672853] [hw2_waypoint_follower]: [HW3 HOP] x=0.90, y=0.63, yaw=0.17, rho=0.745, alpha=0.075, driven=0.106/0.500, v=0.350, w=0.105, L=0.292, R=0.263
+[INFO] [1795044440.179653147] [hw2_waypoint_follower]: [HW3 HOP] x=0.91, y=0.63, yaw=0.17, rho=0.743, alpha=0.075, driven=0.108/0.500, v=0.350, w=0.106, L=0.292, R=0.263
+[INFO] [1795044440.195009484] [hw2_waypoint_follower]: [HW3 HOP] x=0.91, y=0.63, yaw=0.17, rho=0.742, alpha=0.076, driven=0.113/0.500, v=0.350, w=0.106, L=0.292, R=0.263
+[INFO] [1795044440.210404257] [hw2_waypoint_follower]: [HW3 HOP] x=0.91, y=0.63, yaw=0.17, rho=0.737, alpha=0.076, driven=0.119/0.500, v=0.350, w=0.106, L=0.292, R=0.263
+[INFO] [1795044440.226284013] [hw2_waypoint_follower]: [HW3 HOP] x=0.92, y=0.63, yaw=0.17, rho=0.733, alpha=0.077, driven=0.124/0.500, v=0.350, w=0.107, L=0.292, R=0.263
+[INFO] [1795044440.241652901] [hw2_waypoint_follower]: [HW3 HOP] x=0.92, y=0.64, yaw=0.17, rho=0.728, alpha=0.077, driven=0.130/0.500, v=0.350, w=0.108, L=0.291, R=0.263
+[INFO] [1795044440.256678052] [hw2_waypoint_follower]: [HW3 HOP] x=0.93, y=0.64, yaw=0.17, rho=0.724, alpha=0.077, driven=0.135/0.500, v=0.350, w=0.108, L=0.291, R=0.263
+[INFO] [1795044440.272200737] [hw2_waypoint_follower]: [HW3 HOP] x=0.93, y=0.64, yaw=0.17, rho=0.719, alpha=0.078, driven=0.140/0.500, v=0.350, w=0.109, L=0.291, R=0.263
+[INFO] [1795044440.278479736] [hw2_waypoint_follower]: [HW3 HOP] x=0.93, y=0.64, yaw=0.17, rho=0.715, alpha=0.081, driven=0.143/0.500, v=0.350, w=0.113, L=0.290, R=0.264
+[INFO] [1795044440.284284324] [hw2_waypoint_follower]: [HW3 HOP] x=0.94, y=0.64, yaw=0.17, rho=0.713, alpha=0.081, driven=0.145/0.500, v=0.350, w=0.113, L=0.290, R=0.264
+[INFO] [1795044440.289611950] [hw2_waypoint_follower]: [HW3 HOP] x=0.94, y=0.64, yaw=0.17, rho=0.711, alpha=0.081, driven=0.147/0.500, v=0.350, w=0.113, L=0.290, R=0.264
+[INFO] [1795044440.304343465] [hw2_waypoint_follower]: [HW3 HOP] x=0.94, y=0.64, yaw=0.17, rho=0.709, alpha=0.081, driven=0.152/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044440.319840109] [hw2_waypoint_follower]: [HW3 HOP] x=0.95, y=0.64, yaw=0.17, rho=0.705, alpha=0.082, driven=0.157/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044440.332483259] [hw2_waypoint_follower]: [HW3 HOP] x=0.95, y=0.64, yaw=0.17, rho=0.701, alpha=0.082, driven=0.162/0.500, v=0.350, w=0.115, L=0.289, R=0.265
+[INFO] [1795044440.347590907] [hw2_waypoint_follower]: [HW3 HOP] x=0.95, y=0.64, yaw=0.17, rho=0.696, alpha=0.083, driven=0.167/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044440.362900006] [hw2_waypoint_follower]: [HW3 HOP] x=0.96, y=0.64, yaw=0.17, rho=0.693, alpha=0.083, driven=0.172/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044440.377857138] [hw2_waypoint_follower]: [HW3 HOP] x=0.96, y=0.64, yaw=0.17, rho=0.688, alpha=0.084, driven=0.177/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.383816669] [hw2_waypoint_follower]: [HW3 HOP] x=0.96, y=0.64, yaw=0.17, rho=0.684, alpha=0.082, driven=0.180/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044440.389616205] [hw2_waypoint_follower]: [HW3 HOP] x=0.97, y=0.64, yaw=0.17, rho=0.682, alpha=0.082, driven=0.182/0.500, v=0.350, w=0.115, L=0.290, R=0.264
+[INFO] [1795044440.394647539] [hw2_waypoint_follower]: [HW3 HOP] x=0.97, y=0.64, yaw=0.17, rho=0.680, alpha=0.082, driven=0.183/0.500, v=0.350, w=0.115, L=0.289, R=0.265
+[INFO] [1795044440.409630347] [hw2_waypoint_follower]: [HW3 HOP] x=0.97, y=0.64, yaw=0.17, rho=0.679, alpha=0.082, driven=0.188/0.500, v=0.350, w=0.115, L=0.289, R=0.265
+[INFO] [1795044440.424520867] [hw2_waypoint_follower]: [HW3 HOP] x=0.98, y=0.64, yaw=0.17, rho=0.674, alpha=0.083, driven=0.194/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044440.439402533] [hw2_waypoint_follower]: [HW3 HOP] x=0.98, y=0.65, yaw=0.17, rho=0.670, alpha=0.083, driven=0.199/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.454772880] [hw2_waypoint_follower]: [HW3 HOP] x=0.98, y=0.65, yaw=0.17, rho=0.666, alpha=0.084, driven=0.204/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.469752511] [hw2_waypoint_follower]: [HW3 HOP] x=0.99, y=0.65, yaw=0.17, rho=0.661, alpha=0.084, driven=0.210/0.500, v=0.350, w=0.118, L=0.289, R=0.265
+[INFO] [1795044440.482251031] [hw2_waypoint_follower]: [HW3 HOP] x=0.99, y=0.65, yaw=0.18, rho=0.657, alpha=0.081, driven=0.214/0.500, v=0.350, w=0.113, L=0.290, R=0.264
+[INFO] [1795044440.487275178] [hw2_waypoint_follower]: [HW3 HOP] x=0.99, y=0.65, yaw=0.18, rho=0.653, alpha=0.081, driven=0.216/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044440.503079468] [hw2_waypoint_follower]: [HW3 HOP] x=1.00, y=0.65, yaw=0.18, rho=0.651, alpha=0.082, driven=0.221/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044440.518234822] [hw2_waypoint_follower]: [HW3 HOP] x=1.00, y=0.65, yaw=0.18, rho=0.647, alpha=0.082, driven=0.226/0.500, v=0.350, w=0.115, L=0.289, R=0.265
+[INFO] [1795044440.533216016] [hw2_waypoint_follower]: [HW3 HOP] x=1.01, y=0.65, yaw=0.18, rho=0.643, alpha=0.083, driven=0.232/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044440.548650839] [hw2_waypoint_follower]: [HW3 HOP] x=1.01, y=0.65, yaw=0.18, rho=0.638, alpha=0.083, driven=0.237/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.563754476] [hw2_waypoint_follower]: [HW3 HOP] x=1.02, y=0.65, yaw=0.18, rho=0.634, alpha=0.084, driven=0.242/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.578680307] [hw2_waypoint_follower]: [HW3 HOP] x=1.02, y=0.65, yaw=0.18, rho=0.629, alpha=0.084, driven=0.248/0.500, v=0.350, w=0.118, L=0.289, R=0.265
+[INFO] [1795044440.585743862] [hw2_waypoint_follower]: [HW3 HOP] x=1.02, y=0.65, yaw=0.18, rho=0.625, alpha=0.086, driven=0.250/0.500, v=0.350, w=0.120, L=0.288, R=0.266
+[INFO] [1795044440.592122701] [hw2_waypoint_follower]: [HW3 HOP] x=1.02, y=0.65, yaw=0.18, rho=0.623, alpha=0.086, driven=0.252/0.500, v=0.350, w=0.121, L=0.288, R=0.266
+[INFO] [1795044440.598354514] [hw2_waypoint_follower]: [HW3 HOP] x=1.03, y=0.65, yaw=0.18, rho=0.621, alpha=0.086, driven=0.255/0.500, v=0.350, w=0.121, L=0.288, R=0.266
+[INFO] [1795044440.613557158] [hw2_waypoint_follower]: [HW3 HOP] x=1.03, y=0.65, yaw=0.18, rho=0.619, alpha=0.087, driven=0.260/0.500, v=0.350, w=0.121, L=0.288, R=0.266
+[INFO] [1795044440.628845476] [hw2_waypoint_follower]: [HW3 HOP] x=1.04, y=0.65, yaw=0.18, rho=0.615, alpha=0.087, driven=0.265/0.500, v=0.350, w=0.122, L=0.287, R=0.266
+[INFO] [1795044440.644517062] [hw2_waypoint_follower]: [HW3 HOP] x=1.04, y=0.66, yaw=0.18, rho=0.610, alpha=0.088, driven=0.270/0.500, v=0.350, w=0.123, L=0.287, R=0.266
+[INFO] [1795044440.659515651] [hw2_waypoint_follower]: [HW3 HOP] x=1.04, y=0.66, yaw=0.18, rho=0.606, alpha=0.089, driven=0.276/0.500, v=0.350, w=0.124, L=0.287, R=0.266
+[INFO] [1795044440.674081495] [hw2_waypoint_follower]: [HW3 HOP] x=1.05, y=0.66, yaw=0.18, rho=0.601, alpha=0.089, driven=0.281/0.500, v=0.350, w=0.125, L=0.287, R=0.267
+[INFO] [1795044440.685048611] [hw2_waypoint_follower]: [HW3 HOP] x=1.05, y=0.66, yaw=0.18, rho=0.597, alpha=0.083, driven=0.285/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044440.690761223] [hw2_waypoint_follower]: [HW3 HOP] x=1.05, y=0.66, yaw=0.18, rho=0.594, alpha=0.083, driven=0.287/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.705882880] [hw2_waypoint_follower]: [HW3 HOP] x=1.06, y=0.66, yaw=0.18, rho=0.592, alpha=0.084, driven=0.292/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.720946988] [hw2_waypoint_follower]: [HW3 HOP] x=1.06, y=0.66, yaw=0.18, rho=0.588, alpha=0.084, driven=0.297/0.500, v=0.350, w=0.118, L=0.289, R=0.265
+[INFO] [1795044440.737080016] [hw2_waypoint_follower]: [HW3 HOP] x=1.07, y=0.66, yaw=0.18, rho=0.583, alpha=0.085, driven=0.303/0.500, v=0.350, w=0.119, L=0.288, R=0.265
+[INFO] [1795044440.751645599] [hw2_waypoint_follower]: [HW3 HOP] x=1.07, y=0.66, yaw=0.18, rho=0.579, alpha=0.086, driven=0.308/0.500, v=0.350, w=0.120, L=0.288, R=0.266
+[INFO] [1795044440.766149049] [hw2_waypoint_follower]: [HW3 HOP] x=1.07, y=0.66, yaw=0.18, rho=0.574, alpha=0.086, driven=0.313/0.500, v=0.350, w=0.121, L=0.288, R=0.266
+[INFO] [1795044440.780944624] [hw2_waypoint_follower]: [HW3 HOP] x=1.08, y=0.66, yaw=0.18, rho=0.570, alpha=0.087, driven=0.318/0.500, v=0.350, w=0.122, L=0.288, R=0.266
+[INFO] [1795044440.786790149] [hw2_waypoint_follower]: [HW3 HOP] x=1.08, y=0.66, yaw=0.19, rho=0.566, alpha=0.083, driven=0.321/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044440.792778741] [hw2_waypoint_follower]: [HW3 HOP] x=1.08, y=0.66, yaw=0.19, rho=0.564, alpha=0.083, driven=0.323/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.808105860] [hw2_waypoint_follower]: [HW3 HOP] x=1.09, y=0.66, yaw=0.19, rho=0.562, alpha=0.084, driven=0.328/0.500, v=0.350, w=0.117, L=0.289, R=0.265
+[INFO] [1795044440.823001588] [hw2_waypoint_follower]: [HW3 HOP] x=1.09, y=0.67, yaw=0.19, rho=0.558, alpha=0.084, driven=0.333/0.500, v=0.350, w=0.118, L=0.289, R=0.265
+[INFO] [1795044440.838121787] [hw2_waypoint_follower]: [HW3 HOP] x=1.10, y=0.67, yaw=0.19, rho=0.553, alpha=0.085, driven=0.338/0.500, v=0.350, w=0.119, L=0.288, R=0.265
+[INFO] [1795044440.853148656] [hw2_waypoint_follower]: [HW3 HOP] x=1.10, y=0.67, yaw=0.19, rho=0.549, alpha=0.086, driven=0.344/0.500, v=0.350, w=0.120, L=0.288, R=0.266
+[INFO] [1795044440.868049644] [hw2_waypoint_follower]: [HW3 HOP] x=1.10, y=0.67, yaw=0.19, rho=0.544, alpha=0.086, driven=0.349/0.500, v=0.350, w=0.121, L=0.288, R=0.266
+[INFO] [1795044440.883355358] [hw2_waypoint_follower]: [HW3 HOP] x=1.11, y=0.67, yaw=0.19, rho=0.540, alpha=0.087, driven=0.354/0.500, v=0.350, w=0.122, L=0.288, R=0.266
+[INFO] [1795044440.892107082] [hw2_waypoint_follower]: [HW3 HOP] x=1.11, y=0.67, yaw=0.19, rho=0.536, alpha=0.088, driven=0.357/0.500, v=0.350, w=0.124, L=0.287, R=0.266
+[INFO] [1795044440.900653397] [hw2_waypoint_follower]: [HW3 HOP] x=1.11, y=0.67, yaw=0.19, rho=0.533, alpha=0.089, driven=0.360/0.500, v=0.350, w=0.124, L=0.287, R=0.267
+[INFO] [1795044440.907314987] [hw2_waypoint_follower]: [HW3 HOP] x=1.12, y=0.67, yaw=0.19, rho=0.531, alpha=0.089, driven=0.363/0.500, v=0.350, w=0.125, L=0.287, R=0.267
+[INFO] [1795044440.922375032] [hw2_waypoint_follower]: [HW3 HOP] x=1.12, y=0.67, yaw=0.19, rho=0.529, alpha=0.090, driven=0.368/0.500, v=0.350, w=0.125, L=0.287, R=0.267
+[INFO] [1795044440.937331591] [hw2_waypoint_follower]: [HW3 HOP] x=1.12, y=0.67, yaw=0.19, rho=0.524, alpha=0.090, driven=0.373/0.500, v=0.350, w=0.126, L=0.286, R=0.267
+[INFO] [1795044440.952038523] [hw2_waypoint_follower]: [HW3 HOP] x=1.13, y=0.67, yaw=0.19, rho=0.520, alpha=0.091, driven=0.378/0.500, v=0.350, w=0.128, L=0.286, R=0.267
+[INFO] [1795044440.966946022] [hw2_waypoint_follower]: [HW3 HOP] x=1.13, y=0.67, yaw=0.19, rho=0.515, alpha=0.092, driven=0.383/0.500, v=0.350, w=0.129, L=0.286, R=0.267
+[INFO] [1795044440.982886349] [hw2_waypoint_follower]: [HW3 HOP] x=1.14, y=0.67, yaw=0.19, rho=0.511, alpha=0.093, driven=0.389/0.500, v=0.350, w=0.130, L=0.285, R=0.268
+[INFO] [1795044440.993481810] [hw2_waypoint_follower]: [HW3 HOP] x=1.14, y=0.67, yaw=0.19, rho=0.507, alpha=0.088, driven=0.393/0.500, v=0.350, w=0.124, L=0.287, R=0.266
+[INFO] [1795044440.999890544] [hw2_waypoint_follower]: [HW3 HOP] x=1.14, y=0.67, yaw=0.19, rho=0.503, alpha=0.089, driven=0.395/0.500, v=0.350, w=0.125, L=0.287, R=0.267
+[INFO] [1795044441.006582758] [hw2_waypoint_follower]: [HW3 HOP] x=1.14, y=0.68, yaw=0.19, rho=0.501, alpha=0.089, driven=0.397/0.500, v=0.350, w=0.125, L=0.287, R=0.267
+[INFO] [1795044441.022229814] [hw2_waypoint_follower]: [HW3 HOP] x=1.15, y=0.68, yaw=0.19, rho=0.500, alpha=0.090, driven=0.403/0.500, v=0.350, w=0.126, L=0.287, R=0.267
+[INFO] [1795044441.038032594] [hw2_waypoint_follower]: [HW3 HOP] x=1.15, y=0.68, yaw=0.19, rho=0.495, alpha=0.091, driven=0.408/0.500, v=0.350, w=0.127, L=0.286, R=0.267
+[INFO] [1795044441.053111025] [hw2_waypoint_follower]: [HW3 HOP] x=1.16, y=0.68, yaw=0.19, rho=0.490, alpha=0.091, driven=0.414/0.500, v=0.350, w=0.128, L=0.286, R=0.267
+[INFO] [1795044441.068050502] [hw2_waypoint_follower]: [HW3 HOP] x=1.16, y=0.68, yaw=0.19, rho=0.486, alpha=0.092, driven=0.419/0.500, v=0.350, w=0.129, L=0.286, R=0.267
+[INFO] [1795044441.083165546] [hw2_waypoint_follower]: [HW3 HOP] x=1.17, y=0.68, yaw=0.19, rho=0.482, alpha=0.093, driven=0.424/0.500, v=0.350, w=0.130, L=0.285, R=0.268
+[INFO] [1795044441.094807222] [hw2_waypoint_follower]: [HW3 HOP] x=1.17, y=0.68, yaw=0.20, rho=0.477, alpha=0.087, driven=0.428/0.500, v=0.350, w=0.122, L=0.288, R=0.266
+[INFO] [1795044441.101143302] [hw2_waypoint_follower]: [HW3 HOP] x=1.17, y=0.68, yaw=0.20, rho=0.474, alpha=0.087, driven=0.431/0.500, v=0.350, w=0.122, L=0.287, R=0.266
+[INFO] [1795044441.115938670] [hw2_waypoint_follower]: [HW3 HOP] x=1.18, y=0.68, yaw=0.20, rho=0.472, alpha=0.088, driven=0.436/0.500, v=0.350, w=0.123, L=0.287, R=0.266
+[INFO] [1795044441.131367192] [hw2_waypoint_follower]: [HW3 HOP] x=1.18, y=0.68, yaw=0.20, rho=0.468, alpha=0.088, driven=0.441/0.500, v=0.350, w=0.124, L=0.287, R=0.266
+[INFO] [1795044441.147462098] [hw2_waypoint_follower]: [HW3 HOP] x=1.18, y=0.68, yaw=0.20, rho=0.463, alpha=0.089, driven=0.447/0.500, v=0.347, w=0.125, L=0.284, R=0.265
+[INFO] [1795044441.162769062] [hw2_waypoint_follower]: [HW3 HOP] x=1.19, y=0.68, yaw=0.20, rho=0.458, alpha=0.090, driven=0.452/0.500, v=0.344, w=0.126, L=0.281, R=0.263
+[INFO] [1795044441.177992071] [hw2_waypoint_follower]: [HW3 HOP] x=1.19, y=0.69, yaw=0.20, rho=0.454, alpha=0.091, driven=0.457/0.500, v=0.340, w=0.128, L=0.277, R=0.261
+[INFO] [1795044441.193317472] [hw2_waypoint_follower]: [HW3 HOP] x=1.20, y=0.69, yaw=0.20, rho=0.450, alpha=0.092, driven=0.462/0.500, v=0.337, w=0.129, L=0.274, R=0.259
+[INFO] [1795044441.199678655] [hw2_waypoint_follower]: [HW3 HOP] x=1.20, y=0.69, yaw=0.20, rho=0.445, alpha=0.089, driven=0.464/0.500, v=0.334, w=0.125, L=0.272, R=0.256
+[INFO] [1795044441.206535499] [hw2_waypoint_follower]: [HW3 HOP] x=1.20, y=0.69, yaw=0.20, rho=0.443, alpha=0.090, driven=0.467/0.500, v=0.333, w=0.126, L=0.271, R=0.255
+[INFO] [1795044441.221876576] [hw2_waypoint_follower]: [HW3 HOP] x=1.21, y=0.69, yaw=0.20, rho=0.442, alpha=0.090, driven=0.472/0.500, v=0.331, w=0.126, L=0.269, R=0.254
+[INFO] [1795044441.236592780] [hw2_waypoint_follower]: [HW3 HOP] x=1.21, y=0.69, yaw=0.20, rho=0.437, alpha=0.091, driven=0.477/0.500, v=0.328, w=0.128, L=0.266, R=0.252
+[INFO] [1795044441.251256590] [hw2_waypoint_follower]: [HW3 HOP] x=1.21, y=0.69, yaw=0.20, rho=0.433, alpha=0.092, driven=0.481/0.500, v=0.325, w=0.129, L=0.263, R=0.250
+[INFO] [1795044441.266585480] [hw2_waypoint_follower]: [HW3 HOP] x=1.22, y=0.69, yaw=0.20, rho=0.429, alpha=0.093, driven=0.486/0.500, v=0.322, w=0.130, L=0.260, R=0.248
+[INFO] [1795044441.282001816] [hw2_waypoint_follower]: [HW3 HOP] x=1.22, y=0.69, yaw=0.20, rho=0.425, alpha=0.094, driven=0.491/0.500, v=0.319, w=0.131, L=0.256, R=0.246
+[INFO] [1795044441.297804544] [hw2_waypoint_follower]: [HW3 HOP] x=1.23, y=0.69, yaw=0.20, rho=0.421, alpha=0.095, driven=0.496/0.500, v=0.316, w=0.132, L=0.253, R=0.245
+[INFO] [1795044441.304794195] [hw2_waypoint_follower]: [HW3 HOP] x=1.23, y=0.69, yaw=0.20, rho=0.417, alpha=0.098, driven=0.498/0.500, v=0.313, w=0.138, L=0.249, R=0.244
+[INFO] [1795044441.313521546] [hw2_waypoint_follower]: [HW3 HOP] x=1.23, y=0.69, yaw=0.20, rho=0.415, alpha=0.099, driven=0.501/0.500, v=0.311, w=0.138, L=0.247, R=0.243
+[INFO] [1795044442.856905275] [hw2_waypoint_follower]: [HW3 HOP] x=1.23, y=0.69, yaw=0.19, rho=0.413, alpha=0.109, driven=0.000/0.413, v=0.080, w=0.080, L=0.051, R=0.072
+[INFO] [1795044442.863305416] [hw2_waypoint_follower]: [HW3 HOP] x=1.23, y=0.69, yaw=0.19, rho=0.412, alpha=0.109, driven=0.001/0.413, v=0.160, w=0.153, L=0.105, R=0.142
+[INFO] [1795044442.877300708] [hw2_waypoint_follower]: [HW3 HOP] x=1.23, y=0.69, yaw=0.19, rho=0.411, alpha=0.109, driven=0.005/0.413, v=0.240, w=0.153, L=0.178, R=0.197
+[INFO] [1795044442.891594635] [hw2_waypoint_follower]: [HW3 HOP] x=1.24, y=0.69, yaw=0.19, rho=0.408, alpha=0.110, driven=0.009/0.413, v=0.306, w=0.154, L=0.239, R=0.243
+[INFO] [1795044442.906108451] [hw2_waypoint_follower]: [HW3 HOP] x=1.24, y=0.69, yaw=0.19, rho=0.405, alpha=0.111, driven=0.013/0.413, v=0.304, w=0.155, L=0.236, R=0.241
+[INFO] [1795044442.921729884] [hw2_waypoint_follower]: [HW3 HOP] x=1.24, y=0.70, yaw=0.19, rho=0.401, alpha=0.112, driven=0.018/0.413, v=0.301, w=0.157, L=0.233, R=0.239
+[INFO] [1795044442.940401471] [hw2_waypoint_follower]: [HW3 HOP] x=1.25, y=0.70, yaw=0.19, rho=0.397, alpha=0.113, driven=0.022/0.413, v=0.298, w=0.158, L=0.230, R=0.238
+[INFO] [1795044442.958245795] [hw2_waypoint_follower]: [HW3 HOP] x=1.25, y=0.70, yaw=0.19, rho=0.394, alpha=0.114, driven=0.028/0.413, v=0.295, w=0.160, L=0.227, R=0.236
+[INFO] [1795044442.964644061] [hw2_waypoint_follower]: [HW3 HOP] x=1.26, y=0.70, yaw=0.19, rho=0.389, alpha=0.117, driven=0.031/0.413, v=0.292, w=0.164, L=0.222, R=0.235
+[INFO] [1795044442.971533508] [hw2_waypoint_follower]: [HW3 HOP] x=1.26, y=0.70, yaw=0.19, rho=0.387, alpha=0.118, driven=0.032/0.413, v=0.290, w=0.165, L=0.221, R=0.234
+[INFO] [1795044442.986307835] [hw2_waypoint_follower]: [HW3 HOP] x=1.26, y=0.70, yaw=0.19, rho=0.385, alpha=0.119, driven=0.037/0.413, v=0.289, w=0.166, L=0.219, R=0.233
+[INFO] [1795044443.003898106] [hw2_waypoint_follower]: [HW3 HOP] x=1.26, y=0.70, yaw=0.19, rho=0.381, alpha=0.120, driven=0.042/0.413, v=0.286, w=0.168, L=0.216, R=0.231
+[INFO] [1795044443.020827202] [hw2_waypoint_follower]: [HW3 HOP] x=1.27, y=0.70, yaw=0.19, rho=0.377, alpha=0.121, driven=0.046/0.413, v=0.283, w=0.169, L=0.213, R=0.230
+[INFO] [1795044443.038906311] [hw2_waypoint_follower]: [HW3 HOP] x=1.27, y=0.70, yaw=0.19, rho=0.373, alpha=0.122, driven=0.051/0.413, v=0.280, w=0.171, L=0.210, R=0.228
+[INFO] [1795044443.053830009] [hw2_waypoint_follower]: [HW3 HOP] x=1.28, y=0.70, yaw=0.19, rho=0.369, alpha=0.124, driven=0.056/0.413, v=0.277, w=0.173, L=0.207, R=0.226
+[INFO] [1795044443.059751208] [hw2_waypoint_follower]: [HW3 HOP] x=1.28, y=0.70, yaw=0.19, rho=0.365, alpha=0.128, driven=0.058/0.413, v=0.274, w=0.179, L=0.202, R=0.225
+[INFO] [1795044443.065837610] [hw2_waypoint_follower]: [HW3 HOP] x=1.28, y=0.70, yaw=0.19, rho=0.364, alpha=0.128, driven=0.059/0.413, v=0.273, w=0.179, L=0.201, R=0.225
+[INFO] [1795044443.071584806] [hw2_waypoint_follower]: [HW3 HOP] x=1.28, y=0.70, yaw=0.19, rho=0.363, alpha=0.129, driven=0.061/0.413, v=0.272, w=0.180, L=0.200, R=0.224
+[INFO] [1795044443.086739745] [hw2_waypoint_follower]: [HW3 HOP] x=1.28, y=0.70, yaw=0.19, rho=0.361, alpha=0.129, driven=0.065/0.413, v=0.271, w=0.181, L=0.199, R=0.224
+[INFO] [1795044443.103240107] [hw2_waypoint_follower]: [HW3 HOP] x=1.29, y=0.70, yaw=0.19, rho=0.358, alpha=0.130, driven=0.069/0.413, v=0.268, w=0.182, L=0.196, R=0.222
+[INFO] [1795044443.119228351] [hw2_waypoint_follower]: [HW3 HOP] x=1.29, y=0.70, yaw=0.19, rho=0.354, alpha=0.132, driven=0.073/0.413, v=0.266, w=0.184, L=0.193, R=0.221
+[INFO] [1795044443.134263451] [hw2_waypoint_follower]: [HW3 HOP] x=1.29, y=0.70, yaw=0.19, rho=0.350, alpha=0.133, driven=0.077/0.413, v=0.263, w=0.186, L=0.190, R=0.219
+[INFO] [1795044443.148745029] [hw2_waypoint_follower]: [HW3 HOP] x=1.30, y=0.71, yaw=0.19, rho=0.347, alpha=0.134, driven=0.081/0.413, v=0.260, w=0.188, L=0.187, R=0.218
+[INFO] [1795044443.160789088] [hw2_waypoint_follower]: [HW3 HOP] x=1.30, y=0.71, yaw=0.19, rho=0.344, alpha=0.135, driven=0.084/0.413, v=0.258, w=0.189, L=0.184, R=0.216
+[INFO] [1795044443.165994219] [hw2_waypoint_follower]: [HW3 HOP] x=1.30, y=0.71, yaw=0.19, rho=0.341, alpha=0.136, driven=0.086/0.413, v=0.256, w=0.191, L=0.182, R=0.215
+[INFO] [1795044443.180868595] [hw2_waypoint_follower]: [HW3 HOP] x=1.30, y=0.71, yaw=0.19, rho=0.340, alpha=0.137, driven=0.089/0.413, v=0.255, w=0.191, L=0.181, R=0.215
+[INFO] [1795044443.196263995] [hw2_waypoint_follower]: [HW3 HOP] x=1.31, y=0.71, yaw=0.19, rho=0.337, alpha=0.138, driven=0.093/0.413, v=0.253, w=0.193, L=0.179, R=0.214
+[INFO] [1795044443.212345205] [hw2_waypoint_follower]: [HW3 HOP] x=1.31, y=0.71, yaw=0.19, rho=0.333, alpha=0.139, driven=0.097/0.413, v=0.250, w=0.195, L=0.176, R=0.212
+[INFO] [1795044443.230161614] [hw2_waypoint_follower]: [HW3 HOP] x=1.32, y=0.71, yaw=0.19, rho=0.330, alpha=0.141, driven=0.101/0.413, v=0.248, w=0.197, L=0.173, R=0.211
+[INFO] [1795044443.244902037] [hw2_waypoint_follower]: [HW3 HOP] x=1.32, y=0.71, yaw=0.19, rho=0.326, alpha=0.142, driven=0.105/0.413, v=0.245, w=0.199, L=0.170, R=0.210
+[INFO] [1795044443.259981823] [hw2_waypoint_follower]: [HW3 HOP] x=1.32, y=0.71, yaw=0.19, rho=0.323, alpha=0.144, driven=0.109/0.413, v=0.242, w=0.201, L=0.167, R=0.208
+[INFO] [1795044443.267079076] [hw2_waypoint_follower]: [HW3 HOP] x=1.32, y=0.71, yaw=0.20, rho=0.320, alpha=0.135, driven=0.111/0.413, v=0.240, w=0.188, L=0.168, R=0.204
+[INFO] [1795044443.273475102] [hw2_waypoint_follower]: [HW3 HOP] x=1.32, y=0.71, yaw=0.20, rho=0.318, alpha=0.135, driven=0.112/0.413, v=0.239, w=0.189, L=0.167, R=0.203
+[INFO] [1795044443.279991073] [hw2_waypoint_follower]: [HW3 HOP] x=1.33, y=0.71, yaw=0.20, rho=0.317, alpha=0.136, driven=0.114/0.413, v=0.238, w=0.190, L=0.166, R=0.203
+[INFO] [1795044443.295374702] [hw2_waypoint_follower]: [HW3 HOP] x=1.33, y=0.71, yaw=0.20, rho=0.316, alpha=0.136, driven=0.117/0.413, v=0.237, w=0.191, L=0.165, R=0.202
+[INFO] [1795044443.310715886] [hw2_waypoint_follower]: [HW3 HOP] x=1.33, y=0.71, yaw=0.20, rho=0.313, alpha=0.138, driven=0.121/0.413, v=0.234, w=0.193, L=0.162, R=0.201
+[INFO] [1795044443.324794405] [hw2_waypoint_follower]: [HW3 HOP] x=1.34, y=0.71, yaw=0.20, rho=0.309, alpha=0.139, driven=0.125/0.413, v=0.232, w=0.195, L=0.159, R=0.200
+[INFO] [1795044443.340077882] [hw2_waypoint_follower]: [HW3 HOP] x=1.34, y=0.71, yaw=0.20, rho=0.306, alpha=0.141, driven=0.128/0.413, v=0.230, w=0.197, L=0.157, R=0.199
+[INFO] [1795044443.355017829] [hw2_waypoint_follower]: [HW3 HOP] x=1.34, y=0.71, yaw=0.20, rho=0.303, alpha=0.142, driven=0.131/0.413, v=0.228, w=0.199, L=0.154, R=0.198
+[INFO] [1795044443.364540101] [hw2_waypoint_follower]: [HW3 HOP] x=1.34, y=0.71, yaw=0.21, rho=0.301, alpha=0.131, driven=0.133/0.413, v=0.225, w=0.183, L=0.156, R=0.193
+[INFO] [1795044443.370322138] [hw2_waypoint_follower]: [HW3 HOP] x=1.34, y=0.71, yaw=0.21, rho=0.299, alpha=0.132, driven=0.135/0.413, v=0.224, w=0.184, L=0.155, R=0.192
+[INFO] [1795044443.385514369] [hw2_waypoint_follower]: [HW3 HOP] x=1.35, y=0.72, yaw=0.21, rho=0.297, alpha=0.132, driven=0.138/0.413, v=0.223, w=0.185, L=0.154, R=0.192
+[INFO] [1795044443.400923414] [hw2_waypoint_follower]: [HW3 HOP] x=1.35, y=0.72, yaw=0.21, rho=0.295, alpha=0.133, driven=0.141/0.413, v=0.221, w=0.187, L=0.151, R=0.191
+[INFO] [1795044443.416791141] [hw2_waypoint_follower]: [HW3 HOP] x=1.35, y=0.72, yaw=0.21, rho=0.292, alpha=0.135, driven=0.145/0.413, v=0.219, w=0.189, L=0.149, R=0.189
+[INFO] [1795044443.431801815] [hw2_waypoint_follower]: [HW3 HOP] x=1.36, y=0.72, yaw=0.21, rho=0.289, alpha=0.136, driven=0.148/0.413, v=0.216, w=0.191, L=0.146, R=0.188
+[INFO] [1795044443.446673119] [hw2_waypoint_follower]: [HW3 HOP] x=1.36, y=0.72, yaw=0.21, rho=0.286, alpha=0.138, driven=0.151/0.413, v=0.214, w=0.193, L=0.143, R=0.187
+[INFO] [1795044443.461794987] [hw2_waypoint_follower]: [HW3 HOP] x=1.36, y=0.72, yaw=0.21, rho=0.283, alpha=0.139, driven=0.154/0.413, v=0.212, w=0.195, L=0.141, R=0.186
+[INFO] [1795044443.468344290] [hw2_waypoint_follower]: [HW3 HOP] x=1.36, y=0.72, yaw=0.22, rho=0.280, alpha=0.130, driven=0.156/0.413, v=0.210, w=0.182, L=0.143, R=0.182
+[INFO] [1795044443.474879895] [hw2_waypoint_follower]: [HW3 HOP] x=1.36, y=0.72, yaw=0.22, rho=0.279, alpha=0.130, driven=0.157/0.413, v=0.209, w=0.182, L=0.142, R=0.182
+[INFO] [1795044443.480665266] [hw2_waypoint_follower]: [HW3 HOP] x=1.36, y=0.72, yaw=0.22, rho=0.277, alpha=0.131, driven=0.159/0.413, v=0.208, w=0.183, L=0.141, R=0.181
+[INFO] [1795044443.496145715] [hw2_waypoint_follower]: [HW3 HOP] x=1.37, y=0.72, yaw=0.22, rho=0.276, alpha=0.131, driven=0.162/0.413, v=0.207, w=0.184, L=0.140, R=0.181
+[INFO] [1795044443.511038060] [hw2_waypoint_follower]: [HW3 HOP] x=1.37, y=0.72, yaw=0.22, rho=0.274, alpha=0.133, driven=0.165/0.413, v=0.205, w=0.186, L=0.137, R=0.180
+[INFO] [1795044443.526936255] [hw2_waypoint_follower]: [HW3 HOP] x=1.37, y=0.72, yaw=0.22, rho=0.271, alpha=0.134, driven=0.168/0.413, v=0.203, w=0.188, L=0.135, R=0.179
+[INFO] [1795044443.541869744] [hw2_waypoint_follower]: [HW3 HOP] x=1.38, y=0.72, yaw=0.22, rho=0.268, alpha=0.135, driven=0.171/0.413, v=0.201, w=0.190, L=0.132, R=0.177
+[INFO] [1795044443.556315178] [hw2_waypoint_follower]: [HW3 HOP] x=1.38, y=0.72, yaw=0.22, rho=0.265, alpha=0.137, driven=0.174/0.413, v=0.199, w=0.192, L=0.130, R=0.176
+[INFO] [1795044443.568731932] [hw2_waypoint_follower]: [HW3 HOP] x=1.38, y=0.72, yaw=0.23, rho=0.263, alpha=0.127, driven=0.176/0.413, v=0.197, w=0.178, L=0.132, R=0.172
+[INFO] [1795044443.574742399] [hw2_waypoint_follower]: [HW3 HOP] x=1.38, y=0.72, yaw=0.23, rho=0.261, alpha=0.128, driven=0.178/0.413, v=0.195, w=0.180, L=0.130, R=0.172
+[INFO] [1795044443.590034730] [hw2_waypoint_follower]: [HW3 HOP] x=1.38, y=0.72, yaw=0.23, rho=0.260, alpha=0.129, driven=0.180/0.413, v=0.195, w=0.180, L=0.129, R=0.171
+[INFO] [1795044443.605418307] [hw2_waypoint_follower]: [HW3 HOP] x=1.39, y=0.72, yaw=0.23, rho=0.257, alpha=0.130, driven=0.183/0.413, v=0.193, w=0.182, L=0.127, R=0.170
+[INFO] [1795044443.620391483] [hw2_waypoint_follower]: [HW3 HOP] x=1.39, y=0.72, yaw=0.23, rho=0.254, alpha=0.132, driven=0.186/0.413, v=0.191, w=0.184, L=0.124, R=0.169
+[INFO] [1795044443.634982223] [hw2_waypoint_follower]: [HW3 HOP] x=1.39, y=0.73, yaw=0.23, rho=0.252, alpha=0.133, driven=0.189/0.413, v=0.189, w=0.186, L=0.122, R=0.168
+[INFO] [1795044443.649430990] [hw2_waypoint_follower]: [HW3 HOP] x=1.39, y=0.73, yaw=0.23, rho=0.249, alpha=0.134, driven=0.192/0.413, v=0.187, w=0.188, L=0.120, R=0.167
+[INFO] [1795044443.664376822] [hw2_waypoint_follower]: [HW3 HOP] x=1.40, y=0.73, yaw=0.23, rho=0.247, alpha=0.136, driven=0.194/0.413, v=0.185, w=0.190, L=0.117, R=0.166
+[INFO] [1795044443.670413070] [hw2_waypoint_follower]: [HW3 HOP] x=1.40, y=0.73, yaw=0.25, rho=0.244, alpha=0.120, driven=0.196/0.413, v=0.183, w=0.169, L=0.122, R=0.161
+[INFO] [1795044443.676026936] [hw2_waypoint_follower]: [HW3 HOP] x=1.40, y=0.73, yaw=0.25, rho=0.243, alpha=0.121, driven=0.197/0.413, v=0.182, w=0.169, L=0.121, R=0.160
+[INFO] [1795044443.691233801] [hw2_waypoint_follower]: [HW3 HOP] x=1.40, y=0.73, yaw=0.25, rho=0.242, alpha=0.121, driven=0.199/0.413, v=0.182, w=0.170, L=0.120, R=0.160
+[INFO] [1795044443.706432229] [hw2_waypoint_follower]: [HW3 HOP] x=1.40, y=0.73, yaw=0.25, rho=0.240, alpha=0.123, driven=0.202/0.413, v=0.180, w=0.172, L=0.118, R=0.159
+[INFO] [1795044443.724097498] [hw2_waypoint_follower]: [HW3 HOP] x=1.41, y=0.73, yaw=0.25, rho=0.237, alpha=0.124, driven=0.205/0.413, v=0.178, w=0.173, L=0.116, R=0.158
+[INFO] [1795044443.739748202] [hw2_waypoint_follower]: [HW3 HOP] x=1.41, y=0.73, yaw=0.25, rho=0.235, alpha=0.125, driven=0.208/0.413, v=0.176, w=0.175, L=0.113, R=0.157
+[INFO] [1795044443.756173306] [hw2_waypoint_follower]: [HW3 HOP] x=1.41, y=0.73, yaw=0.25, rho=0.232, alpha=0.127, driven=0.211/0.413, v=0.174, w=0.178, L=0.111, R=0.156
+[INFO] [1795044443.771908850] [hw2_waypoint_follower]: [HW3 HOP] x=1.41, y=0.73, yaw=0.25, rho=0.229, alpha=0.123, driven=0.214/0.413, v=0.172, w=0.172, L=0.110, R=0.154
+[INFO] [1795044443.778288784] [hw2_waypoint_follower]: [HW3 HOP] x=1.41, y=0.73, yaw=0.25, rho=0.227, alpha=0.125, driven=0.215/0.413, v=0.170, w=0.174, L=0.108, R=0.153
+[INFO] [1795044443.784925219] [hw2_waypoint_follower]: [HW3 HOP] x=1.42, y=0.73, yaw=0.25, rho=0.226, alpha=0.125, driven=0.216/0.413, v=0.169, w=0.175, L=0.107, R=0.153
+[INFO] [1795044443.802564968] [hw2_waypoint_follower]: [HW3 HOP] x=1.42, y=0.73, yaw=0.25, rho=0.225, alpha=0.126, driven=0.218/0.413, v=0.169, w=0.176, L=0.106, R=0.152
+[INFO] [1795044443.818557743] [hw2_waypoint_follower]: [HW3 HOP] x=1.42, y=0.73, yaw=0.25, rho=0.222, alpha=0.127, driven=0.221/0.413, v=0.167, w=0.178, L=0.104, R=0.151
+[INFO] [1795044443.833850282] [hw2_waypoint_follower]: [HW3 HOP] x=1.42, y=0.73, yaw=0.25, rho=0.220, alpha=0.129, driven=0.224/0.413, v=0.165, w=0.180, L=0.102, R=0.150
+[INFO] [1795044443.849185319] [hw2_waypoint_follower]: [HW3 HOP] x=1.42, y=0.73, yaw=0.25, rho=0.217, alpha=0.130, driven=0.226/0.413, v=0.163, w=0.182, L=0.099, R=0.150
+[INFO] [1795044443.864358748] [hw2_waypoint_follower]: [HW3 HOP] x=1.43, y=0.73, yaw=0.25, rho=0.215, alpha=0.131, driven=0.229/0.413, v=0.161, w=0.184, L=0.097, R=0.149
+[INFO] [1795044443.876134795] [hw2_waypoint_follower]: [HW3 HOP] x=1.43, y=0.73, yaw=0.26, rho=0.213, alpha=0.126, driven=0.231/0.413, v=0.159, w=0.177, L=0.098, R=0.146
+[INFO] [1795044443.881735694] [hw2_waypoint_follower]: [HW3 HOP] x=1.43, y=0.73, yaw=0.26, rho=0.211, alpha=0.127, driven=0.232/0.413, v=0.158, w=0.178, L=0.096, R=0.146
+[INFO] [1795044443.897185467] [hw2_waypoint_follower]: [HW3 HOP] x=1.43, y=0.74, yaw=0.26, rho=0.210, alpha=0.128, driven=0.234/0.413, v=0.157, w=0.179, L=0.095, R=0.145
+[INFO] [1795044443.915009688] [hw2_waypoint_follower]: [HW3 HOP] x=1.43, y=0.74, yaw=0.26, rho=0.208, alpha=0.129, driven=0.236/0.413, v=0.156, w=0.181, L=0.093, R=0.144
+[INFO] [1795044443.930172128] [hw2_waypoint_follower]: [HW3 HOP] x=1.44, y=0.74, yaw=0.26, rho=0.205, alpha=0.130, driven=0.239/0.413, v=0.154, w=0.183, L=0.091, R=0.144
+[INFO] [1795044443.945037286] [hw2_waypoint_follower]: [HW3 HOP] x=1.44, y=0.74, yaw=0.26, rho=0.203, alpha=0.132, driven=0.241/0.413, v=0.152, w=0.185, L=0.089, R=0.143
+[INFO] [1795044443.960173216] [hw2_waypoint_follower]: [HW3 HOP] x=1.44, y=0.74, yaw=0.26, rho=0.201, alpha=0.133, driven=0.244/0.413, v=0.151, w=0.187, L=0.087, R=0.142
+[INFO] [1795044443.975011292] [hw2_waypoint_follower]: [HW3 HOP] x=1.44, y=0.74, yaw=0.26, rho=0.199, alpha=0.135, driven=0.246/0.413, v=0.149, w=0.189, L=0.085, R=0.142
+[INFO] [1795044443.981004260] [hw2_waypoint_follower]: [HW3 HOP] x=1.44, y=0.74, yaw=0.27, rho=0.197, alpha=0.127, driven=0.247/0.413, v=0.147, w=0.178, L=0.086, R=0.138
+[INFO] [1795044443.986830723] [hw2_waypoint_follower]: [HW3 HOP] x=1.44, y=0.74, yaw=0.27, rho=0.196, alpha=0.128, driven=0.248/0.413, v=0.147, w=0.179, L=0.085, R=0.138
+[INFO] [1795044443.992556617] [hw2_waypoint_follower]: [HW3 HOP] x=1.45, y=0.74, yaw=0.27, rho=0.195, alpha=0.128, driven=0.249/0.413, v=0.146, w=0.179, L=0.085, R=0.138
+[INFO] [1795044444.006965802] [hw2_waypoint_follower]: [HW3 HOP] x=1.45, y=0.74, yaw=0.27, rho=0.194, alpha=0.129, driven=0.251/0.413, v=0.146, w=0.180, L=0.084, R=0.137
+[INFO] [1795044444.021949707] [hw2_waypoint_follower]: [HW3 HOP] x=1.45, y=0.74, yaw=0.27, rho=0.192, alpha=0.130, driven=0.253/0.413, v=0.144, w=0.182, L=0.082, R=0.137
+[INFO] [1795044444.036985537] [hw2_waypoint_follower]: [HW3 HOP] x=1.45, y=0.74, yaw=0.27, rho=0.190, alpha=0.131, driven=0.255/0.413, v=0.143, w=0.184, L=0.080, R=0.136
+[INFO] [1795044444.052890295] [hw2_waypoint_follower]: [HW3 HOP] x=1.45, y=0.74, yaw=0.27, rho=0.188, alpha=0.133, driven=0.257/0.413, v=0.141, w=0.186, L=0.078, R=0.135
+[INFO] [1795044444.068291268] [hw2_waypoint_follower]: [HW3 HOP] x=1.45, y=0.74, yaw=0.27, rho=0.186, alpha=0.134, driven=0.259/0.413, v=0.140, w=0.188, L=0.076, R=0.135
+[INFO] [1795044444.079414995] [hw2_waypoint_follower]: [HW3 HOP] x=1.46, y=0.74, yaw=0.27, rho=0.184, alpha=0.131, driven=0.261/0.413, v=0.138, w=0.183, L=0.076, R=0.133
+[INFO] [1795044444.085207866] [hw2_waypoint_follower]: [HW3 HOP] x=1.46, y=0.74, yaw=0.27, rho=0.182, alpha=0.132, driven=0.262/0.413, v=0.137, w=0.184, L=0.075, R=0.132
+[INFO] [1795044444.092102470] [hw2_waypoint_follower]: [HW3 HOP] x=1.46, y=0.74, yaw=0.27, rho=0.182, alpha=0.132, driven=0.263/0.413, v=0.136, w=0.185, L=0.074, R=0.132
+[INFO] [1795044444.109435615] [hw2_waypoint_follower]: [HW3 HOP] x=1.46, y=0.74, yaw=0.27, rho=0.181, alpha=0.133, driven=0.265/0.413, v=0.136, w=0.186, L=0.073, R=0.132
+[INFO] [1795044444.125306000] [hw2_waypoint_follower]: [HW3 HOP] x=1.46, y=0.74, yaw=0.27, rho=0.179, alpha=0.134, driven=0.267/0.413, v=0.134, w=0.188, L=0.071, R=0.131
+[INFO] [1795044444.139589148] [hw2_waypoint_follower]: [HW3 HOP] x=1.46, y=0.74, yaw=0.27, rho=0.177, alpha=0.136, driven=0.269/0.413, v=0.132, w=0.191, L=0.069, R=0.130
+[INFO] [1795044444.154566230] [hw2_waypoint_follower]: [HW3 HOP] x=1.47, y=0.74, yaw=0.27, rho=0.175, alpha=0.138, driven=0.271/0.413, v=0.131, w=0.193, L=0.067, R=0.130
+[INFO] [1795044444.169935382] [hw2_waypoint_follower]: [HW3 HOP] x=1.47, y=0.75, yaw=0.27, rho=0.173, alpha=0.139, driven=0.273/0.413, v=0.130, w=0.195, L=0.065, R=0.129
+[INFO] [1795044444.181989805] [hw2_waypoint_follower]: [HW3 HOP] x=1.47, y=0.75, yaw=0.28, rho=0.171, alpha=0.140, driven=0.274/0.413, v=0.128, w=0.195, L=0.064, R=0.129
+[INFO] [1795044444.190560860] [hw2_waypoint_follower]: [HW3 HOP] x=1.47, y=0.75, yaw=0.28, rho=0.169, alpha=0.141, driven=0.275/0.413, v=0.127, w=0.197, L=0.062, R=0.128
+[INFO] [1795044444.206020165] [hw2_waypoint_follower]: [HW3 HOP] x=1.47, y=0.75, yaw=0.28, rho=0.168, alpha=0.142, driven=0.277/0.413, v=0.126, w=0.198, L=0.061, R=0.128
+[INFO] [1795044444.221475877] [hw2_waypoint_follower]: [HW3 HOP] x=1.47, y=0.75, yaw=0.28, rho=0.166, alpha=0.143, driven=0.279/0.413, v=0.125, w=0.201, L=0.059, R=0.127
+[INFO] [1795044444.236235675] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.165, alpha=0.145, driven=0.281/0.413, v=0.123, w=0.203, L=0.057, R=0.127
+[INFO] [1795044444.255664581] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.163, alpha=0.147, driven=0.283/0.413, v=0.122, w=0.205, L=0.056, R=0.126
+[INFO] [1795044444.268348045] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.161, alpha=0.149, driven=0.285/0.413, v=0.121, w=0.208, L=0.053, R=0.126
+[INFO] [1795044444.283646314] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.159, alpha=0.145, driven=0.287/0.413, v=0.120, w=0.203, L=0.054, R=0.125
+[INFO] [1795044444.290075985] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.157, alpha=0.147, driven=0.288/0.413, v=0.120, w=0.205, L=0.054, R=0.125
+[INFO] [1795044444.296053069] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.157, alpha=0.147, driven=0.288/0.413, v=0.120, w=0.206, L=0.053, R=0.125
+[INFO] [1795044444.300934565] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.156, alpha=0.148, driven=0.289/0.413, v=0.120, w=0.207, L=0.053, R=0.125
+[INFO] [1795044444.316292624] [hw2_waypoint_follower]: [HW3 HOP] x=1.48, y=0.75, yaw=0.28, rho=0.155, alpha=0.149, driven=0.291/0.413, v=0.120, w=0.208, L=0.053, R=0.126
+[INFO] [1795044444.330804357] [hw2_waypoint_follower]: [HW3 HOP] x=1.49, y=0.75, yaw=0.28, rho=0.153, alpha=0.150, driven=0.293/0.413, v=0.120, w=0.210, L=0.052, R=0.126
+[INFO] [1795044444.345716702] [hw2_waypoint_follower]: [HW3 HOP] x=1.49, y=0.75, yaw=0.28, rho=0.152, alpha=0.152, driven=0.294/0.413, v=0.120, w=0.213, L=0.052, R=0.127
+[INFO] [1795044444.360874455] [hw2_waypoint_follower]: [HW3 HOP] x=1.49, y=0.75, yaw=0.28, rho=0.150, alpha=0.154, driven=0.296/0.413, v=0.120, w=0.215, L=0.051, R=0.127
+[INFO] [1795044444.377103941] [hw2_waypoint_follower]: [HW3 HOP] x=1.49, y=0.75, yaw=0.28, rho=0.148, alpha=0.156, driven=0.298/0.413, v=0.120, w=0.218, L=0.050, R=0.128
+[INFO] [1795044444.383784438] [hw2_waypoint_follower]: [HW3 HOP] x=1.49, y=0.75, yaw=0.28, rho=0.147, alpha=0.154, driven=0.299/0.413, v=0.120, w=0.216, L=0.051, R=0.127
+[INFO] [1795044444.389198832] [hw2_waypoint_follower]: [HW3 HOP] x=1.49, y=0.75, yaw=0.28, rho=0.146, alpha=0.155, driven=0.300/0.413, v=0.120, w=0.217, L=0.050, R=0.127
+[INFO] [1795044444.403621298] [hw2_waypoint_follower]: [HW3 HOP] x=1.49, y=0.75, yaw=0.28, rho=0.145, alpha=0.156, driven=0.301/0.413, v=0.120, w=0.218, L=0.050, R=0.128
+[INFO] [1795044444.418418387] [hw2_waypoint_follower]: [HW3 HOP] x=1.50, y=0.75, yaw=0.28, rho=0.143, alpha=0.158, driven=0.303/0.413, v=0.120, w=0.221, L=0.049, R=0.128
+[INFO] [1795044444.433954876] [hw2_waypoint_follower]: [HW3 HOP] x=1.50, y=0.75, yaw=0.28, rho=0.142, alpha=0.160, driven=0.305/0.413, v=0.120, w=0.223, L=0.049, R=0.129
+[INFO] [1795044444.449212105] [hw2_waypoint_follower]: [HW3 HOP] x=1.50, y=0.75, yaw=0.28, rho=0.140, alpha=0.162, driven=0.307/0.413, v=0.120, w=0.226, L=0.048, R=0.129
+[INFO] [1795044444.464523602] [hw2_waypoint_follower]: [HW3 HOP] x=1.50, y=0.76, yaw=0.28, rho=0.138, alpha=0.164, driven=0.309/0.413, v=0.120, w=0.229, L=0.047, R=0.130
+[INFO] [1795044444.481471814] [hw2_waypoint_follower]: [HW3 HOP] x=1.50, y=0.76, yaw=0.28, rho=0.136, alpha=0.166, driven=0.311/0.413, v=0.120, w=0.232, L=0.046, R=0.131
+[INFO] [1795044444.487474105] [hw2_waypoint_follower]: [HW3 HOP] x=1.50, y=0.76, yaw=0.29, rho=0.134, alpha=0.167, driven=0.311/0.413, v=0.120, w=0.233, L=0.046, R=0.131
+[INFO] [1795044444.493550091] [hw2_waypoint_follower]: [HW3 HOP] x=1.50, y=0.76, yaw=0.29, rho=0.134, alpha=0.167, driven=0.312/0.413, v=0.120, w=0.234, L=0.046, R=0.131
+[INFO] [1795044444.508791174] [hw2_waypoint_follower]: [HW3 HOP] x=1.51, y=0.76, yaw=0.29, rho=0.133, alpha=0.168, driven=0.314/0.413, v=0.120, w=0.236, L=0.045, R=0.131
+[INFO] [1795044444.523914501] [hw2_waypoint_follower]: [HW3 HOP] x=1.51, y=0.76, yaw=0.29, rho=0.131, alpha=0.171, driven=0.316/0.413, v=0.120, w=0.239, L=0.044, R=0.132
+[INFO] [1795044444.539052515] [hw2_waypoint_follower]: [HW3 HOP] x=1.51, y=0.76, yaw=0.29, rho=0.129, alpha=0.173, driven=0.318/0.413, v=0.120, w=0.242, L=0.043, R=0.133
+[INFO] [1795044444.554056263] [hw2_waypoint_follower]: [HW3 HOP] x=1.51, y=0.76, yaw=0.29, rho=0.128, alpha=0.175, driven=0.319/0.413, v=0.120, w=0.246, L=0.043, R=0.133
+[INFO] [1795044444.569142299] [hw2_waypoint_follower]: [HW3 HOP] x=1.51, y=0.76, yaw=0.29, rho=0.126, alpha=0.178, driven=0.321/0.413, v=0.120, w=0.249, L=0.042, R=0.134
+[INFO] [1795044444.584589990] [hw2_waypoint_follower]: [HW3 HOP] x=1.51, y=0.76, yaw=0.29, rho=0.124, alpha=0.180, driven=0.323/0.413, v=0.120, w=0.252, L=0.041, R=0.135
+[INFO] [1795044444.591127262] [hw2_waypoint_follower]: [HW3 HOP] x=1.52, y=0.76, yaw=0.29, rho=0.122, alpha=0.179, driven=0.324/0.413, v=0.120, w=0.251, L=0.041, R=0.134
+[INFO] [1795044444.597072055] [hw2_waypoint_follower]: [HW3 HOP] x=1.52, y=0.76, yaw=0.29, rho=0.122, alpha=0.180, driven=0.325/0.413, v=0.120, w=0.253, L=0.041, R=0.135
+[INFO] [1795044444.602813730] [hw2_waypoint_follower]: [HW3 HOP] x=1.52, y=0.76, yaw=0.29, rho=0.121, alpha=0.181, driven=0.325/0.413, v=0.120, w=0.254, L=0.040, R=0.135
+[INFO] [1795044444.617432074] [hw2_waypoint_follower]: [HW3 HOP] x=1.52, y=0.76, yaw=0.29, rho=0.120, alpha=0.182, driven=0.327/0.413, v=0.120, w=0.255, L=0.040, R=0.135
+[INFO] [1795044444.632654461] [hw2_waypoint_follower]: [HW3 HOP] x=1.52, y=0.76, yaw=0.29, rho=0.119, alpha=0.185, driven=0.329/0.413, v=0.120, w=0.259, L=0.039, R=0.136
+[INFO] [1795044444.648059288] [hw2_waypoint_follower]: [HW3 HOP] x=1.52, y=0.76, yaw=0.29, rho=0.117, alpha=0.188, driven=0.331/0.413, v=0.120, w=0.263, L=0.038, R=0.137
+[INFO] [1795044444.664073522] [hw2_waypoint_follower]: [HW3 HOP] x=1.52, y=0.76, yaw=0.29, rho=0.115, alpha=0.191, driven=0.333/0.413, v=0.120, w=0.267, L=0.037, R=0.138
+[INFO] [1795044444.679205025] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.76, yaw=0.29, rho=0.113, alpha=0.194, driven=0.334/0.413, v=0.120, w=0.271, L=0.035, R=0.139
+[INFO] [1795044444.690872796] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.76, yaw=0.29, rho=0.111, alpha=0.192, driven=0.336/0.413, v=0.120, w=0.269, L=0.036, R=0.138
+[INFO] [1795044444.696319012] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.76, yaw=0.29, rho=0.110, alpha=0.195, driven=0.337/0.413, v=0.120, w=0.273, L=0.035, R=0.139
+[INFO] [1795044444.701652732] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.76, yaw=0.29, rho=0.109, alpha=0.196, driven=0.337/0.413, v=0.120, w=0.274, L=0.035, R=0.139
+[INFO] [1795044444.716234933] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.76, yaw=0.29, rho=0.109, alpha=0.197, driven=0.339/0.413, v=0.120, w=0.276, L=0.034, R=0.140
+[INFO] [1795044444.731276960] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.76, yaw=0.29, rho=0.107, alpha=0.200, driven=0.341/0.413, v=0.120, w=0.280, L=0.033, R=0.140
+[INFO] [1795044444.746253522] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.76, yaw=0.29, rho=0.105, alpha=0.203, driven=0.342/0.413, v=0.120, w=0.285, L=0.032, R=0.141
+[INFO] [1795044444.760673071] [hw2_waypoint_follower]: [HW3 HOP] x=1.53, y=0.77, yaw=0.29, rho=0.104, alpha=0.207, driven=0.344/0.413, v=0.120, w=0.290, L=0.030, R=0.142
+[INFO] [1795044444.772944622] [hw2_waypoint_follower]: [HW3 HOP] x=1.54, y=0.77, yaw=0.29, rho=0.102, alpha=0.210, driven=0.346/0.413, v=0.120, w=0.295, L=0.029, R=0.143
+[INFO] [1795044444.788068001] [hw2_waypoint_follower]: [HW3 HOP] x=1.54, y=0.77, yaw=0.29, rho=0.100, alpha=0.214, driven=0.347/0.413, v=0.120, w=0.299, L=0.028, R=0.144
+[INFO] [1795044444.795649196] [hw2_waypoint_follower]: [HW3 HOP] x=1.54, y=0.77, yaw=0.30, rho=0.099, alpha=0.213, driven=0.348/0.413, v=0.120, w=0.298, L=0.028, R=0.144
+[INFO] [1795044444.801339570] [hw2_waypoint_follower]: [HW3 HOP] x=1.54, y=0.77, yaw=0.30, rho=0.098, alpha=0.215, driven=0.349/0.413, v=0.120, w=0.301, L=0.027, R=0.145
+[INFO] [1795044444.816591434] [hw2_waypoint_follower]: [HW3 HOP] x=1.54, y=0.77, yaw=0.30, rho=0.097, alpha=0.216, driven=0.351/0.413, v=0.120, w=0.303, L=0.027, R=0.145
+[INFO] [1795044444.831613359] [hw2_waypoint_follower]: [HW3 HOP] x=1.54, y=0.77, yaw=0.30, rho=0.096, alpha=0.220, driven=0.353/0.413, v=0.120, w=0.308, L=0.025, R=0.146
+[INFO] [1795044444.844956435] [hw2_waypoint_follower]: [HW3 HOP] x=1.54, y=0.77, yaw=0.30, rho=0.094, alpha=0.224, driven=0.355/0.413, v=0.120, w=0.314, L=0.024, R=0.147
+[INFO] [1795044444.860350899] [hw2_waypoint_follower]: [HW3 HOP] x=1.55, y=0.77, yaw=0.30, rho=0.092, alpha=0.229, driven=0.356/0.413, v=0.120, w=0.320, L=0.022, R=0.149
+[INFO] [1795044444.875254389] [hw2_waypoint_follower]: [HW3 HOP] x=1.55, y=0.77, yaw=0.30, rho=0.091, alpha=0.233, driven=0.358/0.413, v=0.120, w=0.326, L=0.020, R=0.150
+[INFO] [1795044444.889936898] [hw2_waypoint_follower]: [HW3 HOP] x=1.55, y=0.77, yaw=0.30, rho=0.089, alpha=0.237, driven=0.360/0.413, v=0.120, w=0.332, L=0.019, R=0.151
+[INFO] [1795044444.898459049] [hw2_waypoint_follower]: [HW3 HOP] x=1.55, y=0.77, yaw=0.31, rho=0.087, alpha=0.233, driven=0.361/0.413, v=0.120, w=0.326, L=0.020, R=0.150
+[INFO] [1795044444.903271642] [hw2_waypoint_follower]: [HW3 HOP] x=1.55, y=0.77, yaw=0.31, rho=0.086, alpha=0.235, driven=0.361/0.413, v=0.120, w=0.329, L=0.019, R=0.151
+[INFO] [1795044444.918540589] [hw2_waypoint_follower]: [HW3 HOP] x=1.55, y=0.77, yaw=0.31, rho=0.086, alpha=0.237, driven=0.363/0.413, v=0.120, w=0.332, L=0.019, R=0.151
+[INFO] [1795044444.933539024] [hw2_waypoint_follower]: [HW3 HOP] x=1.55, y=0.77, yaw=0.31, rho=0.084, alpha=0.242, driven=0.365/0.413, v=0.120, w=0.338, L=0.017, R=0.152
+[INFO] [1795044444.949114992] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.31, rho=0.082, alpha=0.247, driven=0.367/0.413, v=0.120, w=0.346, L=0.015, R=0.154
+[INFO] [1795044444.964810226] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.31, rho=0.080, alpha=0.252, driven=0.369/0.413, v=0.120, w=0.353, L=0.013, R=0.156
+[INFO] [1795044444.979933345] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.31, rho=0.079, alpha=0.258, driven=0.370/0.413, v=0.120, w=0.362, L=0.011, R=0.157
+[INFO] [1795044444.994911937] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.31, rho=0.077, alpha=0.264, driven=0.372/0.413, v=0.120, w=0.370, L=0.008, R=0.159
+[INFO] [1795044445.004584100] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.32, rho=0.075, alpha=0.263, driven=0.373/0.413, v=0.120, w=0.368, L=0.009, R=0.159
+[INFO] [1795044445.010804509] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.32, rho=0.074, alpha=0.267, driven=0.374/0.413, v=0.120, w=0.374, L=0.007, R=0.160
+[INFO] [1795044445.016906744] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.32, rho=0.073, alpha=0.269, driven=0.375/0.413, v=0.120, w=0.377, L=0.006, R=0.160
+[INFO] [1795044445.022959711] [hw2_waypoint_follower]: [HW3 HOP] x=1.56, y=0.77, yaw=0.32, rho=0.073, alpha=0.272, driven=0.376/0.413, v=0.120, w=0.381, L=0.005, R=0.161
+[INFO] [1795044445.036190760] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.77, yaw=0.32, rho=0.072, alpha=0.275, driven=0.377/0.413, v=0.120, w=0.384, L=0.004, R=0.162
+[INFO] [1795044445.049343688] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.78, yaw=0.32, rho=0.070, alpha=0.281, driven=0.379/0.413, v=0.120, w=0.394, L=0.002, R=0.164
+[INFO] [1795044445.063067898] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.78, yaw=0.32, rho=0.069, alpha=0.288, driven=0.381/0.413, v=0.120, w=0.403, L=-0.001, R=0.166
+[INFO] [1795044445.076185358] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.78, yaw=0.32, rho=0.067, alpha=0.294, driven=0.382/0.413, v=0.120, w=0.412, L=-0.003, R=0.168
+[INFO] [1795044445.089958941] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.78, yaw=0.32, rho=0.066, alpha=0.301, driven=0.384/0.413, v=0.120, w=0.422, L=-0.006, R=0.170
+[INFO] [1795044445.108479077] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.78, yaw=0.32, rho=0.064, alpha=0.309, driven=0.386/0.413, v=0.120, w=0.432, L=-0.009, R=0.172
+[INFO] [1795044445.114508399] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.78, yaw=0.32, rho=0.063, alpha=0.316, driven=0.387/0.413, v=0.120, w=0.443, L=-0.012, R=0.174
+[INFO] [1795044445.119473122] [hw2_waypoint_follower]: [HW3 HOP] x=1.57, y=0.78, yaw=0.33, rho=0.062, alpha=0.312, driven=0.387/0.413, v=0.120, w=0.437, L=-0.010, R=0.173
+[INFO] [1795044445.125141466] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.33, rho=0.061, alpha=0.315, driven=0.388/0.413, v=0.120, w=0.441, L=-0.011, R=0.174
+[INFO] [1795044445.141219136] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.33, rho=0.061, alpha=0.318, driven=0.390/0.413, v=0.120, w=0.446, L=-0.013, R=0.175
+[INFO] [1795044445.156029505] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.33, rho=0.059, alpha=0.328, driven=0.392/0.413, v=0.120, w=0.459, L=-0.016, R=0.177
+[INFO] [1795044445.170466243] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.33, rho=0.057, alpha=0.338, driven=0.393/0.413, v=0.120, w=0.473, L=-0.020, R=0.180
+[INFO] [1795044445.185370151] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.33, rho=0.056, alpha=0.348, driven=0.395/0.413, v=0.120, w=0.488, L=-0.024, R=0.183
+[INFO] [1795044445.202427265] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.33, rho=0.054, alpha=0.359, driven=0.397/0.413, v=0.120, w=0.503, L=-0.028, R=0.186
+[INFO] [1795044445.208276749] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.34, rho=0.052, alpha=0.361, driven=0.398/0.413, v=0.120, w=0.506, L=-0.029, R=0.187
+[INFO] [1795044445.213857284] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.34, rho=0.051, alpha=0.368, driven=0.399/0.413, v=0.120, w=0.515, L=-0.032, R=0.189
+[INFO] [1795044445.220075401] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.34, rho=0.051, alpha=0.372, driven=0.399/0.413, v=0.120, w=0.521, L=-0.033, R=0.190
+[INFO] [1795044445.235520436] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.34, rho=0.050, alpha=0.378, driven=0.401/0.413, v=0.120, w=0.529, L=-0.035, R=0.192
+[INFO] [1795044445.248117237] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.34, rho=0.048, alpha=0.391, driven=0.403/0.413, v=0.120, w=0.547, L=-0.041, R=0.196
+[INFO] [1795044445.264003195] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.34, rho=0.047, alpha=0.405, driven=0.404/0.413, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044445.279083451] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.34, rho=0.045, alpha=0.418, driven=0.406/0.413, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044445.294342139] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.34, rho=0.044, alpha=0.436, driven=0.408/0.413, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044445.309514319] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.35, rho=0.042, alpha=0.437, driven=0.410/0.413, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044445.316235491] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.35, rho=0.040, alpha=0.456, driven=0.411/0.413, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044445.329180613] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.35, rho=0.040, alpha=0.465, driven=0.413/0.413, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044446.858712827] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.39, rho=0.038, alpha=0.448, driven=0.000/0.038, v=0.080, w=0.080, L=0.051, R=0.072
+[INFO] [1795044446.865985856] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.39, rho=0.038, alpha=0.451, driven=0.001/0.038, v=0.120, w=0.160, L=0.066, R=0.116
+[INFO] [1795044446.871939972] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.39, rho=0.037, alpha=0.462, driven=0.002/0.038, v=0.120, w=0.240, L=0.044, R=0.132
+[INFO] [1795044446.887126423] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.39, rho=0.036, alpha=0.472, driven=0.004/0.038, v=0.120, w=0.320, L=0.022, R=0.149
+[INFO] [1795044446.901911638] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.39, rho=0.035, alpha=0.494, driven=0.006/0.038, v=0.120, w=0.400, L=0.000, R=0.165
+[INFO] [1795044446.918384243] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.39, rho=0.033, alpha=0.519, driven=0.007/0.038, v=0.120, w=0.480, L=-0.022, R=0.182
+[INFO] [1795044446.934274315] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.39, rho=0.032, alpha=0.548, driven=0.009/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044446.949331500] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.39, rho=0.030, alpha=0.580, driven=0.011/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044446.959404119] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.39, rho=0.029, alpha=0.618, driven=0.013/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044446.968350579] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.39, rho=0.028, alpha=0.643, driven=0.013/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044446.983871393] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.39, rho=0.027, alpha=0.658, driven=0.015/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044446.999796100] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.39, rho=0.025, alpha=0.709, driven=0.017/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.015032863] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.79, yaw=0.39, rho=0.024, alpha=0.759, driven=0.019/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.034803530] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.79, yaw=0.39, rho=0.023, alpha=0.814, driven=0.021/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.048633415] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.79, yaw=0.39, rho=0.022, alpha=0.877, driven=0.023/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.063493212] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.40, rho=0.020, alpha=0.950, driven=0.025/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.071363147] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.40, rho=0.019, alpha=1.015, driven=0.026/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.076604683] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.40, rho=0.019, alpha=1.058, driven=0.027/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.090972674] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.40, rho=0.019, alpha=1.089, driven=0.028/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.105894865] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.40, rho=0.018, alpha=1.171, driven=0.030/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.121611506] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.40, rho=0.017, alpha=1.262, driven=0.032/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.137031127] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.40, rho=0.017, alpha=1.363, driven=0.034/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.152419812] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.40, rho=0.016, alpha=1.475, driven=0.036/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.165152234] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.43, rho=0.016, alpha=1.564, driven=0.037/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.170451321] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.43, rho=0.016, alpha=1.657, driven=0.038/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.185885473] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.43, rho=0.017, alpha=1.698, driven=0.040/0.038, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044447.795108803] [hw2_waypoint_follower]: TAG fused id=0, rng=1.28, brg=+28, z=(1.22, 0.60), pose=(1.59, 0.78, 0.43)
+[INFO] [1795044448.190436181] [hw2_waypoint_follower]: TAG fused id=0, rng=1.28, brg=+28, z=(1.22, 0.60), pose=(1.58, 0.78, 0.43)
+[INFO] [1795044448.710284877] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.42, rho=0.053, alpha=0.243, driven=0.000/0.053, v=0.080, w=0.080, L=0.051, R=0.072
+[INFO] [1795044448.727575788] [hw2_waypoint_follower]: [HW3 HOP] x=1.58, y=0.78, yaw=0.42, rho=0.053, alpha=0.243, driven=0.002/0.053, v=0.120, w=0.160, L=0.066, R=0.116
+[INFO] [1795044448.744425412] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.42, rho=0.051, alpha=0.253, driven=0.004/0.053, v=0.120, w=0.240, L=0.044, R=0.132
+[INFO] [1795044448.761914754] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.42, rho=0.049, alpha=0.263, driven=0.006/0.053, v=0.120, w=0.320, L=0.022, R=0.149
+[INFO] [1795044448.779784864] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.78, yaw=0.42, rho=0.047, alpha=0.274, driven=0.008/0.053, v=0.120, w=0.384, L=0.004, R=0.162
+[INFO] [1795044448.797934443] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.79, yaw=0.42, rho=0.045, alpha=0.286, driven=0.011/0.053, v=0.120, w=0.401, L=-0.000, R=0.165
+[INFO] [1795044448.807190424] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.79, yaw=0.42, rho=0.043, alpha=0.302, driven=0.012/0.053, v=0.120, w=0.423, L=-0.006, R=0.170
+[INFO] [1795044448.814227576] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.79, yaw=0.42, rho=0.042, alpha=0.312, driven=0.013/0.053, v=0.120, w=0.436, L=-0.010, R=0.173
+[INFO] [1795044448.822015743] [hw2_waypoint_follower]: [HW3 HOP] x=1.59, y=0.79, yaw=0.42, rho=0.041, alpha=0.317, driven=0.014/0.053, v=0.120, w=0.444, L=-0.012, R=0.174
+[INFO] [1795044448.827725233] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.040, alpha=0.324, driven=0.015/0.053, v=0.120, w=0.454, L=-0.015, R=0.176
+[INFO] [1795044448.840833789] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.039, alpha=0.332, driven=0.016/0.053, v=0.120, w=0.465, L=-0.018, R=0.179
+[INFO] [1795044448.854201555] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.038, alpha=0.345, driven=0.018/0.053, v=0.120, w=0.483, L=-0.023, R=0.182
+[INFO] [1795044448.867815458] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.037, alpha=0.359, driven=0.019/0.053, v=0.120, w=0.503, L=-0.028, R=0.186
+[INFO] [1795044448.883439916] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.035, alpha=0.375, driven=0.021/0.053, v=0.120, w=0.525, L=-0.034, R=0.191
+[INFO] [1795044448.900419067] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.034, alpha=0.394, driven=0.023/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044448.907673347] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.032, alpha=0.412, driven=0.024/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044448.913209925] [hw2_waypoint_follower]: [HW3 HOP] x=1.60, y=0.79, yaw=0.42, rho=0.031, alpha=0.426, driven=0.025/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044448.927600624] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.42, rho=0.030, alpha=0.435, driven=0.027/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044448.943593455] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.42, rho=0.029, alpha=0.459, driven=0.028/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044448.958844906] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.42, rho=0.027, alpha=0.489, driven=0.030/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044448.972186579] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.42, rho=0.026, alpha=0.522, driven=0.032/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044448.988792878] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.79, yaw=0.42, rho=0.024, alpha=0.559, driven=0.034/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.003318885] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.80, yaw=0.42, rho=0.023, alpha=0.596, driven=0.036/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.009061603] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.80, yaw=0.44, rho=0.021, alpha=0.628, driven=0.036/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.014084971] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.44, rho=0.021, alpha=0.647, driven=0.037/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.028529523] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.44, rho=0.020, alpha=0.667, driven=0.039/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.044355381] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.44, rho=0.019, alpha=0.720, driven=0.040/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.059929946] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.44, rho=0.018, alpha=0.786, driven=0.042/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.080556836] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.44, rho=0.016, alpha=0.867, driven=0.044/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.096930384] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.80, yaw=0.44, rho=0.015, alpha=0.961, driven=0.047/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.111509462] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.46, rho=0.014, alpha=1.085, driven=0.048/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.116650222] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.46, rho=0.013, alpha=1.202, driven=0.049/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.120575138] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.46, rho=0.013, alpha=1.252, driven=0.050/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.125287787] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.46, rho=0.013, alpha=1.290, driven=0.050/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.140126753] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.46, rho=0.013, alpha=1.331, driven=0.052/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.155497418] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.80, yaw=0.46, rho=0.012, alpha=1.462, driven=0.054/0.053, v=0.120, w=0.550, L=-0.041, R=0.196
+[INFO] [1795044449.798569893] [hw2_waypoint_follower]: TAG fused id=0, rng=1.27, brg=+23, z=(1.26, 0.49), pose=(1.61, 0.80, 0.51)
+[INFO] [1795044450.696856742] [hw2_waypoint_follower]: [HW3] Reached position tolerance, rho=0.025
+[INFO] [1795044450.699088019] [hw2_waypoint_follower]: turning to heading 1.274 rad
+[INFO] [1795044450.714896014] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.499, err=0.774, pred=0.774, rate=-0.028, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=15ms, imu_age=60ms, dropped=0
+[INFO] [1795044450.733307982] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.499, err=0.774, pred=0.774, rate=-0.028, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=19ms, imu_age=79ms, dropped=0
+[INFO] [1795044450.749429039] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.499, err=0.774, pred=0.774, rate=-0.028, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=15ms, imu_age=94ms, dropped=0
+[INFO] [1795044450.756199794] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.776, rate=-0.018, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044450.762838211] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.776, rate=-0.011, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=6ms, imu_age=2ms, dropped=0
+[INFO] [1795044450.779575080] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.776, rate=-0.011, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=18ms, dropped=0
+[INFO] [1795044450.795934045] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.776, rate=-0.011, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=17ms, imu_age=35ms, dropped=0
+[INFO] [1795044450.812894292] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.776, rate=-0.011, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=17ms, imu_age=52ms, dropped=0
+[INFO] [1795044450.830835807] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.776, rate=-0.011, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=68ms, dropped=0
+[INFO] [1795044450.846317147] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.776, rate=-0.011, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=18ms, imu_age=85ms, dropped=0
+[INFO] [1795044450.853353258] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.496, err=0.777, pred=0.777, rate=-0.010, moving=False, cmd=0.350, L=-0.350, R=0.350, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044450.862681321] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.497, err=0.777, pred=0.610, rate=0.832, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=8ms, imu_age=3ms, dropped=0
+[INFO] [1795044450.870298297] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.474, rate=1.510, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=8ms, imu_age=2ms, dropped=0
+[INFO] [1795044450.886342065] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.474, rate=1.510, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=18ms, dropped=0
+[INFO] [1795044450.903396997] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.474, rate=1.510, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=34ms, dropped=0
+[INFO] [1795044450.919043018] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.474, rate=1.510, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=17ms, imu_age=51ms, dropped=0
+[INFO] [1795044450.934337385] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.474, rate=1.510, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=15ms, imu_age=66ms, dropped=0
+[INFO] [1795044450.949781018] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.498, err=0.776, pred=0.474, rate=1.510, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=15ms, imu_age=82ms, dropped=0
+[INFO] [1795044450.957496376] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.719, err=0.555, pred=0.122, rate=2.163, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=8ms, imu_age=2ms, dropped=0
+[INFO] [1795044450.964290777] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.720, err=0.553, pred=0.050, rate=2.516, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044450.980089241] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.720, err=0.553, pred=0.050, rate=2.516, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=18ms, dropped=0
+[INFO] [1795044450.995961609] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.720, err=0.553, pred=0.050, rate=2.516, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=34ms, dropped=0
+[INFO] [1795044451.011794239] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.720, err=0.553, pred=0.050, rate=2.516, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=49ms, dropped=0
+[INFO] [1795044451.027585256] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.720, err=0.553, pred=0.050, rate=2.516, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=16ms, imu_age=65ms, dropped=0
+[INFO] [1795044451.043228414] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.720, err=0.553, pred=0.050, rate=2.516, moving=True, cmd=0.350, L=-0.350, R=0.350, loop_dt=15ms, imu_age=81ms, dropped=0
+[INFO] [1795044451.059888880] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.995, err=0.279, pred=-0.265, rate=2.718, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=3ms, dropped=0
+[INFO] [1795044451.068143699] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.997, err=0.277, pred=-0.252, rate=2.646, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=8ms, imu_age=3ms, dropped=0
+[INFO] [1795044451.074345256] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.998, err=0.276, pred=-0.290, rate=2.830, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.089283282] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.998, err=0.276, pred=-0.290, rate=2.830, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=17ms, dropped=0
+[INFO] [1795044451.104770091] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.998, err=0.276, pred=-0.290, rate=2.830, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=32ms, dropped=0
+[INFO] [1795044451.119944775] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.998, err=0.276, pred=-0.290, rate=2.830, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=47ms, dropped=0
+[INFO] [1795044451.136155726] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.998, err=0.276, pred=-0.290, rate=2.830, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=63ms, dropped=0
+[INFO] [1795044451.153016498] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=0.998, err=0.276, pred=-0.290, rate=2.830, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=79ms, dropped=0
+[INFO] [1795044451.162218941] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.282, err=-0.009, pred=-0.572, rate=2.819, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=9ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.170298089] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.285, err=-0.012, pred=-0.573, rate=2.804, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=8ms, imu_age=3ms, dropped=0
+[INFO] [1795044451.186941108] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.285, err=-0.012, pred=-0.573, rate=2.804, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=20ms, dropped=0
+[INFO] [1795044451.203191067] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.285, err=-0.012, pred=-0.573, rate=2.804, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=36ms, dropped=0
+[INFO] [1795044451.218479342] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.285, err=-0.012, pred=-0.573, rate=2.804, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=52ms, dropped=0
+[INFO] [1795044451.234650815] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.285, err=-0.012, pred=-0.573, rate=2.804, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=67ms, dropped=0
+[INFO] [1795044451.250826298] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.285, err=-0.012, pred=-0.573, rate=2.804, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=84ms, dropped=0
+[INFO] [1795044451.262835466] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.403, err=-0.129, pred=-0.361, rate=1.159, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=12ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.269537631] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.129, pred=-0.068, rate=-0.301, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.275921317] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.129, pred=-0.129, rate=0.044, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=6ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.290182387] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.129, pred=-0.129, rate=0.044, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=17ms, dropped=0
+[INFO] [1795044451.302998715] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.129, pred=-0.129, rate=0.044, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=13ms, imu_age=30ms, dropped=0
+[INFO] [1795044451.320219579] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.129, pred=-0.129, rate=0.044, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=46ms, dropped=0
+[INFO] [1795044451.335913256] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.129, pred=-0.129, rate=0.044, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=61ms, dropped=0
+[INFO] [1795044451.351879996] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.129, pred=-0.129, rate=0.044, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=78ms, dropped=0
+[INFO] [1795044451.365843889] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.009, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=14ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.372997444] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.016, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.386495311] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.016, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=17ms, dropped=0
+[INFO] [1795044451.403205620] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.016, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=31ms, dropped=0
+[INFO] [1795044451.419308345] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.016, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=48ms, dropped=0
+[INFO] [1795044451.435299720] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.016, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=64ms, dropped=0
+[INFO] [1795044451.452443346] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.016, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=81ms, dropped=0
+[INFO] [1795044451.469202559] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.402, err=-0.128, pred=-0.128, rate=-0.016, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=98ms, dropped=0
+[INFO] [1795044451.478193239] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.400, err=-0.127, pred=-0.127, rate=-0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=9ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.484662078] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.400, err=-0.127, pred=-0.127, rate=0.012, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.490951392] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.400, err=-0.127, pred=-0.127, rate=-0.012, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=6ms, imu_age=2ms, dropped=0
+[INFO] [1795044451.504821694] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.400, err=-0.127, pred=-0.127, rate=-0.012, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=17ms, dropped=0
+[INFO] [1795044451.520558703] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.400, err=-0.127, pred=-0.127, rate=-0.012, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=14ms, imu_age=31ms, dropped=0
+[INFO] [1795044451.537385726] [hw2_waypoint_follower]: [HW2 TURN] target=1.274, yaw=1.400, err=-0.127, pred=-0.127, rate=-0.012, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=47ms, dropped=0
+[INFO] [1795044451.757494063] [hw2_waypoint_follower]: WAYPOINT 1 ERROR: translation=0.025 m, rotation=0.125 rad
+[INFO] [1795044452.790012302] [hw2_waypoint_follower]: All waypoints completed.
+[INFO] [1795044452.794733389] [hw2_waypoint_follower]: ========== Segment 2 ==========
+[INFO] [1795044452.800401840] [hw2_waypoint_follower]: From WP 1: (1.62, 0.81, 1.27) to WP 2: (1.98, 1.98, 0.79)
+[INFO] [1795044452.804193584] [hw2_waypoint_follower]: Segment distance=1.220 m, segment heading=1.274 rad, final heading=0.785 rad
+[INFO] [1795044452.812548296] [hw2_waypoint_follower]: [HW3] Stop-and-go to (1.98, 1.98), rho=1.243, max hops=9
+[INFO] [1795044452.823077256] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.80, yaw=1.39, rho=1.243, alpha=-0.125, driven=0.000/0.500, v=0.080, w=-0.080, L=0.095, R=0.039
+[INFO] [1795044452.838417456] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.80, yaw=1.39, rho=1.243, alpha=-0.125, driven=0.003/0.500, v=0.160, w=-0.160, L=0.191, R=0.077
+[INFO] [1795044452.854093947] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.80, yaw=1.39, rho=1.241, alpha=-0.125, driven=0.006/0.500, v=0.240, w=-0.175, L=0.268, R=0.129
+[INFO] [1795044452.873482861] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.81, yaw=1.39, rho=1.237, alpha=-0.125, driven=0.011/0.500, v=0.320, w=-0.175, L=0.342, R=0.184
+[INFO] [1795044452.887301343] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.81, yaw=1.39, rho=1.233, alpha=-0.126, driven=0.017/0.500, v=0.350, w=-0.176, L=0.370, R=0.205
+[INFO] [1795044452.904128055] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.82, yaw=1.39, rho=1.229, alpha=-0.126, driven=0.023/0.500, v=0.350, w=-0.177, L=0.370, R=0.204
+[INFO] [1795044452.915365375] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.82, yaw=1.39, rho=1.223, alpha=-0.126, driven=0.027/0.500, v=0.350, w=-0.176, L=0.369, R=0.205
+[INFO] [1795044452.921815413] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.82, yaw=1.39, rho=1.220, alpha=-0.126, driven=0.030/0.500, v=0.350, w=-0.176, L=0.370, R=0.204
+[INFO] [1795044452.936620528] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.83, yaw=1.39, rho=1.218, alpha=-0.126, driven=0.035/0.500, v=0.350, w=-0.177, L=0.370, R=0.204
+[INFO] [1795044452.951501265] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.83, yaw=1.39, rho=1.213, alpha=-0.127, driven=0.040/0.500, v=0.350, w=-0.177, L=0.370, R=0.204
+[INFO] [1795044452.966059877] [hw2_waypoint_follower]: [HW3 HOP] x=1.61, y=0.83, yaw=1.39, rho=1.209, alpha=-0.127, driven=0.045/0.500, v=0.350, w=-0.178, L=0.370, R=0.204
+[INFO] [1795044452.982092345] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.84, yaw=1.39, rho=1.205, alpha=-0.127, driven=0.051/0.500, v=0.350, w=-0.178, L=0.370, R=0.204
+[INFO] [1795044452.997833886] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.84, yaw=1.39, rho=1.200, alpha=-0.128, driven=0.056/0.500, v=0.350, w=-0.179, L=0.370, R=0.204
+[INFO] [1795044453.012777642] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.85, yaw=1.39, rho=1.196, alpha=-0.128, driven=0.062/0.500, v=0.350, w=-0.180, L=0.371, R=0.204
+[INFO] [1795044453.021317452] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.85, yaw=1.37, rho=1.191, alpha=-0.112, driven=0.065/0.500, v=0.350, w=-0.157, L=0.364, R=0.209
+[INFO] [1795044453.026587375] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.85, yaw=1.37, rho=1.189, alpha=-0.112, driven=0.067/0.500, v=0.350, w=-0.157, L=0.364, R=0.208
+[INFO] [1795044453.031581213] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.85, yaw=1.37, rho=1.187, alpha=-0.112, driven=0.068/0.500, v=0.350, w=-0.157, L=0.364, R=0.208
+[INFO] [1795044453.047037035] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.86, yaw=1.37, rho=1.186, alpha=-0.112, driven=0.073/0.500, v=0.350, w=-0.157, L=0.364, R=0.208
+[INFO] [1795044453.061500756] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.86, yaw=1.37, rho=1.181, alpha=-0.113, driven=0.079/0.500, v=0.350, w=-0.158, L=0.364, R=0.208
+[INFO] [1795044453.076628308] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.87, yaw=1.37, rho=1.177, alpha=-0.113, driven=0.084/0.500, v=0.350, w=-0.158, L=0.365, R=0.208
+[INFO] [1795044453.091981581] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.87, yaw=1.37, rho=1.173, alpha=-0.113, driven=0.089/0.500, v=0.350, w=-0.159, L=0.365, R=0.208
+[INFO] [1795044453.107063874] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.87, yaw=1.37, rho=1.168, alpha=-0.114, driven=0.095/0.500, v=0.350, w=-0.159, L=0.365, R=0.208
+[INFO] [1795044453.116906191] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.88, yaw=1.34, rho=1.164, alpha=-0.082, driven=0.098/0.500, v=0.350, w=-0.115, L=0.353, R=0.217
+[INFO] [1795044453.122342567] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.88, yaw=1.34, rho=1.161, alpha=-0.082, driven=0.100/0.500, v=0.350, w=-0.115, L=0.353, R=0.217
+[INFO] [1795044453.137418870] [hw2_waypoint_follower]: [HW3 HOP] x=1.62, y=0.88, yaw=1.34, rho=1.159, alpha=-0.083, driven=0.105/0.500, v=0.350, w=-0.116, L=0.353, R=0.217
+[INFO] [1795044453.152228152] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.89, yaw=1.34, rho=1.155, alpha=-0.083, driven=0.110/0.500, v=0.350, w=-0.116, L=0.353, R=0.217
+[INFO] [1795044453.169640417] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.89, yaw=1.34, rho=1.151, alpha=-0.083, driven=0.116/0.500, v=0.350, w=-0.116, L=0.353, R=0.217
+[INFO] [1795044453.184793697] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.90, yaw=1.34, rho=1.146, alpha=-0.083, driven=0.122/0.500, v=0.350, w=-0.117, L=0.353, R=0.217
+[INFO] [1795044453.202858336] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.90, yaw=1.34, rho=1.141, alpha=-0.084, driven=0.127/0.500, v=0.350, w=-0.117, L=0.353, R=0.217
+[INFO] [1795044453.216587030] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.91, yaw=1.34, rho=1.137, alpha=-0.084, driven=0.133/0.500, v=0.350, w=-0.118, L=0.354, R=0.217
+[INFO] [1795044453.220717564] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.91, yaw=1.31, rho=1.131, alpha=-0.060, driven=0.135/0.500, v=0.350, w=-0.084, L=0.344, R=0.224
+[INFO] [1795044453.223766782] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.91, yaw=1.31, rho=1.130, alpha=-0.060, driven=0.136/0.500, v=0.350, w=-0.084, L=0.344, R=0.224
+[INFO] [1795044453.226881206] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.91, yaw=1.31, rho=1.129, alpha=-0.060, driven=0.137/0.500, v=0.350, w=-0.084, L=0.344, R=0.224
+[INFO] [1795044453.242050007] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.91, yaw=1.31, rho=1.128, alpha=-0.060, driven=0.142/0.500, v=0.350, w=-0.084, L=0.344, R=0.224
+[INFO] [1795044453.257717644] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.92, yaw=1.31, rho=1.124, alpha=-0.060, driven=0.147/0.500, v=0.350, w=-0.084, L=0.344, R=0.224
+[INFO] [1795044453.275877957] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.92, yaw=1.31, rho=1.120, alpha=-0.060, driven=0.154/0.500, v=0.350, w=-0.084, L=0.344, R=0.223
+[INFO] [1795044453.288898133] [hw2_waypoint_follower]: [HW3 HOP] x=1.63, y=0.93, yaw=1.31, rho=1.114, alpha=-0.060, driven=0.158/0.500, v=0.350, w=-0.085, L=0.344, R=0.223
+[INFO] [1795044453.305882027] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.93, yaw=1.31, rho=1.110, alpha=-0.061, driven=0.164/0.500, v=0.350, w=-0.085, L=0.344, R=0.223
+[INFO] [1795044453.321805802] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.94, yaw=1.31, rho=1.106, alpha=-0.061, driven=0.169/0.500, v=0.350, w=-0.085, L=0.345, R=0.223
+[INFO] [1795044453.329018210] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.94, yaw=1.30, rho=1.101, alpha=-0.047, driven=0.172/0.500, v=0.350, w=-0.065, L=0.339, R=0.227
+[INFO] [1795044453.336541649] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.94, yaw=1.30, rho=1.099, alpha=-0.047, driven=0.175/0.500, v=0.350, w=-0.065, L=0.339, R=0.227
+[INFO] [1795044453.343122412] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.94, yaw=1.30, rho=1.096, alpha=-0.047, driven=0.177/0.500, v=0.350, w=-0.065, L=0.339, R=0.227
+[INFO] [1795044453.358197101] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.95, yaw=1.30, rho=1.094, alpha=-0.047, driven=0.182/0.500, v=0.350, w=-0.065, L=0.339, R=0.227
+[INFO] [1795044453.373766773] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.95, yaw=1.30, rho=1.090, alpha=-0.047, driven=0.188/0.500, v=0.350, w=-0.066, L=0.339, R=0.227
+[INFO] [1795044453.388787870] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.95, yaw=1.30, rho=1.086, alpha=-0.047, driven=0.193/0.500, v=0.350, w=-0.066, L=0.339, R=0.227
+[INFO] [1795044453.402409797] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.96, yaw=1.30, rho=1.081, alpha=-0.047, driven=0.198/0.500, v=0.350, w=-0.066, L=0.339, R=0.227
+[INFO] [1795044453.417462820] [hw2_waypoint_follower]: [HW3 HOP] x=1.64, y=0.96, yaw=1.30, rho=1.077, alpha=-0.048, driven=0.203/0.500, v=0.350, w=-0.067, L=0.339, R=0.227
+[INFO] [1795044453.424975843] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.96, yaw=1.27, rho=1.073, alpha=-0.021, driven=0.206/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.430774081] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.97, yaw=1.27, rho=1.071, alpha=-0.021, driven=0.208/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.435883540] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.97, yaw=1.27, rho=1.069, alpha=-0.021, driven=0.210/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.451328790] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.97, yaw=1.27, rho=1.067, alpha=-0.021, driven=0.215/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.467732443] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.98, yaw=1.27, rho=1.063, alpha=-0.021, driven=0.220/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.482712500] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.98, yaw=1.27, rho=1.058, alpha=-0.021, driven=0.226/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.497660632] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.99, yaw=1.27, rho=1.054, alpha=-0.021, driven=0.231/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.512482413] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.99, yaw=1.27, rho=1.049, alpha=-0.022, driven=0.236/0.500, v=0.350, w=-0.030, L=0.329, R=0.235
+[INFO] [1795044453.525242859] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.99, yaw=1.25, rho=1.045, alpha=-0.002, driven=0.241/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.531480561] [hw2_waypoint_follower]: [HW3 HOP] x=1.65, y=0.99, yaw=1.25, rho=1.041, alpha=-0.002, driven=0.243/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.547210175] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.00, yaw=1.25, rho=1.039, alpha=-0.002, driven=0.248/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.562802503] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.00, yaw=1.25, rho=1.035, alpha=-0.002, driven=0.254/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.576305059] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.01, yaw=1.25, rho=1.030, alpha=-0.002, driven=0.259/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.591535055] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.01, yaw=1.25, rho=1.026, alpha=-0.002, driven=0.264/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.606413397] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.02, yaw=1.25, rho=1.022, alpha=-0.002, driven=0.269/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.621540376] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.02, yaw=1.25, rho=1.017, alpha=-0.002, driven=0.275/0.500, v=0.350, w=-0.003, L=0.322, R=0.240
+[INFO] [1795044453.628333059] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.02, yaw=1.24, rho=1.013, alpha=0.014, driven=0.277/0.500, v=0.350, w=0.020, L=0.316, R=0.245
+[INFO] [1795044453.633873701] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.02, yaw=1.24, rho=1.011, alpha=0.014, driven=0.279/0.500, v=0.350, w=0.020, L=0.316, R=0.245
+[INFO] [1795044453.640166610] [hw2_waypoint_follower]: [HW3 HOP] x=1.66, y=1.02, yaw=1.24, rho=1.009, alpha=0.014, driven=0.281/0.500, v=0.350, w=0.020, L=0.316, R=0.245
+[INFO] [1795044453.655716439] [hw2_waypoint_follower]: [HW3 HOP] x=1.67, y=1.03, yaw=1.24, rho=1.007, alpha=0.014, driven=0.286/0.500, v=0.350, w=0.020, L=0.316, R=0.245
+[INFO] [1795044453.671430012] [hw2_waypoint_follower]: [HW3 HOP] x=1.67, y=1.03, yaw=1.24, rho=1.003, alpha=0.014, driven=0.292/0.500, v=0.350, w=0.020, L=0.316, R=0.245
+[INFO] [1795044453.687168533] [hw2_waypoint_follower]: [HW3 HOP] x=1.67, y=1.04, yaw=1.24, rho=0.998, alpha=0.014, driven=0.297/0.500, v=0.350, w=0.020, L=0.316, R=0.245
+[INFO] [1795044453.702503005] [hw2_waypoint_follower]: [HW3 HOP] x=1.67, y=1.04, yaw=1.24, rho=0.994, alpha=0.015, driven=0.303/0.500, v=0.350, w=0.020, L=0.316, R=0.245
+[INFO] [1795044453.717777166] [hw2_waypoint_follower]: [HW3 HOP] x=1.67, y=1.05, yaw=1.24, rho=0.989, alpha=0.015, driven=0.308/0.500, v=0.350, w=0.020, L=0.315, R=0.245
+[INFO] [1795044453.729510877] [hw2_waypoint_follower]: [HW3 HOP] x=1.67, y=1.05, yaw=1.23, rho=0.985, alpha=0.020, driven=0.313/0.500, v=0.350, w=0.027, L=0.314, R=0.246
+[INFO] [1795044453.734641273] [hw2_waypoint_follower]: [HW3 HOP] x=1.67, y=1.05, yaw=1.23, rho=0.981, alpha=0.020, driven=0.314/0.500, v=0.350, w=0.028, L=0.314, R=0.247
+[INFO] [1795044453.750108136] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.06, yaw=1.23, rho=0.979, alpha=0.020, driven=0.319/0.500, v=0.350, w=0.028, L=0.314, R=0.247
+[INFO] [1795044453.765245271] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.06, yaw=1.23, rho=0.975, alpha=0.020, driven=0.325/0.500, v=0.350, w=0.028, L=0.313, R=0.247
+[INFO] [1795044453.780197464] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.06, yaw=1.23, rho=0.971, alpha=0.020, driven=0.330/0.500, v=0.350, w=0.028, L=0.313, R=0.247
+[INFO] [1795044453.796178164] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.07, yaw=1.23, rho=0.966, alpha=0.020, driven=0.335/0.500, v=0.350, w=0.028, L=0.313, R=0.247
+[INFO] [1795044453.811096817] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.07, yaw=1.23, rho=0.962, alpha=0.020, driven=0.341/0.500, v=0.350, w=0.028, L=0.313, R=0.247
+[INFO] [1795044453.826124841] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.08, yaw=1.23, rho=0.957, alpha=0.020, driven=0.346/0.500, v=0.350, w=0.028, L=0.313, R=0.247
+[INFO] [1795044453.833452766] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.08, yaw=1.23, rho=0.953, alpha=0.024, driven=0.349/0.500, v=0.350, w=0.034, L=0.312, R=0.248
+[INFO] [1795044453.839513078] [hw2_waypoint_follower]: [HW3 HOP] x=1.68, y=1.08, yaw=1.23, rho=0.951, alpha=0.024, driven=0.351/0.500, v=0.350, w=0.034, L=0.312, R=0.248
+[INFO] [1795044453.854823749] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.08, yaw=1.23, rho=0.949, alpha=0.024, driven=0.356/0.500, v=0.350, w=0.034, L=0.312, R=0.248
+[INFO] [1795044453.868217662] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.09, yaw=1.23, rho=0.944, alpha=0.025, driven=0.362/0.500, v=0.350, w=0.034, L=0.312, R=0.248
+[INFO] [1795044453.883111212] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.09, yaw=1.23, rho=0.940, alpha=0.025, driven=0.366/0.500, v=0.350, w=0.035, L=0.312, R=0.248
+[INFO] [1795044453.898084967] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.10, yaw=1.23, rho=0.936, alpha=0.025, driven=0.371/0.500, v=0.350, w=0.035, L=0.312, R=0.248
+[INFO] [1795044453.913241477] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.10, yaw=1.23, rho=0.931, alpha=0.025, driven=0.377/0.500, v=0.350, w=0.035, L=0.312, R=0.248
+[INFO] [1795044453.928857085] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.10, yaw=1.23, rho=0.927, alpha=0.025, driven=0.382/0.500, v=0.350, w=0.035, L=0.311, R=0.248
+[INFO] [1795044453.938209731] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.11, yaw=1.22, rho=0.923, alpha=0.036, driven=0.385/0.500, v=0.350, w=0.050, L=0.307, R=0.251
+[INFO] [1795044453.944157287] [hw2_waypoint_follower]: [HW3 HOP] x=1.69, y=1.11, yaw=1.22, rho=0.920, alpha=0.036, driven=0.388/0.500, v=0.350, w=0.050, L=0.307, R=0.251
+[INFO] [1795044453.950603627] [hw2_waypoint_follower]: [HW3 HOP] x=1.70, y=1.11, yaw=1.22, rho=0.918, alpha=0.036, driven=0.390/0.500, v=0.350, w=0.050, L=0.307, R=0.251
+[INFO] [1795044453.965765293] [hw2_waypoint_follower]: [HW3 HOP] x=1.70, y=1.12, yaw=1.22, rho=0.916, alpha=0.036, driven=0.395/0.500, v=0.350, w=0.050, L=0.307, R=0.251
+[INFO] [1795044453.980269741] [hw2_waypoint_follower]: [HW3 HOP] x=1.70, y=1.12, yaw=1.22, rho=0.912, alpha=0.036, driven=0.401/0.500, v=0.350, w=0.050, L=0.307, R=0.251
+[INFO] [1795044453.996785475] [hw2_waypoint_follower]: [HW3 HOP] x=1.70, y=1.12, yaw=1.22, rho=0.907, alpha=0.036, driven=0.406/0.500, v=0.350, w=0.051, L=0.307, R=0.251
+[INFO] [1795044454.011668296] [hw2_waypoint_follower]: [HW3 HOP] x=1.70, y=1.13, yaw=1.22, rho=0.903, alpha=0.036, driven=0.411/0.500, v=0.350, w=0.051, L=0.307, R=0.251
+[INFO] [1795044454.026914699] [hw2_waypoint_follower]: [HW3 HOP] x=1.70, y=1.13, yaw=1.22, rho=0.898, alpha=0.036, driven=0.416/0.500, v=0.350, w=0.051, L=0.307, R=0.251
+[INFO] [1795044454.040755264] [hw2_waypoint_follower]: [HW3 HOP] x=1.70, y=1.14, yaw=1.21, rho=0.894, alpha=0.044, driven=0.421/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044454.047469565] [hw2_waypoint_follower]: [HW3 HOP] x=1.71, y=1.14, yaw=1.21, rho=0.890, alpha=0.045, driven=0.423/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044454.053782108] [hw2_waypoint_follower]: [HW3 HOP] x=1.71, y=1.14, yaw=1.21, rho=0.888, alpha=0.045, driven=0.426/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044454.069052676] [hw2_waypoint_follower]: [HW3 HOP] x=1.71, y=1.14, yaw=1.21, rho=0.886, alpha=0.045, driven=0.431/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044454.083753942] [hw2_waypoint_follower]: [HW3 HOP] x=1.71, y=1.15, yaw=1.21, rho=0.881, alpha=0.045, driven=0.436/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044454.098206726] [hw2_waypoint_follower]: [HW3 HOP] x=1.71, y=1.15, yaw=1.21, rho=0.877, alpha=0.045, driven=0.441/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044454.113176419] [hw2_waypoint_follower]: [HW3 HOP] x=1.71, y=1.16, yaw=1.21, rho=0.873, alpha=0.046, driven=0.447/0.500, v=0.350, w=0.064, L=0.304, R=0.254
+[INFO] [1795044454.132069624] [hw2_waypoint_follower]: [HW3 HOP] x=1.71, y=1.16, yaw=1.21, rho=0.868, alpha=0.046, driven=0.452/0.500, v=0.350, w=0.064, L=0.303, R=0.254
+[INFO] [1795044454.144140980] [hw2_waypoint_follower]: [HW3 HOP] x=1.72, y=1.16, yaw=1.21, rho=0.864, alpha=0.044, driven=0.458/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044454.150630600] [hw2_waypoint_follower]: [HW3 HOP] x=1.72, y=1.17, yaw=1.21, rho=0.859, alpha=0.045, driven=0.460/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044454.166730880] [hw2_waypoint_follower]: [HW3 HOP] x=1.72, y=1.17, yaw=1.21, rho=0.857, alpha=0.045, driven=0.465/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044454.181365012] [hw2_waypoint_follower]: [HW3 HOP] x=1.72, y=1.17, yaw=1.21, rho=0.853, alpha=0.045, driven=0.471/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044454.196421734] [hw2_waypoint_follower]: [HW3 HOP] x=1.72, y=1.18, yaw=1.21, rho=0.848, alpha=0.045, driven=0.476/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044454.211509548] [hw2_waypoint_follower]: [HW3 HOP] x=1.72, y=1.18, yaw=1.21, rho=0.844, alpha=0.045, driven=0.481/0.500, v=0.350, w=0.064, L=0.304, R=0.254
+[INFO] [1795044454.226562468] [hw2_waypoint_follower]: [HW3 HOP] x=1.72, y=1.19, yaw=1.21, rho=0.839, alpha=0.046, driven=0.486/0.500, v=0.350, w=0.064, L=0.304, R=0.254
+[INFO] [1795044454.241567160] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.19, yaw=1.21, rho=0.835, alpha=0.046, driven=0.492/0.500, v=0.350, w=0.064, L=0.303, R=0.254
+[INFO] [1795044454.248132924] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.19, yaw=1.21, rho=0.831, alpha=0.044, driven=0.494/0.500, v=0.350, w=0.061, L=0.304, R=0.253
+[INFO] [1795044454.254226308] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.19, yaw=1.21, rho=0.829, alpha=0.044, driven=0.496/0.500, v=0.350, w=0.061, L=0.304, R=0.253
+[INFO] [1795044454.269831188] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.20, yaw=1.21, rho=0.827, alpha=0.044, driven=0.501/0.500, v=0.350, w=0.061, L=0.304, R=0.254
+[INFO] [1795044455.832162131] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.20, yaw=1.25, rho=0.822, alpha=0.010, driven=0.001/0.500, v=0.080, w=0.014, L=0.069, R=0.058
+[INFO] [1795044455.847525146] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.20, yaw=1.25, rho=0.821, alpha=0.010, driven=0.003/0.500, v=0.160, w=0.014, L=0.143, R=0.113
+[INFO] [1795044455.863161171] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.20, yaw=1.25, rho=0.819, alpha=0.010, driven=0.007/0.500, v=0.240, w=0.014, L=0.216, R=0.168
+[INFO] [1795044455.879276815] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.21, yaw=1.25, rho=0.816, alpha=0.010, driven=0.012/0.500, v=0.320, w=0.014, L=0.290, R=0.223
+[INFO] [1795044455.893198108] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.21, yaw=1.25, rho=0.812, alpha=0.010, driven=0.017/0.500, v=0.350, w=0.013, L=0.317, R=0.244
+[INFO] [1795044455.899881733] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.21, yaw=1.25, rho=0.807, alpha=0.010, driven=0.020/0.500, v=0.350, w=0.014, L=0.317, R=0.244
+[INFO] [1795044455.914595811] [hw2_waypoint_follower]: [HW3 HOP] x=1.73, y=1.22, yaw=1.25, rho=0.805, alpha=0.010, driven=0.025/0.500, v=0.350, w=0.014, L=0.317, R=0.244
+[INFO] [1795044455.929168539] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.22, yaw=1.25, rho=0.801, alpha=0.010, driven=0.030/0.500, v=0.350, w=0.014, L=0.317, R=0.244
+[INFO] [1795044455.944566969] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.23, yaw=1.25, rho=0.797, alpha=0.010, driven=0.035/0.500, v=0.350, w=0.014, L=0.317, R=0.244
+[INFO] [1795044455.961026456] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.23, yaw=1.25, rho=0.792, alpha=0.010, driven=0.041/0.500, v=0.350, w=0.014, L=0.317, R=0.244
+[INFO] [1795044455.974656300] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.24, yaw=1.25, rho=0.788, alpha=0.010, driven=0.046/0.500, v=0.350, w=0.014, L=0.317, R=0.244
+[INFO] [1795044455.992002840] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.24, yaw=1.25, rho=0.783, alpha=0.010, driven=0.051/0.500, v=0.350, w=0.014, L=0.317, R=0.244
+[INFO] [1795044455.999233945] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.24, yaw=1.25, rho=0.779, alpha=0.013, driven=0.054/0.500, v=0.350, w=0.018, L=0.316, R=0.244
+[INFO] [1795044456.004510483] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.24, yaw=1.25, rho=0.777, alpha=0.013, driven=0.056/0.500, v=0.350, w=0.018, L=0.316, R=0.244
+[INFO] [1795044456.009326099] [hw2_waypoint_follower]: [HW3 HOP] x=1.74, y=1.25, yaw=1.25, rho=0.774, alpha=0.013, driven=0.058/0.500, v=0.350, w=0.018, L=0.316, R=0.244
+[INFO] [1795044456.024150434] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.25, yaw=1.25, rho=0.773, alpha=0.013, driven=0.063/0.500, v=0.350, w=0.018, L=0.316, R=0.245
+[INFO] [1795044456.039266374] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.25, yaw=1.25, rho=0.769, alpha=0.013, driven=0.068/0.500, v=0.350, w=0.018, L=0.316, R=0.245
+[INFO] [1795044456.054393668] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.26, yaw=1.25, rho=0.764, alpha=0.013, driven=0.074/0.500, v=0.350, w=0.018, L=0.316, R=0.245
+[INFO] [1795044456.069330447] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.26, yaw=1.25, rho=0.760, alpha=0.013, driven=0.079/0.500, v=0.350, w=0.018, L=0.316, R=0.245
+[INFO] [1795044456.084007027] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.27, yaw=1.25, rho=0.755, alpha=0.013, driven=0.084/0.500, v=0.350, w=0.018, L=0.316, R=0.245
+[INFO] [1795044456.093718777] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.27, yaw=1.23, rho=0.751, alpha=0.030, driven=0.088/0.500, v=0.350, w=0.042, L=0.310, R=0.250
+[INFO] [1795044456.098471167] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.27, yaw=1.23, rho=0.748, alpha=0.030, driven=0.089/0.500, v=0.350, w=0.042, L=0.309, R=0.250
+[INFO] [1795044456.112851559] [hw2_waypoint_follower]: [HW3 HOP] x=1.75, y=1.27, yaw=1.23, rho=0.747, alpha=0.030, driven=0.094/0.500, v=0.350, w=0.042, L=0.309, R=0.250
+[INFO] [1795044456.127979582] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.28, yaw=1.23, rho=0.743, alpha=0.030, driven=0.099/0.500, v=0.350, w=0.043, L=0.309, R=0.250
+[INFO] [1795044456.144598543] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.28, yaw=1.23, rho=0.738, alpha=0.031, driven=0.105/0.500, v=0.350, w=0.043, L=0.309, R=0.250
+[INFO] [1795044456.160124312] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.29, yaw=1.23, rho=0.734, alpha=0.031, driven=0.111/0.500, v=0.350, w=0.043, L=0.309, R=0.250
+[INFO] [1795044456.175535971] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.29, yaw=1.23, rho=0.729, alpha=0.031, driven=0.116/0.500, v=0.350, w=0.044, L=0.309, R=0.250
+[INFO] [1795044456.190570716] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.30, yaw=1.23, rho=0.724, alpha=0.031, driven=0.121/0.500, v=0.350, w=0.044, L=0.309, R=0.250
+[INFO] [1795044456.196851073] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.30, yaw=1.22, rho=0.720, alpha=0.039, driven=0.124/0.500, v=0.350, w=0.054, L=0.306, R=0.252
+[INFO] [1795044456.202580773] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.30, yaw=1.22, rho=0.718, alpha=0.039, driven=0.126/0.500, v=0.350, w=0.054, L=0.306, R=0.252
+[INFO] [1795044456.208373907] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.30, yaw=1.22, rho=0.716, alpha=0.039, driven=0.128/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044456.223892229] [hw2_waypoint_follower]: [HW3 HOP] x=1.76, y=1.30, yaw=1.22, rho=0.715, alpha=0.039, driven=0.133/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044456.240795139] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.31, yaw=1.22, rho=0.710, alpha=0.039, driven=0.139/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044456.247575896] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.31, yaw=1.22, rho=0.705, alpha=0.040, driven=0.141/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044456.262635952] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.32, yaw=1.22, rho=0.703, alpha=0.040, driven=0.147/0.500, v=0.350, w=0.056, L=0.306, R=0.252
+[INFO] [1795044456.275918049] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.32, yaw=1.22, rho=0.699, alpha=0.040, driven=0.152/0.500, v=0.350, w=0.056, L=0.306, R=0.252
+[INFO] [1795044456.291517149] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.32, yaw=1.22, rho=0.694, alpha=0.040, driven=0.157/0.500, v=0.350, w=0.056, L=0.306, R=0.252
+[INFO] [1795044456.300526163] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.33, yaw=1.22, rho=0.690, alpha=0.038, driven=0.160/0.500, v=0.350, w=0.053, L=0.306, R=0.252
+[INFO] [1795044456.307206351] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.33, yaw=1.22, rho=0.688, alpha=0.038, driven=0.162/0.500, v=0.350, w=0.054, L=0.306, R=0.252
+[INFO] [1795044456.322925499] [hw2_waypoint_follower]: [HW3 HOP] x=1.77, y=1.33, yaw=1.22, rho=0.686, alpha=0.038, driven=0.167/0.500, v=0.350, w=0.054, L=0.306, R=0.252
+[INFO] [1795044456.328550723] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.33, yaw=1.22, rho=0.681, alpha=0.039, driven=0.170/0.500, v=0.350, w=0.054, L=0.306, R=0.252
+[INFO] [1795044456.346548335] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.34, yaw=1.22, rho=0.679, alpha=0.039, driven=0.176/0.500, v=0.350, w=0.054, L=0.306, R=0.252
+[INFO] [1795044456.360256302] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.34, yaw=1.22, rho=0.674, alpha=0.039, driven=0.181/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044456.373085185] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.35, yaw=1.22, rho=0.670, alpha=0.039, driven=0.186/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044456.387913374] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.35, yaw=1.22, rho=0.666, alpha=0.039, driven=0.190/0.500, v=0.350, w=0.055, L=0.306, R=0.252
+[INFO] [1795044456.401584624] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.35, yaw=1.22, rho=0.662, alpha=0.044, driven=0.195/0.500, v=0.350, w=0.061, L=0.304, R=0.253
+[INFO] [1795044456.407352864] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.36, yaw=1.22, rho=0.658, alpha=0.044, driven=0.197/0.500, v=0.350, w=0.061, L=0.304, R=0.253
+[INFO] [1795044456.412465240] [hw2_waypoint_follower]: [HW3 HOP] x=1.78, y=1.36, yaw=1.22, rho=0.656, alpha=0.044, driven=0.199/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044456.427784871] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.36, yaw=1.22, rho=0.655, alpha=0.044, driven=0.204/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044456.443082888] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.37, yaw=1.22, rho=0.650, alpha=0.044, driven=0.210/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044456.461201537] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.37, yaw=1.22, rho=0.646, alpha=0.045, driven=0.215/0.500, v=0.350, w=0.062, L=0.304, R=0.254
+[INFO] [1795044456.477024953] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.37, yaw=1.22, rho=0.641, alpha=0.045, driven=0.221/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044456.492183444] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.38, yaw=1.22, rho=0.636, alpha=0.045, driven=0.227/0.500, v=0.350, w=0.063, L=0.304, R=0.254
+[INFO] [1795044456.503287802] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.38, yaw=1.22, rho=0.631, alpha=0.048, driven=0.231/0.500, v=0.350, w=0.067, L=0.303, R=0.255
+[INFO] [1795044456.508480176] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.38, yaw=1.22, rho=0.628, alpha=0.048, driven=0.233/0.500, v=0.350, w=0.067, L=0.303, R=0.255
+[INFO] [1795044456.523823504] [hw2_waypoint_follower]: [HW3 HOP] x=1.79, y=1.39, yaw=1.22, rho=0.626, alpha=0.048, driven=0.238/0.500, v=0.350, w=0.067, L=0.303, R=0.255
+[INFO] [1795044456.539779988] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.39, yaw=1.22, rho=0.622, alpha=0.048, driven=0.243/0.500, v=0.350, w=0.068, L=0.302, R=0.255
+[INFO] [1795044456.559475823] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.40, yaw=1.22, rho=0.618, alpha=0.049, driven=0.249/0.500, v=0.350, w=0.068, L=0.302, R=0.255
+[INFO] [1795044456.574853941] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.40, yaw=1.22, rho=0.612, alpha=0.049, driven=0.256/0.500, v=0.350, w=0.069, L=0.302, R=0.255
+[INFO] [1795044456.590272631] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.41, yaw=1.22, rho=0.607, alpha=0.050, driven=0.261/0.500, v=0.350, w=0.069, L=0.302, R=0.255
+[INFO] [1795044456.602423152] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.41, yaw=1.22, rho=0.603, alpha=0.050, driven=0.266/0.500, v=0.350, w=0.070, L=0.302, R=0.255
+[INFO] [1795044456.609680716] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.41, yaw=1.21, rho=0.599, alpha=0.055, driven=0.268/0.500, v=0.350, w=0.077, L=0.300, R=0.257
+[INFO] [1795044456.615225265] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.41, yaw=1.21, rho=0.597, alpha=0.055, driven=0.270/0.500, v=0.350, w=0.077, L=0.300, R=0.257
+[INFO] [1795044456.621249017] [hw2_waypoint_follower]: [HW3 HOP] x=1.80, y=1.41, yaw=1.21, rho=0.595, alpha=0.055, driven=0.272/0.500, v=0.350, w=0.077, L=0.300, R=0.257
+[INFO] [1795044456.636351988] [hw2_waypoint_follower]: [HW3 HOP] x=1.81, y=1.42, yaw=1.21, rho=0.593, alpha=0.055, driven=0.277/0.500, v=0.350, w=0.078, L=0.300, R=0.257
+[INFO] [1795044456.651145283] [hw2_waypoint_follower]: [HW3 HOP] x=1.81, y=1.42, yaw=1.21, rho=0.589, alpha=0.056, driven=0.283/0.500, v=0.350, w=0.078, L=0.300, R=0.257
+[INFO] [1795044456.668498698] [hw2_waypoint_follower]: [HW3 HOP] x=1.81, y=1.43, yaw=1.21, rho=0.585, alpha=0.056, driven=0.288/0.500, v=0.350, w=0.079, L=0.299, R=0.257
+[INFO] [1795044456.683246473] [hw2_waypoint_follower]: [HW3 HOP] x=1.81, y=1.43, yaw=1.21, rho=0.580, alpha=0.057, driven=0.294/0.500, v=0.350, w=0.079, L=0.299, R=0.257
+[INFO] [1795044456.698245438] [hw2_waypoint_follower]: [HW3 HOP] x=1.81, y=1.44, yaw=1.21, rho=0.575, alpha=0.057, driven=0.299/0.500, v=0.350, w=0.080, L=0.299, R=0.257
+[INFO] [1795044456.705862833] [hw2_waypoint_follower]: [HW3 HOP] x=1.81, y=1.44, yaw=1.21, rho=0.571, alpha=0.065, driven=0.302/0.500, v=0.350, w=0.091, L=0.296, R=0.260
+[INFO] [1795044456.711393477] [hw2_waypoint_follower]: [HW3 HOP] x=1.81, y=1.44, yaw=1.21, rho=0.568, alpha=0.066, driven=0.304/0.500, v=0.350, w=0.092, L=0.296, R=0.260
+[INFO] [1795044456.726634985] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.44, yaw=1.21, rho=0.567, alpha=0.066, driven=0.309/0.500, v=0.350, w=0.092, L=0.296, R=0.260
+[INFO] [1795044456.739911978] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.45, yaw=1.21, rho=0.562, alpha=0.066, driven=0.314/0.500, v=0.350, w=0.093, L=0.296, R=0.260
+[INFO] [1795044456.755358375] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.45, yaw=1.21, rho=0.558, alpha=0.067, driven=0.319/0.500, v=0.350, w=0.093, L=0.295, R=0.260
+[INFO] [1795044456.770236979] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.46, yaw=1.21, rho=0.554, alpha=0.067, driven=0.324/0.500, v=0.350, w=0.094, L=0.295, R=0.260
+[INFO] [1795044456.784640756] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.46, yaw=1.21, rho=0.550, alpha=0.068, driven=0.329/0.500, v=0.350, w=0.095, L=0.295, R=0.260
+[INFO] [1795044456.799220725] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.46, yaw=1.21, rho=0.545, alpha=0.068, driven=0.334/0.500, v=0.350, w=0.096, L=0.295, R=0.261
+[INFO] [1795044456.808202396] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.47, yaw=1.20, rho=0.541, alpha=0.077, driven=0.337/0.500, v=0.350, w=0.108, L=0.291, R=0.263
+[INFO] [1795044456.814006884] [hw2_waypoint_follower]: [HW3 HOP] x=1.82, y=1.47, yaw=1.20, rho=0.539, alpha=0.078, driven=0.340/0.500, v=0.350, w=0.109, L=0.291, R=0.263
+[INFO] [1795044456.820170371] [hw2_waypoint_follower]: [HW3 HOP] x=1.83, y=1.47, yaw=1.20, rho=0.537, alpha=0.078, driven=0.342/0.500, v=0.350, w=0.109, L=0.291, R=0.263
+[INFO] [1795044456.835927018] [hw2_waypoint_follower]: [HW3 HOP] x=1.83, y=1.47, yaw=1.20, rho=0.535, alpha=0.078, driven=0.347/0.500, v=0.350, w=0.109, L=0.291, R=0.263
+[INFO] [1795044456.851625229] [hw2_waypoint_follower]: [HW3 HOP] x=1.83, y=1.48, yaw=1.20, rho=0.531, alpha=0.079, driven=0.352/0.500, v=0.350, w=0.110, L=0.291, R=0.264
+[INFO] [1795044456.866443002] [hw2_waypoint_follower]: [HW3 HOP] x=1.83, y=1.48, yaw=1.20, rho=0.526, alpha=0.080, driven=0.358/0.500, v=0.350, w=0.111, L=0.290, R=0.264
+[INFO] [1795044456.880970004] [hw2_waypoint_follower]: [HW3 HOP] x=1.83, y=1.49, yaw=1.20, rho=0.521, alpha=0.080, driven=0.363/0.500, v=0.350, w=0.112, L=0.290, R=0.264
+[INFO] [1795044456.895472423] [hw2_waypoint_follower]: [HW3 HOP] x=1.83, y=1.49, yaw=1.20, rho=0.517, alpha=0.081, driven=0.368/0.500, v=0.350, w=0.113, L=0.290, R=0.264
+[INFO] [1795044456.910528261] [hw2_waypoint_follower]: [HW3 HOP] x=1.84, y=1.49, yaw=1.20, rho=0.513, alpha=0.078, driven=0.373/0.500, v=0.350, w=0.109, L=0.291, R=0.263
+[INFO] [1795044456.916239471] [hw2_waypoint_follower]: [HW3 HOP] x=1.84, y=1.50, yaw=1.20, rho=0.509, alpha=0.079, driven=0.375/0.500, v=0.350, w=0.110, L=0.291, R=0.264
+[INFO] [1795044456.931560561] [hw2_waypoint_follower]: [HW3 HOP] x=1.84, y=1.50, yaw=1.20, rho=0.507, alpha=0.079, driven=0.381/0.500, v=0.350, w=0.111, L=0.291, R=0.264
+[INFO] [1795044456.947177108] [hw2_waypoint_follower]: [HW3 HOP] x=1.84, y=1.50, yaw=1.20, rho=0.502, alpha=0.080, driven=0.386/0.500, v=0.350, w=0.112, L=0.290, R=0.264
+[INFO] [1795044456.962387159] [hw2_waypoint_follower]: [HW3 HOP] x=1.84, y=1.51, yaw=1.20, rho=0.498, alpha=0.081, driven=0.391/0.500, v=0.350, w=0.113, L=0.290, R=0.264
+[INFO] [1795044456.977388728] [hw2_waypoint_follower]: [HW3 HOP] x=1.84, y=1.51, yaw=1.20, rho=0.493, alpha=0.081, driven=0.397/0.500, v=0.350, w=0.114, L=0.290, R=0.264
+[INFO] [1795044456.992089786] [hw2_waypoint_follower]: [HW3 HOP] x=1.84, y=1.52, yaw=1.20, rho=0.489, alpha=0.082, driven=0.402/0.500, v=0.350, w=0.115, L=0.289, R=0.265
+[INFO] [1795044457.006998234] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.52, yaw=1.20, rho=0.485, alpha=0.083, driven=0.407/0.500, v=0.350, w=0.116, L=0.289, R=0.265
+[INFO] [1795044457.013251509] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.52, yaw=1.20, rho=0.480, alpha=0.086, driven=0.409/0.500, v=0.350, w=0.120, L=0.288, R=0.266
+[INFO] [1795044457.019303385] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.52, yaw=1.20, rho=0.478, alpha=0.086, driven=0.411/0.500, v=0.350, w=0.120, L=0.288, R=0.266
+[INFO] [1795044457.024867101] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.53, yaw=1.20, rho=0.477, alpha=0.086, driven=0.413/0.500, v=0.350, w=0.121, L=0.288, R=0.266
+[INFO] [1795044457.039881326] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.53, yaw=1.20, rho=0.475, alpha=0.087, driven=0.419/0.500, v=0.350, w=0.121, L=0.288, R=0.266
+[INFO] [1795044457.054008498] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.53, yaw=1.20, rho=0.471, alpha=0.087, driven=0.424/0.500, v=0.350, w=0.122, L=0.287, R=0.266
+[INFO] [1795044457.070255494] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.54, yaw=1.20, rho=0.466, alpha=0.088, driven=0.429/0.500, v=0.350, w=0.124, L=0.287, R=0.266
+[INFO] [1795044457.087168665] [hw2_waypoint_follower]: [HW3 HOP] x=1.85, y=1.54, yaw=1.20, rho=0.462, alpha=0.089, driven=0.434/0.500, v=0.347, w=0.125, L=0.284, R=0.264
+[INFO] [1795044457.102312729] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.55, yaw=1.20, rho=0.457, alpha=0.090, driven=0.440/0.500, v=0.343, w=0.126, L=0.280, R=0.262
+[INFO] [1795044457.107291517] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.55, yaw=1.20, rho=0.453, alpha=0.091, driven=0.442/0.500, v=0.339, w=0.127, L=0.276, R=0.260
+[INFO] [1795044457.115600764] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.55, yaw=1.19, rho=0.451, alpha=0.096, driven=0.445/0.500, v=0.338, w=0.135, L=0.273, R=0.261
+[INFO] [1795044457.121456553] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.55, yaw=1.19, rho=0.449, alpha=0.097, driven=0.447/0.500, v=0.336, w=0.136, L=0.271, R=0.260
+[INFO] [1795044457.138557217] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.56, yaw=1.19, rho=0.447, alpha=0.097, driven=0.452/0.500, v=0.335, w=0.136, L=0.270, R=0.259
+[INFO] [1795044457.153863620] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.56, yaw=1.19, rho=0.443, alpha=0.098, driven=0.458/0.500, v=0.332, w=0.138, L=0.267, R=0.257
+[INFO] [1795044457.168949665] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.56, yaw=1.19, rho=0.438, alpha=0.099, driven=0.463/0.500, v=0.329, w=0.139, L=0.263, R=0.255
+[INFO] [1795044457.184048419] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.57, yaw=1.19, rho=0.434, alpha=0.100, driven=0.467/0.500, v=0.325, w=0.140, L=0.260, R=0.253
+[INFO] [1795044457.191876015] [hw2_waypoint_follower]: [HW3 HOP] x=1.86, y=1.57, yaw=1.19, rho=0.430, alpha=0.101, driven=0.469/0.500, v=0.322, w=0.142, L=0.257, R=0.251
+[INFO] [1795044457.207386057] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.57, yaw=1.19, rho=0.428, alpha=0.102, driven=0.475/0.500, v=0.321, w=0.142, L=0.256, R=0.250
+[INFO] [1795044457.217685444] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.58, yaw=1.19, rho=0.424, alpha=0.110, driven=0.478/0.500, v=0.318, w=0.154, L=0.249, R=0.250
+[INFO] [1795044457.223663468] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.58, yaw=1.19, rho=0.421, alpha=0.111, driven=0.480/0.500, v=0.315, w=0.155, L=0.247, R=0.249
+[INFO] [1795044457.229029170] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.58, yaw=1.19, rho=0.419, alpha=0.111, driven=0.482/0.500, v=0.314, w=0.156, L=0.245, R=0.248
+[INFO] [1795044457.242317204] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.58, yaw=1.19, rho=0.418, alpha=0.112, driven=0.486/0.500, v=0.313, w=0.156, L=0.244, R=0.248
+[INFO] [1795044457.255874709] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.59, yaw=1.19, rho=0.414, alpha=0.113, driven=0.491/0.500, v=0.310, w=0.158, L=0.241, R=0.246
+[INFO] [1795044457.269206648] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.59, yaw=1.19, rho=0.410, alpha=0.114, driven=0.495/0.500, v=0.308, w=0.159, L=0.238, R=0.245
+[INFO] [1795044457.282828629] [hw2_waypoint_follower]: [HW3 HOP] x=1.87, y=1.59, yaw=1.19, rho=0.407, alpha=0.115, driven=0.499/0.500, v=0.305, w=0.161, L=0.236, R=0.243
+[INFO] [1795044457.296546701] [hw2_waypoint_follower]: [HW3 HOP] x=1.88, y=1.60, yaw=1.19, rho=0.403, alpha=0.116, driven=0.503/0.500, v=0.303, w=0.162, L=0.233, R=0.242
+[INFO] [1795044458.042454850] [hw2_waypoint_follower]: TAG fused id=8, rng=0.62, brg=+27, z=(0.64, 0.28), pose=(1.89, 1.72, 1.22)
+[INFO] [1795044458.846290320] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.72, yaw=1.21, rho=0.282, alpha=0.026, driven=0.001/0.282, v=0.080, w=0.037, L=0.063, R=0.063
+[INFO] [1795044458.863953466] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.72, yaw=1.21, rho=0.281, alpha=0.026, driven=0.003/0.282, v=0.160, w=0.037, L=0.137, R=0.118
+[INFO] [1795044458.875785665] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.72, yaw=1.21, rho=0.278, alpha=0.028, driven=0.006/0.282, v=0.209, w=0.039, L=0.181, R=0.152
+[INFO] [1795044458.881801501] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.72, yaw=1.21, rho=0.276, alpha=0.028, driven=0.008/0.282, v=0.207, w=0.039, L=0.179, R=0.150
+[INFO] [1795044458.887616719] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.72, yaw=1.21, rho=0.275, alpha=0.028, driven=0.009/0.282, v=0.206, w=0.040, L=0.178, R=0.150
+[INFO] [1795044458.902877603] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.73, yaw=1.21, rho=0.273, alpha=0.028, driven=0.012/0.282, v=0.205, w=0.040, L=0.177, R=0.149
+[INFO] [1795044458.918149008] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.73, yaw=1.21, rho=0.271, alpha=0.029, driven=0.015/0.282, v=0.203, w=0.040, L=0.175, R=0.148
+[INFO] [1795044458.924415825] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.73, yaw=1.21, rho=0.268, alpha=0.029, driven=0.016/0.282, v=0.201, w=0.040, L=0.173, R=0.147
+[INFO] [1795044458.939886702] [hw2_waypoint_follower]: [HW3 HOP] x=1.89, y=1.73, yaw=1.21, rho=0.267, alpha=0.029, driven=0.019/0.282, v=0.200, w=0.041, L=0.172, R=0.146
+[INFO] [1795044458.955179564] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.73, yaw=1.21, rho=0.264, alpha=0.029, driven=0.022/0.282, v=0.198, w=0.041, L=0.170, R=0.145
+[INFO] [1795044458.970239674] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.74, yaw=1.21, rho=0.261, alpha=0.030, driven=0.025/0.282, v=0.196, w=0.042, L=0.168, R=0.143
+[INFO] [1795044458.977214800] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.74, yaw=1.21, rho=0.259, alpha=0.033, driven=0.027/0.282, v=0.194, w=0.046, L=0.165, R=0.143
+[INFO] [1795044458.983090692] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.74, yaw=1.21, rho=0.257, alpha=0.033, driven=0.028/0.282, v=0.193, w=0.046, L=0.164, R=0.142
+[INFO] [1795044458.997749045] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.74, yaw=1.21, rho=0.256, alpha=0.033, driven=0.031/0.282, v=0.192, w=0.046, L=0.164, R=0.142
+[INFO] [1795044459.012661244] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.74, yaw=1.21, rho=0.254, alpha=0.033, driven=0.034/0.282, v=0.190, w=0.047, L=0.162, R=0.141
+[INFO] [1795044459.027987231] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.75, yaw=1.21, rho=0.251, alpha=0.034, driven=0.036/0.282, v=0.188, w=0.047, L=0.160, R=0.139
+[INFO] [1795044459.043021665] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.75, yaw=1.21, rho=0.249, alpha=0.034, driven=0.039/0.282, v=0.186, w=0.048, L=0.158, R=0.138
+[INFO] [1795044459.061290676] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.75, yaw=1.21, rho=0.246, alpha=0.034, driven=0.043/0.282, v=0.185, w=0.048, L=0.156, R=0.137
+[INFO] [1795044459.076292976] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.75, yaw=1.21, rho=0.243, alpha=0.035, driven=0.045/0.282, v=0.182, w=0.049, L=0.154, R=0.135
+[INFO] [1795044459.081828724] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.75, yaw=1.21, rho=0.240, alpha=0.034, driven=0.046/0.282, v=0.180, w=0.048, L=0.152, R=0.134
+[INFO] [1795044459.087520822] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.76, yaw=1.21, rho=0.239, alpha=0.034, driven=0.047/0.282, v=0.180, w=0.048, L=0.151, R=0.134
+[INFO] [1795044459.093353695] [hw2_waypoint_follower]: [HW3 HOP] x=1.90, y=1.76, yaw=1.21, rho=0.239, alpha=0.035, driven=0.048/0.282, v=0.179, w=0.048, L=0.151, R=0.133
+[INFO] [1795044459.108255582] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.76, yaw=1.21, rho=0.238, alpha=0.035, driven=0.051/0.282, v=0.178, w=0.049, L=0.150, R=0.133
+[INFO] [1795044459.123215956] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.76, yaw=1.21, rho=0.235, alpha=0.035, driven=0.054/0.282, v=0.176, w=0.049, L=0.148, R=0.132
+[INFO] [1795044459.138317940] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.76, yaw=1.21, rho=0.233, alpha=0.035, driven=0.056/0.282, v=0.175, w=0.050, L=0.146, R=0.130
+[INFO] [1795044459.153667051] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.77, yaw=1.21, rho=0.230, alpha=0.036, driven=0.059/0.282, v=0.173, w=0.050, L=0.145, R=0.129
+[INFO] [1795044459.169065432] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.77, yaw=1.21, rho=0.228, alpha=0.036, driven=0.062/0.282, v=0.171, w=0.051, L=0.143, R=0.128
+[INFO] [1795044459.184206841] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.77, yaw=1.21, rho=0.225, alpha=0.037, driven=0.064/0.282, v=0.169, w=0.051, L=0.141, R=0.127
+[INFO] [1795044459.189887220] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.77, yaw=1.21, rho=0.223, alpha=0.032, driven=0.065/0.282, v=0.167, w=0.045, L=0.141, R=0.124
+[INFO] [1795044459.194660703] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.77, yaw=1.21, rho=0.222, alpha=0.032, driven=0.066/0.282, v=0.167, w=0.045, L=0.140, R=0.124
+[INFO] [1795044459.209942004] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.77, yaw=1.21, rho=0.221, alpha=0.032, driven=0.068/0.282, v=0.166, w=0.045, L=0.140, R=0.124
+[INFO] [1795044459.225457776] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.78, yaw=1.21, rho=0.219, alpha=0.033, driven=0.071/0.282, v=0.164, w=0.046, L=0.138, R=0.123
+[INFO] [1795044459.241913672] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.78, yaw=1.21, rho=0.217, alpha=0.033, driven=0.074/0.282, v=0.162, w=0.046, L=0.136, R=0.121
+[INFO] [1795044459.257334447] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.78, yaw=1.21, rho=0.214, alpha=0.034, driven=0.076/0.282, v=0.161, w=0.047, L=0.135, R=0.120
+[INFO] [1795044459.273390617] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.78, yaw=1.21, rho=0.212, alpha=0.034, driven=0.079/0.282, v=0.159, w=0.047, L=0.133, R=0.119
+[INFO] [1795044459.286997132] [hw2_waypoint_follower]: [HW3 HOP] x=1.91, y=1.78, yaw=1.22, rho=0.210, alpha=0.028, driven=0.081/0.282, v=0.157, w=0.040, L=0.133, R=0.116
+[INFO] [1795044459.293456494] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.79, yaw=1.22, rho=0.207, alpha=0.029, driven=0.082/0.282, v=0.156, w=0.040, L=0.132, R=0.115
+[INFO] [1795044459.301010247] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.79, yaw=1.22, rho=0.206, alpha=0.029, driven=0.083/0.282, v=0.155, w=0.040, L=0.131, R=0.115
+[INFO] [1795044459.316299464] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.79, yaw=1.22, rho=0.205, alpha=0.029, driven=0.085/0.282, v=0.154, w=0.040, L=0.130, R=0.114
+[INFO] [1795044459.333107640] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.79, yaw=1.22, rho=0.203, alpha=0.029, driven=0.088/0.282, v=0.152, w=0.041, L=0.129, R=0.113
+[INFO] [1795044459.348509145] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.79, yaw=1.22, rho=0.201, alpha=0.029, driven=0.090/0.282, v=0.151, w=0.041, L=0.127, R=0.112
+[INFO] [1795044459.363140780] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.79, yaw=1.22, rho=0.199, alpha=0.030, driven=0.092/0.282, v=0.149, w=0.042, L=0.125, R=0.111
+[INFO] [1795044459.377592526] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.80, yaw=1.22, rho=0.196, alpha=0.030, driven=0.095/0.282, v=0.147, w=0.042, L=0.124, R=0.110
+[INFO] [1795044459.388360439] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.80, yaw=1.22, rho=0.194, alpha=0.031, driven=0.096/0.282, v=0.146, w=0.044, L=0.122, R=0.109
+[INFO] [1795044459.394338517] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.80, yaw=1.22, rho=0.193, alpha=0.031, driven=0.097/0.282, v=0.145, w=0.044, L=0.121, R=0.109
+[INFO] [1795044459.409493467] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.80, yaw=1.22, rho=0.192, alpha=0.032, driven=0.099/0.282, v=0.144, w=0.044, L=0.120, R=0.108
+[INFO] [1795044459.425358082] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.80, yaw=1.22, rho=0.190, alpha=0.032, driven=0.101/0.282, v=0.142, w=0.045, L=0.118, R=0.107
+[INFO] [1795044459.440238615] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.80, yaw=1.22, rho=0.188, alpha=0.032, driven=0.104/0.282, v=0.141, w=0.045, L=0.117, R=0.106
+[INFO] [1795044459.455304767] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.81, yaw=1.22, rho=0.186, alpha=0.033, driven=0.106/0.282, v=0.139, w=0.046, L=0.115, R=0.105
+[INFO] [1795044459.470605546] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.81, yaw=1.22, rho=0.184, alpha=0.033, driven=0.108/0.282, v=0.138, w=0.046, L=0.114, R=0.104
+[INFO] [1795044459.486499847] [hw2_waypoint_follower]: [HW3 HOP] x=1.92, y=1.81, yaw=1.22, rho=0.182, alpha=0.033, driven=0.110/0.282, v=0.136, w=0.047, L=0.112, R=0.103
+[INFO] [1795044459.498106378] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.81, yaw=1.22, rho=0.180, alpha=0.030, driven=0.111/0.282, v=0.135, w=0.042, L=0.112, R=0.102
+[INFO] [1795044459.506680928] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.81, yaw=1.22, rho=0.178, alpha=0.030, driven=0.113/0.282, v=0.134, w=0.043, L=0.111, R=0.101
+[INFO] [1795044459.515258604] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.81, yaw=1.22, rho=0.177, alpha=0.031, driven=0.114/0.282, v=0.133, w=0.043, L=0.110, R=0.100
+[INFO] [1795044459.528839026] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.82, yaw=1.22, rho=0.176, alpha=0.031, driven=0.116/0.282, v=0.132, w=0.043, L=0.109, R=0.100
+[INFO] [1795044459.544606039] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.82, yaw=1.22, rho=0.174, alpha=0.031, driven=0.118/0.282, v=0.131, w=0.044, L=0.108, R=0.099
+[INFO] [1795044459.559258768] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.82, yaw=1.22, rho=0.172, alpha=0.032, driven=0.120/0.282, v=0.129, w=0.044, L=0.106, R=0.098
+[INFO] [1795044459.573983421] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.82, yaw=1.22, rho=0.170, alpha=0.032, driven=0.121/0.282, v=0.128, w=0.045, L=0.105, R=0.097
+[INFO] [1795044459.591248248] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.82, yaw=1.22, rho=0.169, alpha=0.032, driven=0.124/0.282, v=0.126, w=0.045, L=0.104, R=0.096
+[INFO] [1795044459.598134627] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.82, yaw=1.22, rho=0.167, alpha=0.033, driven=0.124/0.282, v=0.125, w=0.046, L=0.102, R=0.095
+[INFO] [1795044459.604055414] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.82, yaw=1.22, rho=0.166, alpha=0.033, driven=0.125/0.282, v=0.124, w=0.047, L=0.101, R=0.095
+[INFO] [1795044459.610097812] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.83, yaw=1.22, rho=0.165, alpha=0.033, driven=0.126/0.282, v=0.124, w=0.047, L=0.101, R=0.095
+[INFO] [1795044459.625211514] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.83, yaw=1.22, rho=0.164, alpha=0.034, driven=0.128/0.282, v=0.123, w=0.047, L=0.100, R=0.094
+[INFO] [1795044459.640590468] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.83, yaw=1.22, rho=0.162, alpha=0.034, driven=0.130/0.282, v=0.122, w=0.047, L=0.099, R=0.094
+[INFO] [1795044459.655754221] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.83, yaw=1.22, rho=0.161, alpha=0.034, driven=0.131/0.282, v=0.120, w=0.048, L=0.097, R=0.093
+[INFO] [1795044459.671280982] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.83, yaw=1.22, rho=0.159, alpha=0.035, driven=0.133/0.282, v=0.120, w=0.049, L=0.097, R=0.093
+[INFO] [1795044459.687875519] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.83, yaw=1.22, rho=0.157, alpha=0.035, driven=0.135/0.282, v=0.120, w=0.049, L=0.097, R=0.093
+[INFO] [1795044459.695001734] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.83, yaw=1.22, rho=0.155, alpha=0.036, driven=0.136/0.282, v=0.120, w=0.050, L=0.096, R=0.093
+[INFO] [1795044459.701709370] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.84, yaw=1.22, rho=0.154, alpha=0.036, driven=0.137/0.282, v=0.120, w=0.050, L=0.096, R=0.093
+[INFO] [1795044459.717291806] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.84, yaw=1.22, rho=0.153, alpha=0.036, driven=0.139/0.282, v=0.120, w=0.050, L=0.096, R=0.093
+[INFO] [1795044459.732325303] [hw2_waypoint_follower]: [HW3 HOP] x=1.93, y=1.84, yaw=1.22, rho=0.152, alpha=0.036, driven=0.141/0.282, v=0.120, w=0.051, L=0.096, R=0.093
+[INFO] [1795044459.749421125] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.84, yaw=1.22, rho=0.150, alpha=0.037, driven=0.143/0.282, v=0.120, w=0.052, L=0.096, R=0.093
+[INFO] [1795044459.764501912] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.84, yaw=1.22, rho=0.148, alpha=0.037, driven=0.145/0.282, v=0.120, w=0.052, L=0.096, R=0.093
+[INFO] [1795044459.779323072] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.84, yaw=1.22, rho=0.146, alpha=0.038, driven=0.146/0.282, v=0.120, w=0.053, L=0.096, R=0.094
+[INFO] [1795044459.794124389] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.85, yaw=1.22, rho=0.144, alpha=0.038, driven=0.148/0.282, v=0.120, w=0.053, L=0.095, R=0.094
+[INFO] [1795044459.799785133] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.85, yaw=1.22, rho=0.142, alpha=0.039, driven=0.149/0.282, v=0.120, w=0.054, L=0.095, R=0.094
+[INFO] [1795044459.805617799] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.85, yaw=1.22, rho=0.142, alpha=0.039, driven=0.150/0.282, v=0.120, w=0.054, L=0.095, R=0.094
+[INFO] [1795044459.821070187] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.85, yaw=1.22, rho=0.141, alpha=0.039, driven=0.151/0.282, v=0.120, w=0.054, L=0.095, R=0.094
+[INFO] [1795044459.835899368] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.85, yaw=1.22, rho=0.139, alpha=0.039, driven=0.153/0.282, v=0.120, w=0.055, L=0.095, R=0.094
+[INFO] [1795044459.850917918] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.85, yaw=1.22, rho=0.138, alpha=0.040, driven=0.155/0.282, v=0.120, w=0.056, L=0.095, R=0.094
+[INFO] [1795044459.865942769] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.85, yaw=1.22, rho=0.136, alpha=0.040, driven=0.157/0.282, v=0.120, w=0.057, L=0.095, R=0.094
+[INFO] [1795044459.881731136] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.86, yaw=1.22, rho=0.134, alpha=0.041, driven=0.159/0.282, v=0.120, w=0.057, L=0.094, R=0.094
+[INFO] [1795044459.897647780] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.86, yaw=1.22, rho=0.132, alpha=0.041, driven=0.160/0.282, v=0.120, w=0.058, L=0.094, R=0.095
+[INFO] [1795044459.904592490] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.86, yaw=1.22, rho=0.130, alpha=0.041, driven=0.161/0.282, v=0.120, w=0.057, L=0.094, R=0.094
+[INFO] [1795044459.910994407] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.86, yaw=1.22, rho=0.130, alpha=0.041, driven=0.162/0.282, v=0.120, w=0.057, L=0.094, R=0.094
+[INFO] [1795044459.926033216] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.86, yaw=1.22, rho=0.129, alpha=0.041, driven=0.164/0.282, v=0.120, w=0.058, L=0.094, R=0.094
+[INFO] [1795044459.940618187] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.86, yaw=1.22, rho=0.127, alpha=0.042, driven=0.166/0.282, v=0.120, w=0.059, L=0.094, R=0.095
+[INFO] [1795044459.955795845] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.86, yaw=1.22, rho=0.125, alpha=0.042, driven=0.167/0.282, v=0.120, w=0.059, L=0.094, R=0.095
+[INFO] [1795044459.971495621] [hw2_waypoint_follower]: [HW3 HOP] x=1.94, y=1.87, yaw=1.22, rho=0.124, alpha=0.043, driven=0.169/0.282, v=0.120, w=0.060, L=0.094, R=0.095
+[INFO] [1795044459.986823691] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.87, yaw=1.22, rho=0.122, alpha=0.044, driven=0.171/0.282, v=0.120, w=0.061, L=0.093, R=0.095
+[INFO] [1795044460.000870555] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.87, yaw=1.22, rho=0.120, alpha=0.043, driven=0.173/0.282, v=0.120, w=0.060, L=0.094, R=0.095
+[INFO] [1795044460.007239244] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.87, yaw=1.22, rho=0.118, alpha=0.043, driven=0.174/0.282, v=0.120, w=0.061, L=0.093, R=0.095
+[INFO] [1795044460.013238206] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.87, yaw=1.22, rho=0.117, alpha=0.044, driven=0.174/0.282, v=0.120, w=0.061, L=0.093, R=0.095
+[INFO] [1795044460.028521955] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.87, yaw=1.22, rho=0.117, alpha=0.044, driven=0.176/0.282, v=0.120, w=0.062, L=0.093, R=0.095
+[INFO] [1795044460.043188799] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.87, yaw=1.22, rho=0.115, alpha=0.045, driven=0.178/0.282, v=0.120, w=0.062, L=0.093, R=0.095
+[INFO] [1795044460.057573620] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.87, yaw=1.22, rho=0.113, alpha=0.045, driven=0.180/0.282, v=0.120, w=0.063, L=0.093, R=0.096
+[INFO] [1795044460.072829610] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.88, yaw=1.22, rho=0.111, alpha=0.046, driven=0.182/0.282, v=0.120, w=0.064, L=0.092, R=0.096
+[INFO] [1795044460.088182316] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.88, yaw=1.22, rho=0.110, alpha=0.047, driven=0.183/0.282, v=0.120, w=0.065, L=0.092, R=0.096
+[INFO] [1795044460.103471117] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.88, yaw=1.22, rho=0.108, alpha=0.048, driven=0.185/0.282, v=0.120, w=0.067, L=0.092, R=0.096
+[INFO] [1795044460.114726983] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.88, yaw=1.22, rho=0.106, alpha=0.048, driven=0.187/0.282, v=0.120, w=0.068, L=0.091, R=0.097
+[INFO] [1795044460.122285683] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.88, yaw=1.22, rho=0.105, alpha=0.049, driven=0.187/0.282, v=0.120, w=0.068, L=0.091, R=0.097
+[INFO] [1795044460.137557819] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.88, yaw=1.22, rho=0.104, alpha=0.049, driven=0.189/0.282, v=0.120, w=0.069, L=0.091, R=0.097
+[INFO] [1795044460.152272837] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.89, yaw=1.22, rho=0.102, alpha=0.050, driven=0.191/0.282, v=0.120, w=0.070, L=0.091, R=0.097
+[INFO] [1795044460.167973135] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.89, yaw=1.22, rho=0.100, alpha=0.051, driven=0.193/0.282, v=0.120, w=0.071, L=0.090, R=0.097
+[INFO] [1795044460.183310789] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.89, yaw=1.22, rho=0.099, alpha=0.052, driven=0.195/0.282, v=0.120, w=0.073, L=0.090, R=0.098
+[INFO] [1795044460.198289861] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.89, yaw=1.22, rho=0.097, alpha=0.053, driven=0.197/0.282, v=0.120, w=0.074, L=0.090, R=0.098
+[INFO] [1795044460.218564065] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.89, yaw=1.22, rho=0.095, alpha=0.054, driven=0.199/0.282, v=0.120, w=0.076, L=0.089, R=0.098
+[INFO] [1795044460.226932477] [hw2_waypoint_follower]: [HW3 HOP] x=1.95, y=1.89, yaw=1.22, rho=0.093, alpha=0.054, driven=0.200/0.282, v=0.120, w=0.076, L=0.089, R=0.098
+[INFO] [1795044460.233441422] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.89, yaw=1.22, rho=0.092, alpha=0.055, driven=0.201/0.282, v=0.120, w=0.077, L=0.089, R=0.098
+[INFO] [1795044460.239139405] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.89, yaw=1.22, rho=0.091, alpha=0.055, driven=0.202/0.282, v=0.120, w=0.078, L=0.089, R=0.099
+[INFO] [1795044460.254228734] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.90, yaw=1.22, rho=0.090, alpha=0.056, driven=0.203/0.282, v=0.120, w=0.078, L=0.089, R=0.099
+[INFO] [1795044460.269288428] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.90, yaw=1.22, rho=0.088, alpha=0.057, driven=0.205/0.282, v=0.120, w=0.080, L=0.088, R=0.099
+[INFO] [1795044460.284630561] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.90, yaw=1.22, rho=0.087, alpha=0.058, driven=0.207/0.282, v=0.120, w=0.081, L=0.088, R=0.099
+[INFO] [1795044460.301405041] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.90, yaw=1.22, rho=0.085, alpha=0.059, driven=0.209/0.282, v=0.120, w=0.083, L=0.087, R=0.100
+[INFO] [1795044460.316572284] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.90, yaw=1.22, rho=0.083, alpha=0.061, driven=0.211/0.282, v=0.120, w=0.085, L=0.087, R=0.100
+[INFO] [1795044460.323072739] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.90, yaw=1.22, rho=0.081, alpha=0.061, driven=0.212/0.282, v=0.120, w=0.086, L=0.087, R=0.100
+[INFO] [1795044460.329053941] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.90, yaw=1.22, rho=0.080, alpha=0.062, driven=0.212/0.282, v=0.120, w=0.086, L=0.086, R=0.100
+[INFO] [1795044460.335241334] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.91, yaw=1.22, rho=0.080, alpha=0.062, driven=0.213/0.282, v=0.120, w=0.087, L=0.086, R=0.101
+[INFO] [1795044460.350102181] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.91, yaw=1.22, rho=0.079, alpha=0.063, driven=0.215/0.282, v=0.120, w=0.088, L=0.086, R=0.101
+[INFO] [1795044460.365376816] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.91, yaw=1.22, rho=0.077, alpha=0.064, driven=0.217/0.282, v=0.120, w=0.090, L=0.085, R=0.101
+[INFO] [1795044460.381235286] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.91, yaw=1.22, rho=0.075, alpha=0.066, driven=0.218/0.282, v=0.120, w=0.092, L=0.085, R=0.102
+[INFO] [1795044460.398376732] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.91, yaw=1.22, rho=0.074, alpha=0.067, driven=0.220/0.282, v=0.120, w=0.094, L=0.084, R=0.102
+[INFO] [1795044460.413326639] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.91, yaw=1.22, rho=0.072, alpha=0.069, driven=0.222/0.282, v=0.120, w=0.097, L=0.083, R=0.103
+[INFO] [1795044460.426371350] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.92, yaw=1.23, rho=0.070, alpha=0.065, driven=0.224/0.282, v=0.120, w=0.091, L=0.085, R=0.101
+[INFO] [1795044460.431877308] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.92, yaw=1.23, rho=0.068, alpha=0.066, driven=0.225/0.282, v=0.120, w=0.093, L=0.085, R=0.102
+[INFO] [1795044460.446834037] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.92, yaw=1.23, rho=0.068, alpha=0.067, driven=0.226/0.282, v=0.120, w=0.094, L=0.084, R=0.102
+[INFO] [1795044460.462750265] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.92, yaw=1.23, rho=0.066, alpha=0.069, driven=0.228/0.282, v=0.120, w=0.096, L=0.084, R=0.102
+[INFO] [1795044460.479568181] [hw2_waypoint_follower]: [HW3 HOP] x=1.96, y=1.92, yaw=1.23, rho=0.064, alpha=0.071, driven=0.230/0.282, v=0.120, w=0.099, L=0.083, R=0.103
+[INFO] [1795044460.494673811] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.92, yaw=1.23, rho=0.062, alpha=0.073, driven=0.232/0.282, v=0.120, w=0.102, L=0.082, R=0.104
+[INFO] [1795044460.510143804] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.92, yaw=1.23, rho=0.060, alpha=0.075, driven=0.234/0.282, v=0.120, w=0.105, L=0.081, R=0.104
+[INFO] [1795044460.526719176] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.058, alpha=0.077, driven=0.236/0.282, v=0.120, w=0.108, L=0.080, R=0.105
+[INFO] [1795044460.533573630] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.057, alpha=0.078, driven=0.237/0.282, v=0.120, w=0.109, L=0.080, R=0.105
+[INFO] [1795044460.539503427] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.056, alpha=0.079, driven=0.238/0.282, v=0.120, w=0.111, L=0.080, R=0.105
+[INFO] [1795044460.545428694] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.055, alpha=0.080, driven=0.238/0.282, v=0.120, w=0.112, L=0.079, R=0.106
+[INFO] [1795044460.551371199] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.054, alpha=0.081, driven=0.239/0.282, v=0.120, w=0.114, L=0.079, R=0.106
+[INFO] [1795044460.564291904] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.054, alpha=0.082, driven=0.241/0.282, v=0.120, w=0.115, L=0.078, R=0.106
+[INFO] [1795044460.576944806] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.052, alpha=0.085, driven=0.242/0.282, v=0.120, w=0.119, L=0.077, R=0.107
+[INFO] [1795044460.590094878] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.93, yaw=1.23, rho=0.050, alpha=0.087, driven=0.244/0.282, v=0.120, w=0.122, L=0.076, R=0.108
+[INFO] [1795044460.603121934] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.94, yaw=1.23, rho=0.049, alpha=0.090, driven=0.245/0.282, v=0.120, w=0.126, L=0.075, R=0.109
+[INFO] [1795044460.617965490] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.94, yaw=1.23, rho=0.047, alpha=0.093, driven=0.247/0.282, v=0.120, w=0.130, L=0.074, R=0.109
+[INFO] [1795044460.631001035] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.94, yaw=1.24, rho=0.046, alpha=0.093, driven=0.249/0.282, v=0.120, w=0.130, L=0.074, R=0.109
+[INFO] [1795044460.636379705] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.94, yaw=1.24, rho=0.044, alpha=0.096, driven=0.249/0.282, v=0.120, w=0.135, L=0.073, R=0.110
+[INFO] [1795044460.651910061] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.94, yaw=1.24, rho=0.044, alpha=0.098, driven=0.251/0.282, v=0.120, w=0.137, L=0.072, R=0.111
+[INFO] [1795044460.667207924] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.94, yaw=1.24, rho=0.042, alpha=0.102, driven=0.253/0.282, v=0.120, w=0.142, L=0.071, R=0.112
+[INFO] [1795044460.682426103] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.94, yaw=1.24, rho=0.040, alpha=0.106, driven=0.255/0.282, v=0.120, w=0.149, L=0.069, R=0.113
+[INFO] [1795044460.699820197] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.95, yaw=1.24, rho=0.038, alpha=0.111, driven=0.257/0.282, v=0.120, w=0.156, L=0.067, R=0.115
+[INFO] [1795044460.718030878] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.95, yaw=1.24, rho=0.036, alpha=0.117, driven=0.259/0.282, v=0.120, w=0.163, L=0.065, R=0.116
+[INFO] [1795044460.734086996] [hw2_waypoint_follower]: [HW3 HOP] x=1.97, y=1.95, yaw=1.24, rho=0.034, alpha=0.124, driven=0.261/0.282, v=0.120, w=0.173, L=0.062, R=0.118
+[INFO] [1795044460.745959039] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.95, yaw=1.24, rho=0.032, alpha=0.127, driven=0.262/0.282, v=0.120, w=0.178, L=0.061, R=0.119
+[INFO] [1795044460.753357849] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.95, yaw=1.24, rho=0.031, alpha=0.131, driven=0.263/0.282, v=0.120, w=0.183, L=0.060, R=0.120
+[INFO] [1795044460.759408580] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.95, yaw=1.24, rho=0.030, alpha=0.135, driven=0.264/0.282, v=0.120, w=0.189, L=0.058, R=0.122
+[INFO] [1795044460.765243642] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.95, yaw=1.24, rho=0.029, alpha=0.140, driven=0.265/0.282, v=0.120, w=0.195, L=0.056, R=0.123
+[INFO] [1795044460.780186465] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.95, yaw=1.24, rho=0.029, alpha=0.143, driven=0.266/0.282, v=0.120, w=0.200, L=0.055, R=0.124
+[INFO] [1795044460.796236907] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.96, yaw=1.24, rho=0.027, alpha=0.152, driven=0.268/0.282, v=0.120, w=0.213, L=0.051, R=0.127
+[INFO] [1795044460.810965623] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.96, yaw=1.24, rho=0.025, alpha=0.163, driven=0.270/0.282, v=0.120, w=0.228, L=0.047, R=0.130
+[INFO] [1795044460.825654549] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.96, yaw=1.24, rho=0.023, alpha=0.176, driven=0.272/0.282, v=0.120, w=0.246, L=0.042, R=0.133
+[INFO] [1795044460.834270610] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.96, yaw=1.25, rho=0.022, alpha=0.184, driven=0.273/0.282, v=0.120, w=0.258, L=0.039, R=0.136
+[INFO] [1795044460.840105775] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.96, yaw=1.25, rho=0.020, alpha=0.194, driven=0.274/0.282, v=0.120, w=0.271, L=0.036, R=0.139
+[INFO] [1795044460.856112260] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.96, yaw=1.25, rho=0.020, alpha=0.200, driven=0.275/0.282, v=0.120, w=0.280, L=0.033, R=0.140
+[INFO] [1795044460.869499720] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.96, yaw=1.25, rho=0.018, alpha=0.219, driven=0.277/0.282, v=0.120, w=0.307, L=0.026, R=0.146
+[INFO] [1795044460.884633735] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.97, yaw=1.25, rho=0.016, alpha=0.244, driven=0.279/0.282, v=0.120, w=0.342, L=0.016, R=0.153
+[INFO] [1795044460.899436615] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.97, yaw=1.25, rho=0.015, alpha=0.270, driven=0.281/0.282, v=0.120, w=0.378, L=0.006, R=0.161
+[INFO] [1795044460.914541725] [hw2_waypoint_follower]: [HW3 HOP] x=1.98, y=1.97, yaw=1.25, rho=0.013, alpha=0.306, driven=0.283/0.282, v=0.120, w=0.428, L=-0.008, R=0.171
+[INFO] [1795044462.469592556] [hw2_waypoint_follower]: [HW3] Reached position tolerance, rho=0.011
+[INFO] [1795044462.473241598] [hw2_waypoint_follower]: turning to heading 0.785 rad
+[INFO] [1795044462.485627062] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=0.004, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=13ms, imu_age=3ms, dropped=0
+[INFO] [1795044462.495267932] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=-0.007, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=10ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.502150458] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=-0.012, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.517344785] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=-0.012, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=18ms, dropped=0
+[INFO] [1795044462.533851567] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=-0.012, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=15ms, imu_age=33ms, dropped=0
+[INFO] [1795044462.549582854] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=-0.012, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=50ms, dropped=0
+[INFO] [1795044462.566185466] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=-0.012, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=65ms, dropped=0
+[INFO] [1795044462.588298672] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.245, err=-0.460, pred=-0.460, rate=-0.012, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=17ms, imu_age=82ms, dropped=0
+[INFO] [1795044462.596890411] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.244, err=-0.458, pred=-0.458, rate=-0.012, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=13ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.604267191] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.244, err=-0.458, pred=-0.458, rate=0.005, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=9ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.620788296] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.244, err=-0.458, pred=-0.458, rate=0.005, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=19ms, dropped=0
+[INFO] [1795044462.636365995] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.244, err=-0.458, pred=-0.458, rate=0.005, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=34ms, dropped=0
+[INFO] [1795044462.652250298] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.244, err=-0.458, pred=-0.458, rate=0.005, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=50ms, dropped=0
+[INFO] [1795044462.668104915] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.244, err=-0.458, pred=-0.458, rate=0.005, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=66ms, dropped=0
+[INFO] [1795044462.684287281] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.244, err=-0.458, pred=-0.458, rate=0.005, moving=False, cmd=-0.350, L=0.350, R=-0.350, loop_dt=16ms, imu_age=82ms, dropped=0
+[INFO] [1795044462.697231424] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.206, err=-0.420, pred=-0.348, rate=-0.363, moving=True, cmd=-0.350, L=0.350, R=-0.350, loop_dt=13ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.705051835] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.204, err=-0.419, pred=-0.063, rate=-1.776, moving=True, cmd=-0.350, L=0.350, R=-0.350, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.711939881] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.203, err=-0.418, pred=0.020, rate=-2.190, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=8ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.727738458] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.203, err=-0.418, pred=0.020, rate=-2.190, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=17ms, dropped=0
+[INFO] [1795044462.743853066] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.203, err=-0.418, pred=0.020, rate=-2.190, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=34ms, dropped=0
+[INFO] [1795044462.760077358] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.203, err=-0.418, pred=0.020, rate=-2.190, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=50ms, dropped=0
+[INFO] [1795044462.776429301] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.203, err=-0.418, pred=0.020, rate=-2.190, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=66ms, dropped=0
+[INFO] [1795044462.792839472] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=1.203, err=-0.418, pred=0.020, rate=-2.190, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=83ms, dropped=0
+[INFO] [1795044462.800205628] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.970, err=-0.184, pred=0.279, rate=-2.315, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=7ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.807801515] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.968, err=-0.183, pred=0.289, rate=-2.358, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=8ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.823602592] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.968, err=-0.183, pred=0.289, rate=-2.358, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=18ms, dropped=0
+[INFO] [1795044462.839300287] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.968, err=-0.183, pred=0.289, rate=-2.358, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=34ms, dropped=0
+[INFO] [1795044462.855934252] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.968, err=-0.183, pred=0.289, rate=-2.358, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=50ms, dropped=0
+[INFO] [1795044462.872399681] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.968, err=-0.183, pred=0.289, rate=-2.358, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=67ms, dropped=0
+[INFO] [1795044462.888901828] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.968, err=-0.183, pred=0.289, rate=-2.358, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=83ms, dropped=0
+[INFO] [1795044462.905273354] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.968, err=-0.183, pred=0.289, rate=-2.358, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=100ms, dropped=0
+[INFO] [1795044462.919035855] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.044, pred=0.211, rate=-1.277, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=10ms, imu_age=5ms, dropped=0
+[INFO] [1795044462.927080998] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.045, pred=-0.128, rate=0.418, moving=True, cmd=0.000, L=-0.000, R=0.000, loop_dt=11ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.933213601] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.045, pred=-0.045, rate=-0.086, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=8ms, imu_age=2ms, dropped=0
+[INFO] [1795044462.939928789] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.045, pred=-0.045, rate=-0.086, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=7ms, imu_age=9ms, dropped=0
+[INFO] [1795044462.953919199] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.045, pred=-0.045, rate=-0.086, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=14ms, imu_age=22ms, dropped=0
+[INFO] [1795044462.968006272] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.045, pred=-0.045, rate=-0.086, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=14ms, imu_age=37ms, dropped=0
+[INFO] [1795044462.981240925] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.045, pred=-0.045, rate=-0.086, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=13ms, imu_age=50ms, dropped=0
+[INFO] [1795044462.995820690] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.830, err=-0.045, pred=-0.045, rate=-0.086, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=14ms, imu_age=64ms, dropped=0
+[INFO] [1795044463.007080359] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.025, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=11ms, imu_age=1ms, dropped=0
+[INFO] [1795044463.011041162] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=4ms, imu_age=1ms, dropped=0
+[INFO] [1795044463.024761529] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=14ms, imu_age=15ms, dropped=0
+[INFO] [1795044463.040938010] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=30ms, dropped=0
+[INFO] [1795044463.057532029] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=46ms, dropped=0
+[INFO] [1795044463.075550115] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=18ms, imu_age=64ms, dropped=0
+[INFO] [1795044463.091115471] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=81ms, dropped=0
+[INFO] [1795044463.105614093] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.010, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=95ms, dropped=0
+[INFO] [1795044463.110592830] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=0.003, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=5ms, imu_age=1ms, dropped=0
+[INFO] [1795044463.115003097] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=-0.003, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=4ms, imu_age=1ms, dropped=0
+[INFO] [1795044463.119394250] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=-0.000, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=4ms, imu_age=1ms, dropped=0
+[INFO] [1795044463.136362475] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=-0.000, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=15ms, imu_age=17ms, dropped=0
+[INFO] [1795044463.156887507] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=-0.000, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=20ms, imu_age=37ms, dropped=0
+[INFO] [1795044463.172715302] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=-0.000, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=17ms, imu_age=54ms, dropped=0
+[INFO] [1795044463.187750052] [hw2_waypoint_follower]: [HW2 TURN] target=0.785, yaw=0.833, err=-0.047, pred=-0.047, rate=-0.000, moving=False, cmd=0.000, L=-0.000, R=0.000, loop_dt=16ms, imu_age=70ms, dropped=0
+[INFO] [1795044463.412294087] [hw2_waypoint_follower]: WAYPOINT 2 ERROR: translation=0.011 m, rotation=0.048 rad
+[INFO] [1795044464.425509514] [hw2_waypoint_follower]: All waypoints completed.
