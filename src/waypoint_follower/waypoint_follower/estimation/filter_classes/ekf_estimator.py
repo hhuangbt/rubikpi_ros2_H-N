@@ -1,6 +1,6 @@
 import numpy as np
 
-from waypoint_follower.core import utils, config as cfg
+from waypoint_follower.core import utils, config as cfg, world_map as wm
 from waypoint_follower.estimation.filters import Estimator, Measurement, Correction
 
 from filterpy.kalman import ExtendedKalmanFilter
@@ -156,12 +156,50 @@ class EKFEstimator(Estimator):
 
         return Correction("fused", pos_jump, yaw_jump)
 
-    def _measurement_noise(self, rng):
-        # R for a tag at distance rng (m)
-        sigma_pos = cfg.EKF_R_POS_BASE + cfg.EKF_R_POS_PER_M * rng
-        sigma_yaw = cfg.EKF_R_YAW_BASE + cfg.EKF_R_YAW_PER_M * rng
-        # return np.diag([sigma_pos ** 2, sigma_pos ** 2, sigma_yaw ** 2])
-        return np.diag([sigma_pos ** 2, sigma_pos ** 2])
+    def _measurement_noise(self, rng, bearing=0.0):
+        # R for a tag at distance rng (m) and bearing (rad, left +).
+        # Range error lies along the line of sight, bearing error across it;
+        # rotate that ellipse into the robot's [forward, left] frame.
+        sigma_along = cfg.EKF_R_RANGE_BASE + cfg.EKF_R_RANGE_PER_M * rng
+        sigma_across = cfg.EKF_R_POS_BASE + rng * cfg.EKF_R_BEARING
+        c, s = np.cos(bearing), np.sin(bearing)
+        rot = np.array([[c, -s], [s, c]])
+        return rot @ np.diag([sigma_along ** 2, sigma_across ** 2]) @ rot.T
+
+    def _hx(self, x, tag_xy):
+        # where the known tag should appear in the robot frame: [forward, left]
+        c, s = np.cos(x[2, 0]), np.sin(x[2, 0])
+        dx, dy = tag_xy[0] - x[0, 0], tag_xy[1] - x[1, 0]
+        return np.array([[ c * dx + s * dy],
+                         [-s * dx + c * dy]])
+
+    def _H(self, x, tag_xy):
+        # Jacobian of _hx w.r.t. [x, y, yaw]
+        fwd, left = self._hx(x, tag_xy)[:, 0]
+        c, s = np.cos(x[2, 0]), np.sin(x[2, 0])
+        return np.array([[-c, -s,  left],
+                         [ s, -c, -fwd]])
+
+    def observe(self, tag_id, z, R):
+        # z: tag position relative to the robot centre, shape (2, 1): [forward, left] (m)
+        if tag_id not in wm.TAGS:
+            return Correction("waiting", 0.0, 0.0)      # not a tag on our map
+        tag_xy = wm.TAGS[tag_id]
+
+        H = self._H(self.ekf.x, tag_xy)
+        nu = z - self._hx(self.ekf.x, tag_xy)
+        S = H @ self.ekf.P @ H.T + R
+
+        pos_jump = float(np.hypot(nu[0, 0], nu[1, 0]))
+
+        # Mahalanobis gate
+        d2 = (nu.T @ np.linalg.solve(S, nu)).item()
+        if d2 > cfg.EKF_GATE:
+            return Correction("rejected", pos_jump, 0.0)
+
+        self.ekf.update(z, self._H, self._hx, R=R, args=(tag_xy,), hx_args=(tag_xy,))
+        self.ekf.x[2, 0] = utils.wrap_to_pi(self.ekf.x[2, 0])
+        return Correction("fused", pos_jump, 0.0)
 
     @property
     def pos_std(self):

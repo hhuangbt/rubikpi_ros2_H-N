@@ -248,7 +248,7 @@ class HW2WaypointFollower(Node):
         for loop_idx in range(cfg.LOOPS):
             self.get_logger().info(f'========== Loop {loop_idx + 1}/{cfg.LOOPS}: look around at start ==========')
             self.current_target = self.waypoints[0]
-            self.traj.look_around(cfg.SCAN_STEP_DEG)
+            # self.traj.look_around(cfg.SCAN_STEP_DEG)
 
             # Rotate once before starting this loop to observe the environment.
             # self.current_target = self.waypoints[0]
@@ -371,9 +371,9 @@ def main(args=None):
 
     # waypoints = read_waypoints_from_file("hw3_octagon.txt")
     waypoints = plan_waypoints()
-    for wp in waypoints:
-        print(wp)
-    return 
+    # for wp in waypoints:
+    #     print(wp)
+    # return 
 
     # waypoints = utils.feet_to_meters(waypoints)
 
