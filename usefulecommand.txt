@@ -119,3 +119,13 @@ python3 analysis_output/plot_slam_run.py \
     --arena-ft 8 \
     --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_octagon.txt \
     --out analysis_output/plots/octagon_run.png
+
+python3 misc/analysis_output/plot_plan.py \
+    --graph hw4_voronoi_20261118_012027_graph.json \
+    --waypoints hw4_voronoi_20261118_012027_waypoints.csv \
+    --out misc/analysis_output/plot.png
+
+python3 misc/analysis_output/plot_plan.py \
+  --graph hw4_visibility_20261118_012451_graph.json \
+  --waypoints hw4_visibility_20261118_012451_waypoints.csv\
+  --out misc/analysis_output/plot2.png

@@ -5,7 +5,7 @@ Every representation produces a graph of nodes (x, y) and edges (w/ lengths)
 """
 import math
 
-import core.world_map as map
+import waypoint_follower.core.world_map as map
 
 class Representation:
     start_goal_links = None
@@ -77,7 +77,7 @@ class Representation:
             ids.append(new_id)
         return tuple(ids)
 
-    #  geometry
+        #  geometry
     def grown_obstacles(self):
         def unit_normal(edge):
             p1, p2 = edge
@@ -90,10 +90,16 @@ class Representation:
             return (-dy / length, dx / length)
 
         # The obstacles grown by robot_radius (the configuration-space obstacles).
-        # assuming that the polygons are listed in clockwise order for building
-        
+        # polygons may be listed in either order; counter-clockwise ones are flipped to clockwise
+        # so the normals point outward
         grown = []
         for obstacle in self.obstacles:
+            # shoelace signed area: > 0 means counter-clockwise
+            signed_area = sum(x1 * y2 - x2 * y1
+                              for (x1, y1), (x2, y2) in zip(obstacle, obstacle[1:] + obstacle[:1]))
+            if signed_area > 0:
+                obstacle = obstacle[::-1]
+
             edges = list(zip(obstacle, obstacle[1:] + obstacle[:1]))
             corners = []
             # new corners are at the intersection of edge lines after being normaled out

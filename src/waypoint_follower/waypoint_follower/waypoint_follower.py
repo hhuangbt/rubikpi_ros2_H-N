@@ -333,7 +333,7 @@ def plan_waypoints(start=wm.START, goal=wm.GOAL):
     points = [rep.nodes[i] for i in ids]
     is_free = rep.segment_is_free if cfg.SMOOTH_PATH else None
     waypoints = Search.path_to_waypoints(points, start[2], goal[2], is_free)
-
+    
     # save planned waypoints and representation
     stamp = time.strftime("%Y%m%d_%H%M%S")
     prefix = os.path.join(os.getcwd(), f"hw4_{cfg.REPRESENTATION}_{stamp}")
@@ -347,6 +347,8 @@ def plan_waypoints(start=wm.START, goal=wm.GOAL):
     edges = [(a, b) for a, neighbours in rep.edges.items() for b, _ in neighbours if a < b]
     with open(prefix + "_graph.json", "w") as f:
         json.dump({"nodes": rep.nodes, "edges": edges}, f)
+
+    return waypoints
 
 
 # def read_waypoints_from_file(file_name: str = "hw3_combined.txt"):
@@ -369,6 +371,9 @@ def main(args=None):
 
     # waypoints = read_waypoints_from_file("hw3_octagon.txt")
     waypoints = plan_waypoints()
+    for wp in waypoints:
+        print(wp)
+    return 
 
     # waypoints = utils.feet_to_meters(waypoints)
 
