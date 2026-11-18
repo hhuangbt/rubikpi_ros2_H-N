@@ -224,7 +224,7 @@ class VoronoiGraph(Representation):
     # grid, then for each cell check the nearest source (i.e. edge)
     
     start_goal_links = 1
-    cell = 0.05 # m, grid resolution
+    cell = 0.025 # m, grid resolution
 
     @staticmethod
     def dist_to_edge(p, a, b):
