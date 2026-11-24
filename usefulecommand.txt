@@ -123,11 +123,13 @@ python3 analysis_output/plot_slam_run.py \
 python3 misc/analysis_output/plot_plan.py \
     --graph testing_logs/hw4/voronoi/hw4_voronoi_final_graph.json \
     --waypoints testing_logs/hw4/voronoi/hw4_voronoi_final_waypoints.csv \
+    --traj testing_logs/hw4/voronoi/hw2_trajectory_voronoi.csv \
     --units ft \
     --out misc/analysis_output/plot.png
 
 python3 misc/analysis_output/plot_plan.py \
   --graph testing_logs/hw4/visibility/hw4_visibility_final_graph.json \
   --waypoints testing_logs/hw4/visibility/hw4_visibility_final_waypoints.csv \
+  --traj testing_logs/hw4/visibility/hw2_trajectory_visibility.csv \
   --units ft \
   --out misc/analysis_output/plot2.png
