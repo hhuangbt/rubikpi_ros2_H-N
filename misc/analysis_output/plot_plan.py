@@ -32,9 +32,10 @@ from waypoint_follower.path_planning.representation import Representation
 
 FT = 0.3048
 PLAN_COLOR = "#c0392b"
-DRIVEN_COLOR = "#090909"
+DRIVEN_COLOR = "#1a9e4a"
 GRAPH_COLOR = "#5b8fd6"
-HEADING_COLOR = "#1a9e4a"
+HEADING_COLOR = "#eca20f"
+DRIVEN_STYLE = (0, (10, 0))     # dash pattern for the driven path: (offset, (dash, gap)) in line widths
 
 
 def read_csv_xy(path, theta=False):
@@ -177,8 +178,9 @@ def main():
     # ---- driven path (estimated pose from the run)
     if args.traj:
         tx, ty = read_csv_xy(args.traj)  # type: ignore
-        ax.plot(*scaled((tx, ty), k), "-", color=DRIVEN_COLOR, lw=1.8, alpha=0.9, zorder=4)
-        path_handles.append(Line2D([], [], color=DRIVEN_COLOR, lw=1.8, label="driven (robot's estimate)"))
+        ax.plot(*scaled((tx, ty), k), ls=DRIVEN_STYLE, color=DRIVEN_COLOR, lw=1.8, alpha=0.9, zorder=4)
+        path_handles.append(Line2D([], [], ls=DRIVEN_STYLE, color=DRIVEN_COLOR, lw=1.8,
+                                   label="driven (robot's estimate)"))
 
     # ---- planned path: legs, waypoints with heading ticks, start / goal
     px, py = scaled((wx, wy), k)
