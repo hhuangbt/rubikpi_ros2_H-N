@@ -8,6 +8,8 @@ LOOPS = 1
 REPRESENTATION = "visibility"      # "voronoi" (safest) | "visibility" (shortest)
 SEARCH = "astar"
 SMOOTH_PATH = True              # line-of-sight smoothing of the planned path
+LANE_WIDTH = 0.20       # m, width one pass covers (placeholder)
+FILLER = "lawnmower"    # "lawnmower" | "spiral" | "trilobite"
 
 # ---------------------------------------------------------------
 # Camera mounting (relative to robot centre) and TF frame names
