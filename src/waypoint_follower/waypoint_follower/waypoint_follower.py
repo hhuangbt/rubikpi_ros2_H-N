@@ -22,6 +22,7 @@ from waypoint_follower.estimation.tag_localization import TagLocalization
 
 from waypoint_follower.path_planning.representation import make_representation
 from waypoint_follower.path_planning.search import Search, make_search
+from waypoint_follower.path_planning.arena_filling import make_filler
 
 Trajectory = Callable[[float, float, float], None]
 
@@ -350,6 +351,20 @@ def plan_waypoints(start=wm.START, goal=wm.GOAL):
 
     return waypoints
 
+def plan_coverage(start=wm.START):
+    # coverage path over the free area, starting from the start pose
+    waypoints = make_filler(cfg.FILLER).waypoints(start)
+
+    # save the planned waypoints
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    prefix = os.path.join(os.getcwd(), f"hw5_{cfg.FILLER}_{stamp}")
+    with open(prefix + "_waypoints.csv", "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["x", "y", "theta"])
+        writer.writerows(waypoints)
+
+    return waypoints
+
 
 # def read_waypoints_from_file(file_name: str = "hw3_combined.txt"):
     # path = file_name if os.path.isabs(file_name) else os.path.join(WAYPOINT_DIR, file_name)
@@ -370,7 +385,8 @@ def main(args=None):
     rclpy.init(args=args)
 
     # waypoints = read_waypoints_from_file("hw3_octagon.txt")
-    waypoints = plan_waypoints()
+    # waypoints = plan_waypoints()
+    waypoints = plan_coverage()
     # for wp in waypoints:
     #     print(wp)
     # return 
