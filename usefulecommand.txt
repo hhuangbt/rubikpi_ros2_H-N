@@ -101,6 +101,8 @@ ssh -L 8765:localhost:8765 ubuntu@192.168.1.56
 # on robot
 ros2 launch foxglove_bridge foxglove_bridge_launch.xml
 
+#HW3
+
 # generate slam run png from data
 python3 analysis_output/plot_slam_run.py hw2_trajectory_20261111_031634.csv hw3_landmarks_20261111_031634.csv --square-ft 4 --arena-ft 8
 
@@ -120,6 +122,8 @@ python3 analysis_output/plot_slam_run.py \
     --waypoints src/waypoint_follower/waypoint_follower/waypoints/hw3_octagon.txt \
     --out analysis_output/plots/octagon_run.png
 
+#HW4
+
 python3 misc/analysis_output/plot_plan.py \
     --graph testing_logs/hw4/voronoi/hw4_voronoi_final_graph.json \
     --waypoints testing_logs/hw4/voronoi/hw4_voronoi_final_waypoints.csv \
@@ -128,8 +132,26 @@ python3 misc/analysis_output/plot_plan.py \
     --out misc/analysis_output/plot.png
 
 python3 misc/analysis_output/plot_plan.py \
-  --graph testing_logs/hw4/visibility/hw4_visibility_final_graph.json \
-  --waypoints testing_logs/hw4/visibility/hw4_visibility_final_waypoints.csv \
-  --traj testing_logs/hw4/visibility/hw2_trajectory_visibility.csv \
-  --units ft \
-  --out misc/analysis_output/plot2.png
+    --graph testing_logs/hw4/visibility/hw4_visibility_final_graph.json \
+    --waypoints testing_logs/hw4/visibility/hw4_visibility_final_waypoints.csv \
+    --traj testing_logs/hw4/visibility/hw2_trajectory_visibility.csv \
+    --units ft \
+    --out misc/analysis_output/plot2.png
+
+
+#HW5
+
+python3 misc/analysis_output/plot_coverage.py \
+    --waypoints hw5_lawnmower_20261203_025816_waypoints.csv \
+    --units ft \
+    --out misc/analysis_output/lawnmower_plan.png
+
+python3 misc/analysis_output/plot_coverage.py \
+    --waypoints hw5_spiral_20261203_030029_waypoints.csv \
+    --units ft \
+    --out misc/analysis_output/spiral_plan.png
+
+python3 misc/analysis_output/plot_coverage.py \
+    --waypoints hw5_trilobite_20261203_030041_waypoints.csv \
+    --units ft \
+    --out misc/analysis_output/trilobite_plan.png

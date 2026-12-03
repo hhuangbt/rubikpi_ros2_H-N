@@ -16,15 +16,15 @@ FT = 0.3048
 # ---------------------------------------------------------------
 ARENA_FT = (0.0, 0.0, 8.0, 8.0) # x_min, y_min, x_max, y_max
 
- # each a polygon, corners in order
-# OBSTACLES_FT = [   
-#     [ # 2 x 2 ft, centred in the arena
-#         (3.0, 3.0), 
-#         (5.0, 3.0), 
-#         (5.0, 5.0), 
-#         (3.0, 5.0)
-#     ],   
-# ]
+# each a polygon, corners in order
+OBSTACLES_FT = [   
+    # [ # 2 x 2 ft, centred in the arena
+    #     (3.0, 3.0), 
+    #     (5.0, 3.0), 
+    #     (5.0, 5.0), 
+    #     (3.0, 5.0)
+    # ],   
+]
 
 START_FT = (1.5, 1.5, math.pi / 4)  # x, y, heading (rad)
 GOAL_FT = (6.5, 6.5, math.pi / 4)   # x, y, final heading (rad)
@@ -58,7 +58,7 @@ def _m(p):
     return tuple(v * FT for v in p)
 
 ARENA = _m(ARENA_FT)
-# OBSTACLES = [[_m(c) for c in poly] for poly in OBSTACLES_FT]
+OBSTACLES = [[_m(c) for c in poly] for poly in OBSTACLES_FT]
 START = (START_FT[0] * FT, START_FT[1] * FT, START_FT[2])
 GOAL = (GOAL_FT[0] * FT, GOAL_FT[1] * FT, GOAL_FT[2])
 TAGS = {i: (x * FT, y * FT, yaw) for i, (x, y, yaw) in TAGS_FT.items()}
