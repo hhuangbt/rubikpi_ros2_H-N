@@ -147,11 +147,11 @@ python3 misc/analysis_output/plot_coverage.py \
     --out misc/analysis_output/lawnmower_plan.png
 
 python3 misc/analysis_output/plot_coverage.py \
-    --waypoints hw5_spiral_20261203_030029_waypoints.csv \
+    --waypoints hw5_spiral_20261203_033445_waypoints.csv \
     --units ft \
     --out misc/analysis_output/spiral_plan.png
 
 python3 misc/analysis_output/plot_coverage.py \
-    --waypoints hw5_trilobite_20261203_030041_waypoints.csv \
+    --waypoints hw5_trilobite_20261203_033434_waypoints.csv \
     --units ft \
     --out misc/analysis_output/trilobite_plan.png

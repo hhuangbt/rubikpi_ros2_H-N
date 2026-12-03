@@ -1,4 +1,5 @@
 import math
+import random
 
 from waypoint_follower.core import config as cfg, world_map as wm
 from waypoint_follower.path_planning.search import Search
@@ -116,98 +117,54 @@ class Lawnmower(Filler):
 
 
 class Spiral(Filler):
+    """
+    Rectangular spiral inward: drive a side, turn left, repeat; after the first three sides,
+    every second side is one lane_width shorter, so each lap steps in by one lane.
+    """
 
     def points(self, start):
-        # TODO
-        # 1. ring k is the free area shrunk by k * lane_width; stop once it has no area left
-        # 2. walk each ring's corners in the same turning direction (e.g. counter-clockwise),
-        #    and step in to the next ring at the end of each lap
-        # 3. begin at the ring corner nearest the start
         x_min, y_min, x_max, y_max = self.free_area
+        width, height = x_max - x_min, y_max - y_min
 
-        if x_min > x_max or y_min > y_max:
-            return [start]
+        # corners counter-clockwise, and the direction of the side leaving each one
+        corners = [(x_min, y_min), (x_max, y_min), (x_max, y_max), (x_min, y_max)]
+        directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
 
-        if self.lane_width <= 0:
-            return [start]
+        # start at the corner nearest the robot
+        d = min(range(4), key=lambda i: math.dist(start, corners[i]))
+        x, y = corners[d]
+        pts = [start, (x, y)]
 
-        # Corners in counter-clockwise order:
-        # bottom-left -> bottom-right -> top-right -> top-left
-        def ring_corners(a, b, c, d):
-            return [
-                (a, b),
-                (c, b),
-                (c, d),
-                (a, d),
-            ]
-
-        outer = ring_corners(x_min, y_min, x_max, y_max)
-
-        # Start at the outer-ring corner closest to the current robot start.
-        start_idx = min(
-            range(len(outer)),
-            key=lambda i: math.dist(start, outer[i])
-        )
-
-        pts = [start]
-
-        shrink = 0.0
-
+        leg = 0
         while True:
-            left = x_min + shrink
-            bottom = y_min + shrink
-            right = x_max - shrink
-            top = y_max - shrink
-
-            if left > right or bottom > top:
+            # legs 0, 1, 2 are full length; from then on every second leg is one lane shorter
+            side = width if d % 2 == 0 else height
+            length = side - self.lane_width * max(0, (leg - 1) // 2)
+            if length <= 0:
                 break
 
-            corners = ring_corners(left, bottom, right, top)
+            dx, dy = directions[d]
+            x, y = x + dx * length, y + dy * length
+            pts.append((x, y))
 
-            # If the remaining area has collapsed into a point.
-            if abs(left - right) < 1e-9 and abs(bottom - top) < 1e-9:
-                pts.append((left, bottom))
-                break
-
-            # If the remaining area has collapsed into a vertical line.
-            if abs(left - right) < 1e-9:
-                pts.append((left, bottom))
-                pts.append((left, top))
-                break
-
-            # If the remaining area has collapsed into a horizontal line.
-            if abs(bottom - top) < 1e-9:
-                pts.append((left, bottom))
-                pts.append((right, bottom))
-                break
-
-            # Keep the same counter-clockwise turning direction.
-            # Rotating the corner list makes the first ring begin at the nearest corner.
-            ordered = corners[start_idx:] + corners[:start_idx]
-
-            for p in ordered:
-                pts.append(p)
-
-            shrink += self.lane_width
+            d = (d + 1) % 4     # turn left
+            leg += 1
 
         return pts
 
 
 class Trilobite(Filler):
     """
-    Edge first, then the interior
+    Edge first, then random bouncing: one lap around the edge of the free area (wall mapping),
+    then drive straight until hitting the edge of the free area (a virtual wall), turn to a random
+    heading pointing back into the area, and repeat.
     """
 
-    def __init__(self, interior="lawnmower", **kwargs):
-        super().__init__(**kwargs)
-        self.interior = interior    # which filler covers the inside after the edge lap
+    bounces = 40                        # straight runs after the edge lap
+    max_deviation = math.radians(75)    # new heading is within this of the wall's inward normal
+    seed = None                         # set an int for a repeatable path
 
     def points(self, start):
-        # TODO
-        # 1. edge lap: the free area's 4 corners, starting from the one nearest the start
-        # 2. interior: the free area shrunk by one more lane_width, covered by the interior filler:
-        #    FILLERS[self.interior](arena=inner, robot_radius=0.0, lane_width=self.lane_width),
-        #    then append its points (robot_radius=0 since inner is already in robot-center space)
         x_min, y_min, x_max, y_max = self.free_area
 
         if x_min > x_max or y_min > y_max:
@@ -233,41 +190,34 @@ class Trilobite(Filler):
         # Close the edge lap by returning to the first edge corner.
         pts.append(ordered_corners[0])
 
-        # Shrink by one lane width for the interior.
-        inner = (
-            x_min + self.lane_width,
-            y_min + self.lane_width,
-            x_max - self.lane_width,
-            y_max - self.lane_width,
-        )
+        # inward normal angle of each wall of the free area
+        inward = {"left": 0.0, "right": math.pi, "bottom": math.pi / 2, "top": -math.pi / 2}
 
-        ix_min, iy_min, ix_max, iy_max = inner
+        rng = random.Random(self.seed)
+        x, y = pts[-1]
+        # leave the corner pointing into the area, between its two walls
+        heading = math.atan2((y_min + y_max) / 2 - y, (x_min + x_max) / 2 - x) \
+            + rng.uniform(-math.pi / 4, math.pi / 4)
 
-        # If no interior remains, edge lap is enough.
-        if ix_min > ix_max or iy_min > iy_max:
-            return pts
+        for _ in range(self.bounces):
+            # drive straight until the first wall: smallest positive distance to any of the 4 lines
+            c, s = math.cos(heading), math.sin(heading)
+            hits = []
+            if c > 1e-9:
+                hits.append(((x_max - x) / c, "right"))
+            if c < -1e-9:
+                hits.append(((x_min - x) / c, "left"))
+            if s > 1e-9:
+                hits.append(((y_max - y) / s, "top"))
+            if s < -1e-9:
+                hits.append(((y_min - y) / s, "bottom"))
+            dist, wall = min(hits)
 
-        if self.interior not in FILLERS:
-            raise ValueError(f"Unknown interior filler '{self.interior}'. Options: {sorted(FILLERS)}")
+            x, y = x + dist * c, y + dist * s
+            pts.append((x, y))
 
-        # Avoid Trilobite recursively calling Trilobite forever unless explicitly handled.
-        if self.interior == "trilobite":
-            raise ValueError("Trilobite interior cannot be 'trilobite' because that causes recursion.")
-
-        interior_filler = FILLERS[self.interior](
-            arena=inner,
-            robot_radius=0.0,
-            lane_width=self.lane_width,
-        )
-
-        # Start the interior path from where the edge lap ended.
-        interior_start = pts[-1]
-        interior_pts = interior_filler.points(interior_start)
-
-        # interior_pts begins with interior_start. Since pts already ends there,
-        # skip the duplicate first point.
-        if interior_pts:
-            pts.extend(interior_pts[1:])
+            # bounce: random new heading pointing back into the area
+            heading = inward[wall] + rng.uniform(-self.max_deviation, self.max_deviation)
 
         return pts
 
