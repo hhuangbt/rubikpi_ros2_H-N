@@ -142,12 +142,12 @@ python3 misc/analysis_output/plot_plan.py \
 #HW5
 
 python3 misc/analysis_output/plot_coverage.py \
-    --waypoints hw5_lawnmower_20261203_025816_waypoints.csv \
+    --waypoints hw5_lawnmower_20261204_012428_waypoints.csv \
     --units ft \
     --out misc/analysis_output/lawnmower_plan.png
 
 python3 misc/analysis_output/plot_coverage.py \
-    --waypoints hw5_spiral_20261203_033445_waypoints.csv \
+    --waypoints hw5_spiral_20261204_005224_waypoints.csv \
     --units ft \
     --out misc/analysis_output/spiral_plan.png
 

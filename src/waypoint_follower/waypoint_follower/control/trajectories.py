@@ -503,6 +503,13 @@ class TrajectoriesHW3(TrajectoriesHW2):
             self.drive_hop(goal_x, goal_y, min(cfg.HOP_DIST, rho))
             self.stop_and_look()
 
+            # tags keep disagreeing with the pose by a lot: stop and look around to re-localize;
+            # the next loop recomputes rho / alpha from the corrected pose
+            if node.pose.lost:
+                node.get_logger().warn('[HW3] Lost (tags keep rejecting): looking around to re-localize')
+                self.look_around(cfg.SCAN_STEP_DEG)
+                node.pose.rejected_in_a_row = 0
+
         node.get_logger().warn(f'[HW3] Hop limit reached, rho={rho:.3f}')
 
     def drive_hop(self, goal_x, goal_y, distance):

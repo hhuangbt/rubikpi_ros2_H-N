@@ -8,8 +8,8 @@ LOOPS = 1
 REPRESENTATION = "visibility"      # "voronoi" (safest) | "visibility" (shortest)
 SEARCH = "astar"
 SMOOTH_PATH = True              # line-of-sight smoothing of the planned path
-LANE_WIDTH = 0.20       # m, width one pass covers (placeholder)
-FILLER = "spiral"    # "lawnmower" | "spiral" | "trilobite"
+LANE_WIDTH = 0.30       # m, width one pass covers (placeholder)
+FILLER = "lawnmower"    # "lawnmower" | "spiral" | "trilobite"
 
 # ---------------------------------------------------------------
 # Camera mounting (relative to robot centre) and TF frame names
@@ -132,7 +132,7 @@ TAG_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 EKF_P0_POS = 0.03               # m,   initial position std dev (how well you place the robot)
 EKF_P0_YAW = math.radians(3.0)  # rad, initial yaw std dev
 
-EKF_Q_YAW = 0.015                # rad / sqrt(s)  gyro noise      (measure: startup gyro samples)
+EKF_Q_YAW = 0.03                # rad / sqrt(s)  gyro noise      (measure: startup gyro samples)
 EKF_Q_POS = 0.05                # m   / sqrt(s)  speed/slip error (measure: straight-line runs)
 EKF_R_POS_BASE = 0.01           # m,   tag position std dev at range 0    (measure: tag_pose_monitor)
 EKF_R_POS_PER_M = 0.02          # m per m of range
@@ -141,12 +141,13 @@ EKF_R_YAW_BASE = 0.02           # rad, tag yaw std dev at range 0
 EKF_R_YAW_PER_M = 0.04          # rad per m of range
 EKF_GATE = 9.21                 # chi-square threshold, 3 dof, 99%
 
-EKF_Q_ALONG = 0.05              # m per sqrt(m driven), speed / start-stop error along the heading
-EKF_Q_ACROSS = 0.03             # m per sqrt(m driven), sideways slip
+EKF_Q_ALONG = 0.08              # m per sqrt(m driven), speed / start-stop error along the heading
+EKF_Q_ACROSS = 0.06             # m per sqrt(m driven), sideways slip
 EKF_Q_TURN = 0.03               # m per sqrt(rad turned), centre shift when turning in place
 EKF_R_RANGE_BASE = 0.02         # m, tag range std dev at range 0
 EKF_R_RANGE_PER_M = 0.03        # m per m of range
 EKF_R_BEARING = math.radians(2.5)  # rad, tag bearing std dev (sideways error = range * this)
+EKF_Q_YAW_PER_RAD = 0.12        # rad per sqrt(rad turned): gyro scale / skid error during turns
 
 # ---------------------------------------------------------------
 # SLAM: scanning and new landmarks
@@ -155,3 +156,6 @@ SCAN_STEP_DEG = 45.0                    # deg turned between stops when looking 
 SCAN_AT_WAYPOINTS = False               # also look around at every waypoint (slow), not just the start
 NEW_TAG_MAX_RANGE = 2.5                 # m, only create a landmark from a sighting this close
 NEW_TAG_MAX_BEARING = math.radians(60)  # only create a landmark from a sighting this central
+
+LOST_REJECTS = 2        # consecutive large rejections before re-localizing
+LOST_JUMP = 0.30        # m, a rejection counts only if the tag disagreed by more than this

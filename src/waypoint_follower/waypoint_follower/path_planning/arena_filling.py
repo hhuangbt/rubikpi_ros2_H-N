@@ -59,26 +59,16 @@ class Lawnmower(Filler):
         dist_to_bottom = abs(start_y - y_min)
         dist_to_top = abs(start_y - y_max)
 
-        lanes = []
+        # Spread the lanes evenly between the two edges: enough gaps that none is wider than
+        # lane_width, all the same size, first lane on one edge and last lane on the other.
+        span = y_max - y_min
+        gaps = max(1, math.ceil(span / self.lane_width - 1e-9))
+        spacing = span / gaps
+        lanes = [y_min + i * spacing for i in range(gaps + 1)]
 
-        if dist_to_bottom <= dist_to_top:
-            y = y_min
-            while y < y_max:
-                lanes.append(y)
-                y += self.lane_width
-
-            # Always include the far edge.
-            if not lanes or abs(lanes[-1] - y_max) > 1e-9:
-                lanes.append(y_max)
-        else:
-            y = y_max
-            while y > y_min:
-                lanes.append(y)
-                y -= self.lane_width
-
-            # Always include the far edge.
-            if not lanes or abs(lanes[-1] - y_min) > 1e-9:
-                lanes.append(y_min)
+        # Sweep downward from the top edge instead if the start is closer to it.
+        if dist_to_bottom > dist_to_top:
+            lanes.reverse()
 
         # Start by driving from the real start to the first lane endpoint.
         # Pick the left/right endpoint closest to the start.
@@ -121,6 +111,7 @@ class Spiral(Filler):
     Rectangular spiral inward: drive a side, turn left, repeat; after the first three sides,
     every second side is one lane_width shorter, so each lap steps in by one lane.
     """
+    min_leg = 0.10      # m, legs shorter than this are merged into the next waypoint
 
     def points(self, start):
         x_min, y_min, x_max, y_max = self.free_area
@@ -145,7 +136,14 @@ class Spiral(Filler):
 
             dx, dy = directions[d]
             x, y = x + dx * length, y + dy * length
-            pts.append((x, y))
+
+                        # a very short leg: replace the previous waypoint instead of adding one,
+            # so the robot goes straight to the latest point (never replaces the start)
+            if len(pts) > 1 and math.dist(pts[-1], (x, y)) < self.min_leg:
+                pts[-1] = (x, y)
+            else:
+                pts.append((x, y))
+            # pts.append((x, y))
 
             d = (d + 1) % 4     # turn left
             leg += 1

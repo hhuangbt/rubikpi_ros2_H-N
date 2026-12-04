@@ -26,7 +26,7 @@ OBSTACLES_FT = [
     # ],   
 ]
 
-START_FT = (1.5, 1.5, math.pi / 4)  # x, y, heading (rad)
+START_FT = (0.75, 0.75, 0.0)  # x, y, heading (rad)
 GOAL_FT = (6.5, 6.5, math.pi / 4)   # x, y, final heading (rad)
 
 TAGS_FT = {                                        # tag id -> (x, y, facing yaw), 2 per wall, 2 ft from each corner
@@ -34,12 +34,14 @@ TAGS_FT = {                                        # tag id -> (x, y, facing yaw
     7: (6.0, 0.0, math.pi / 2),
 
     3: (8.0, 2.0, math.pi),         # right wall, facing -x
+    10: (8.0, 4.0, math.pi), 
     0: (8.0, 6.0, math.pi),
 
     8: (6.0, 8.0, -math.pi / 2),    # top wall, facing -y
     4: (2.0, 8.0, -math.pi / 2),
 
     5: (0.0, 2.0, 0.0),             # left wall, facing +x
+    11: (0.0, 4.0, 0.0),  
     1: (0.0, 6.0, 0.0),
 
     # obstacle tags: one on each face, facing out
@@ -63,4 +65,4 @@ START = (START_FT[0] * FT, START_FT[1] * FT, START_FT[2])
 GOAL = (GOAL_FT[0] * FT, GOAL_FT[1] * FT, GOAL_FT[2])
 TAGS = {i: (x * FT, y * FT, yaw) for i, (x, y, yaw) in TAGS_FT.items()}
 
-ROBOT_RADIUS = 0.1 # m
+ROBOT_RADIUS = 0.3 # m

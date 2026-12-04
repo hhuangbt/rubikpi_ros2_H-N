@@ -66,7 +66,11 @@ class EKFEstimator(Estimator):
         # Q (noise covariance)
         # EKF_Q_YAW is a std dev per sqrt(second) for gyro uncertainty
         # variance per dt step is thus var**2 * d
-        Q = np.diag([0.0, 0.0, cfg.EKF_Q_YAW ** 2 * dt])
+        # plus a turning term: gyro scale / skid error grows with the angle turned this step
+        # (EKF_Q_YAW_PER_RAD = fraction of each turn that may be wrong)
+        turned = abs(rate) * dt
+        # Q = np.diag([0.0, 0.0, cfg.EKF_Q_YAW ** 2 * dt + (cfg.EKF_Q_YAW_PER_RAD * turned) ** 2])
+        Q = np.diag([0.0, 0.0, cfg.EKF_Q_YAW ** 2 * dt + cfg.EKF_Q_YAW_PER_RAD ** 2 * turned])
 
         # Pred = FPF^T + Q
         self.ekf.f, self.ekf.F, self.ekf.Q = f, F, Q

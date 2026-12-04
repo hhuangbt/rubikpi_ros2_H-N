@@ -35,6 +35,7 @@ class Pose:
 
         self.calib_samples = None
         # self.last_visual_pose = None
+        self.rejected_in_a_row = 0      # consecutive large-jump rejections; reset by any fused tag
 
     # x, y, yaw live in the estimator
     @property
@@ -51,6 +52,11 @@ class Pose:
     def yaw(self): return self.estimator.yaw
     @yaw.setter
     def yaw(self, value): self.estimator.yaw = value
+
+    @property
+    def lost(self):
+        """Tags keep disagreeing with the pose by a lot: the estimate has drifted, re-localize."""
+        return self.rejected_in_a_row >= cfg.LOST_REJECTS
 
     def imu_update(self, raw_deg, timestamp):
         if self.calib_samples is not None:
@@ -116,12 +122,19 @@ class Pose:
             c = self.estimator.observe(obs.tag_id, obs.z, R)
 
             if c.status == "rejected":
+                # a big disagreement counts toward being lost; small ones are just noisy sightings
+                if c.pos_jump > cfg.LOST_JUMP:
+                    self.rejected_in_a_row += 1
                 logger.warn(
                     f'Rejecting tag {obs.tag_id}: rng={obs.range:.2f}, '
                     f'brg={math.degrees(obs.bearing):+.0f}, jump={c.pos_jump:.2f}, '
                     f'z=({obs.z[0, 0]:.2f},{obs.z[1, 0]:.2f}), '
-                    f'pose=({self.x:.2f},{self.y:.2f},{self.yaw:.2f})')
+                    f'pose=({self.x:.2f},{self.y:.2f},{self.yaw:.2f}), '
+                    f'rejected in a row={self.rejected_in_a_row}')
                 continue
+
+            if c.status == "fused":
+                self.rejected_in_a_row = 0
 
             used += 1
             logger.info(
