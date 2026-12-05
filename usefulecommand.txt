@@ -146,6 +146,7 @@ python3 misc/analysis_output/plot_coverage.py \
     --traj testing_logs/hw5/lawnmower_trajectory_final.csv \
     --driven-area \
     --units ft \
+    --title "Lawnmower Results" \
     --out misc/analysis_output/lawnmower_run.png
 
 python3 misc/analysis_output/plot_coverage.py \
