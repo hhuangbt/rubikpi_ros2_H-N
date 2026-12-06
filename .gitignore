@@ -15,3 +15,5 @@ turn_tester.py
 output.txt
 
 rubikpi_flash/
+
+.DS_Store

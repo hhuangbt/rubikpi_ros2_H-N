@@ -29,6 +29,9 @@ ros2 run waypoint_follower follower
 To switch planners, set `REPRESENTATION` in `core/config.py` to `"voronoi"` (max safety) or
 `"visibility"` (min distance).
 
+For coverage (HW5), `main()` calls `plan_coverage()`. To switch coverage patterns, set `FILLER` in
+`core/config.py` to `"lawnmower"`, `"spiral"`, or `"trilobite"`; `LANE_WIDTH` sets the spacing between passes.
+
 ## Code layout
 
 Our main code is in `src/waypoint_follower/waypoint_follower/`:
@@ -37,7 +40,7 @@ Our main code is in `src/waypoint_follower/waypoint_follower/`:
 |---|---|---|
 | top level | `waypoint_follower.py`, `calibrate.py`, `plot_plan.py` | Main node (`ros2 run waypoint_follower follower`): plans the path, drives the waypoints, writes the logs. Calibration tests. Plotting a planned path and the driven path |
 | `core/` | `config.py`, `world_map.py`, `kinematics.py` | Tunable settings (planner choice, speeds, tolerances, EKF noise, tag limits), the known map (arena, obstacle, tags, robot radius, start and goal), and the wheel models |
-| `path_planning/` | `representation.py`, `search.py` | Configuration space and the Voronoi / visibility graphs; A* search and turning the path into smoothed waypoints |
+| `path_planning/` | `representation.py`, `search.py`, `arena_filling.py` | Configuration space and the Voronoi / visibility graphs; A* search and turning the path into smoothed waypoints; coverage paths over the free area (lawnmower, inward spiral, edge lap + random bounces) |
 | `control/` | `trajectories.py`, `drive.py` | Motion (turning in place, driving to a waypoint, stop-and-go, look-around scans) and publishing motor commands |
 | `estimation/` | `localization.py`, `tag_localization.py`, `filters.py`, `filter_classes/ekf.py`, `filter_classes/ekf_slam.py` | Pose prediction from the gyro and dead reckoning, turning AprilTag detections into measurements, and the estimators: known-map EKF and EKF-SLAM, picked by `ESTIMATOR` in `config.py` |
 
@@ -46,4 +49,5 @@ Our main code is in `src/waypoint_follower/waypoint_follower/`:
 Each run writes these files to the folder it is launched from:
 - `hw4_<representation>_<time>_waypoints.csv`: planned waypoints (`x, y, theta`, meters and radians)
 - `hw4_<representation>_<time>_graph.json`: representation graph (nodes and edges)
+- `hw5_<filler>_<time>_waypoints.csv`: planned coverage waypoints (`x, y, theta`, meters and radians)
 - `hw2_trajectory_<time>.csv`: estimated robot pose over time
