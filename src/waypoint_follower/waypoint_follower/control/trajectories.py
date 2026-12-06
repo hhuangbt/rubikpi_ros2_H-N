@@ -521,38 +521,45 @@ class TrajectoriesHW3(TrajectoriesHW2):
         start_time = time.time()
         last_time = start_time
 
-        while rclpy.ok() and driven < distance and time.time() - start_time < 5.0:
-            # IMU only: no tag updates while moving
-            rclpy.spin_once(node, timeout_sec=0.01)
+        # tags are fused while driving too, but trusted less (blur, latency);
+        # their rejections don't count toward being lost
+        node.pose.estimator.noise_scale = cfg.MOVING_TAG_NOISE_SCALE
+        node.pose.moving = True
+        try:
+            while rclpy.ok() and driven < distance and time.time() - start_time < 5.0:
+                self.update_feedback()  # tags fused while moving, with inflated noise
 
-            now = time.time()
-            dt = now - last_time
-            last_time = now
+                now = time.time()
+                dt = now - last_time
+                last_time = now
 
-            if dt <= 0.0:
-                continue
+                if dt <= 0.0:
+                    continue
 
-            dx = goal_x - node.pose.x
-            dy = goal_y - node.pose.y
-            rho = math.hypot(dx, dy)
-            alpha = wrap_to_pi(math.atan2(dy, dx) - node.pose.yaw)
+                dx = goal_x - node.pose.x
+                dy = goal_y - node.pose.y
+                rho = math.hypot(dx, dy)
+                alpha = wrap_to_pi(math.atan2(dy, dx) - node.pose.yaw)
 
-            v_cmd = clip(cfg.K_RHO * rho, cfg.V_MIN, cfg.V_MAX)
-            omega_cmd = clip(cfg.K_ALPHA * alpha, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
+                v_cmd = clip(cfg.K_RHO * rho, cfg.V_MIN, cfg.V_MAX)
+                omega_cmd = clip(cfg.K_ALPHA * alpha, -cfg.OMEGA_MAX, cfg.OMEGA_MAX)
 
-            v_cmd, omega_cmd = node.drive.smooth_command(v_cmd, omega_cmd)
-            v_actual, omega_actual, left_cmd, right_cmd = node.drive.publish_velocity(v_cmd, omega_cmd)
+                v_cmd, omega_cmd = node.drive.smooth_command(v_cmd, omega_cmd)
+                v_actual, omega_actual, left_cmd, right_cmd = node.drive.publish_velocity(v_cmd, omega_cmd)
 
-            node.pose.update_position(v_actual, dt)
-            driven += abs(v_actual) * dt
+                node.pose.update_position(v_actual, dt)
+                driven += abs(v_actual) * dt
 
-            node.log_pose()
-            node.get_logger().info(
-                f'[HW3 HOP] x={node.pose.x:.2f}, y={node.pose.y:.2f}, '
-                f'yaw={node.pose.yaw:.2f}, rho={rho:.3f}, alpha={alpha:.3f}, '
-                f'driven={driven:.3f}/{distance:.3f}, '
-                f'v={v_cmd:.3f}, w={omega_cmd:.3f}, L={left_cmd:.3f}, R={right_cmd:.3f}'
-            )
+                node.log_pose()
+                node.get_logger().info(
+                    f'[HW3 HOP] x={node.pose.x:.2f}, y={node.pose.y:.2f}, '
+                    f'yaw={node.pose.yaw:.2f}, rho={rho:.3f}, alpha={alpha:.3f}, '
+                    f'driven={driven:.3f}/{distance:.3f}, '
+                    f'v={v_cmd:.3f}, w={omega_cmd:.3f}, L={left_cmd:.3f}, R={right_cmd:.3f}'
+                )
+        finally:
+            node.pose.estimator.noise_scale = 1.0
+            node.pose.moving = False
 
     def stop_and_look(self):
         """Stop, wait for detections from the moving part to age out, then use tags."""

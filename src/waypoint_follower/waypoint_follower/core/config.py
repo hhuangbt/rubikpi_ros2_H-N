@@ -94,6 +94,7 @@ MAX_CONTROL_LOOPS = 3
 # ---------------------------------------------------------------
 
 STOP_AND_GO = True
+MOVING_TAG_NOISE_SCALE = 3.0    # tag std dev multiplier for tags fused while driving a hop
 HOP_DIST = 0.50      # m driven between stops
 STOP_SETTLE = 0.4    # s stopped before using tags, so detections taken while moving age out
 STOP_LOOK = 1.0      # s stopped and using tags after that
@@ -124,7 +125,7 @@ WHEEL_BASE_DRIVE = 0.55             # m, effective track width while driving (sk
 # Estimators
 # ---------------------------------------------------------------
 ESTIMATOR = "ekf"
-TAG_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+TAG_IDS = list(range(14))   # every id apriltag_ros publishes (tags_36h11.yaml: 0-13)
 
 # ---------------------------------------------------------------
 # Kalman estimator

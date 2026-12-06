@@ -31,6 +31,7 @@ class EKFEstimator(Estimator):
         self.ekf.P = np.diag([cfg.EKF_P0_POS ** 2,      # initial variances
                               cfg.EKF_P0_POS ** 2,
                               cfg.EKF_P0_YAW ** 2])
+        self.noise_scale = 1.0      # multiplies tag std devs in R (> 1 while moving)
 
     # Pose / controllers read and write these like plain attributes.
     @property
@@ -164,8 +165,8 @@ class EKFEstimator(Estimator):
         # R for a tag at distance rng (m) and bearing (rad, left +).
         # Range error lies along the line of sight, bearing error across it;
         # rotate that ellipse into the robot's [forward, left] frame.
-        sigma_along = cfg.EKF_R_RANGE_BASE + cfg.EKF_R_RANGE_PER_M * rng
-        sigma_across = cfg.EKF_R_POS_BASE + rng * cfg.EKF_R_BEARING
+        sigma_along = (cfg.EKF_R_RANGE_BASE + cfg.EKF_R_RANGE_PER_M * rng) * self.noise_scale
+        sigma_across = (cfg.EKF_R_POS_BASE + rng * cfg.EKF_R_BEARING) * self.noise_scale
         c, s = np.cos(bearing), np.sin(bearing)
         rot = np.array([[c, -s], [s, c]])
         return rot @ np.diag([sigma_along ** 2, sigma_across ** 2]) @ rot.T

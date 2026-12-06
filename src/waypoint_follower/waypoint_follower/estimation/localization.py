@@ -36,6 +36,7 @@ class Pose:
         self.calib_samples = None
         # self.last_visual_pose = None
         self.rejected_in_a_row = 0      # consecutive large-jump rejections; reset by any fused tag
+        self.moving = False             # True while driving a hop; rejections then don't count toward lost
 
     # x, y, yaw live in the estimator
     @property
@@ -123,7 +124,7 @@ class Pose:
 
             if c.status == "rejected":
                 # a big disagreement counts toward being lost; small ones are just noisy sightings
-                if c.pos_jump > cfg.LOST_JUMP:
+                if c.pos_jump > cfg.LOST_JUMP and not self.moving:
                     self.rejected_in_a_row += 1
                 logger.warn(
                     f'Rejecting tag {obs.tag_id}: rng={obs.range:.2f}, '
